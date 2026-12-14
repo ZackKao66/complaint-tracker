@@ -394,6 +394,28 @@ mark{background:#fff0b3;color:inherit;border-radius:3px;padding:0}
   .cal-card{padding:10px}
 }
 
+/* 行事曆狀態色 */
+.s-todo{--sc:#2563c9;--sb:#e8f0fd;--st:#1d4fa3}
+.s-tdone{--sc:#97a0ad;--sb:#f0f2f5;--st:#97a0ad}
+.s-plan{--sc:#8792a2;--sb:#fff;--st:#4a5462}
+.s-miss{--sc:#d64545;--sb:#fff1f1;--st:#b4282d}
+.s-open{--sc:#e08a1e;--sb:#fdf0dc;--st:#9a5a0b}
+.s-done{--sc:#0f9d76;--sb:#e3f6ef;--st:#0b7356}
+.s-case{--sc:#d64545;--sb:#fdeaea;--st:#b4282d}
+.cal-chip[class*="s-"]{background:var(--sb);color:var(--st);border:1px solid transparent}
+.cal-chip.s-plan{border:1px dashed #b8c0cc}
+.cal-chip.s-miss{border:1px dashed #e8a3a3}
+.cal-chip.s-tdone{text-decoration:line-through}
+.cal-chip b{font-weight:700}
+.cal-dots i[class*="s-"]{background:var(--sc)}
+.cal-dots i.s-plan{background:#fff;border:1.5px solid #8792a2;box-sizing:border-box}
+.cal-k[class*="s-"]{background:var(--sb);color:var(--st);border:1px solid var(--sc)}
+.cal-k.s-plan{border-style:dashed}
+.cal-legend2{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--text-2);margin-top:12px;padding:0 4px}
+.cal-legend2 span{display:inline-flex;align-items:center;gap:6px}
+.cal-legend2 i{width:10px;height:10px;border-radius:3px;background:var(--sb);border:1.5px solid var(--sc)}
+.cal-legend2 i.s-plan,.cal-legend2 i.s-miss{border-style:dashed}
+
 /* ---------- 提示 / 載入 / 登入 ---------- */
 .toast{position:fixed;left:50%;bottom:calc(32px + var(--safe-b));transform:translateX(-50%) translateY(16px);background:#141c28;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;transition:.22s;z-index:80;pointer-events:none;box-shadow:var(--sh-lg);white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -491,12 +513,13 @@ mark{background:#fff0b3;color:inherit;border-radius:3px;padding:0}
     <section id="v-cal" class="hidden">
       <div class="page-head">
         <div><h1>行事曆</h1><div class="sub">待辦、拜訪會議、客訴結案期限</div></div>
-        <div class="legend cal-legend"><span><i class="dot k-todo"></i>待辦</span><span><i class="dot k-plan"></i>預定拜訪／會議</span><span><i class="dot k-note"></i>已完成紀錄</span><span><i class="dot k-case"></i>客訴期限</span></div>
+        <button class="btn" onclick="openRecForm()">＋ 固定會議</button>
       </div>
       <div class="cal-wrap">
         <div class="card cal-card">
           <div class="cal-head"><button class="btn sm ghost" onclick="calMove(-1)" aria-label="上個月">‹</button><b id="calTitle"></b><button class="btn sm ghost" onclick="calMove(1)" aria-label="下個月">›</button><button class="btn sm" style="margin-left:auto" onclick="calToday()">今天</button></div>
           <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-legend2"><span><i class="s-todo"></i>待辦</span><span><i class="s-plan"></i>預定</span><span><i class="s-miss"></i>未記錄</span><span><i class="s-open"></i>有紀錄・待辦未完成</span><span><i class="s-done"></i>有紀錄・已完成</span><span><i class="s-case"></i>客訴期限</span></div>
         </div>
         <div class="card">
           <div class="card-h"><h3 id="calDayT"></h3></div>
@@ -577,6 +600,10 @@ mark{background:#fff0b3;color:inherit;border-radius:3px;padding:0}
             <div class="card-h"><h3>客訴分類</h3><span class="hint">最多 6 個</span></div>
             <div class="chips" id="catChips"></div>
             <div class="addline"><input type="text" id="newCat" placeholder="輸入分類名稱" onkeydown="if(event.key==='Enter'&&!event.isComposing)addListItem('categories','newCat')"><button class="btn primary" onclick="addListItem('categories','newCat')">新增</button></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3>固定會議</h3><button class="btn sm" onclick="openRecForm()">＋ 新增</button></div>
+            <div id="recAdmin"></div>
           </div>
           <div class="card">
             <div class="card-h"><h3>紀錄標籤</h3><span class="hint">拜訪／會議紀錄分類用</span></div>
@@ -1046,14 +1073,15 @@ function openNoteForm(id, preset){
   const base = id ? {...D.notes.find(x=>x.id===id)} : {type:'拜訪', date:D.today, dealer:$('nDealer').value||'', status:'已完成', tags:[], sections:{}};
   const n = {...base, ...(preset||{})};
   if (!id && !preset && n.date > D.today) n.status = '預定';
-  nfState = { type: n.type, status: noteStatus(n), tags: [...(n.tags||[])], sections: {...(n.sections||{})}, purpose: n.purpose||'', content: n.content||'' };
+  nfState = { type: n.type, status: noteStatus(n), tags: [...(n.tags||[])], sections: {...(n.sections||{})}, purpose: n.purpose||'', content: n.content||'', recurId: n.recurId||'' };
   modal(id?'編輯紀錄':(n.status==='預定'?'排定行程':'新增紀錄'), `<div class="form">
     <label>類型<div class="seg" id="n_type">${NOTE_TYPES.map(t=>`<button type="button" class="${n.type===t?'on':''}" onclick="nfSet('type','${t}',this)">${t}</button>`).join('')}</div></label>
     <label>狀態<div class="seg" id="n_status">${['預定','已完成'].map(s=>`<button type="button" class="${nfState.status===s?'on':''}" onclick="nfSet('status','${s}',this)">${s}</button>`).join('')}</div></label>
     <label class="full"><span class="req">標題</span><input type="text" id="n_title" value="${esc(n.title)}" placeholder="例如 建富汽車月度拜訪、12月服務會議"></label>
     <label><span class="req">日期</span><input type="date" id="n_date" value="${n.date||''}" onchange="if(this.value>D.today&&nfState.status==='已完成'){nfState.status='預定';nfSync();}"></label>
+    <label>時間<input type="time" id="n_time" value="${esc(n.time||'')}"></label>
     <label>經銷商<select id="n_dealer">${opt(dealerOpts(), n.dealer, '不指定')}</select></label>
-    <label class="full">參與人員<input type="text" id="n_att" value="${esc(n.attendees)}" placeholder="選填，例如 王廠長、陳主任"></label>
+    <label>參與人員<input type="text" id="n_att" value="${esc(n.attendees)}" placeholder="選填"></label>
     <label class="full">標籤<div class="chips" id="n_tags"></div></label>
     <div class="full" id="n_fields"></div>
   </div>`, `${id?`<button class="btn danger l" onclick="delNote('${id}')">刪除</button>`:''}<button class="btn" onclick="${id?`openNote('${id}')`:'requestClose()'}">取消</button><button class="btn primary" onclick="saveNote('${id||''}')">儲存</button>`);
@@ -1084,7 +1112,7 @@ function saveNote(id){
   const base = id ? D.notes.find(x=>x.id===id) : {};
   const sections = {}; Object.entries(nfState.sections).forEach(([k,v]) => { if ((v||'').trim()) sections[k] = v.trim(); });
   const n = {...base, type:nfState.type, status:nfState.status, title:$('n_title').value.trim(), date:$('n_date').value,
-    dealer:$('n_dealer').value, attendees:$('n_att').value.trim(), tags:[...nfState.tags], purpose:(nfState.purpose||'').trim(), sections, content:(nfState.content||'').trim()};
+    dealer:$('n_dealer').value, attendees:$('n_att').value.trim(), time:$('n_time').value, recurId: nfState.recurId || base.recurId || '', tags:[...nfState.tags], purpose:(nfState.purpose||'').trim(), sections, content:(nfState.content||'').trim()};
   if (!n.title || !n.date) { toast('請填寫標題和日期'); return; }
   if (!id) { n.id = newId('N'); n.createdAt = nowStr(); }
   n.updatedAt = nowStr();
@@ -1126,7 +1154,8 @@ function openNote(id){
     + (n.content ? `<div class="n-sec"><div class="n-sec-t">${secHtml0(n) ? '其他補充' : '內容'}</div><div class="n-sec-b">${esc(n.content)}</div></div>` : '');
   modal(n.title, `
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px"><span class="badge ty-${n.type}">${n.type}</span>${planned?`<span class="badge ${n.date<D.today?'b-over':'b-plan'}">${n.date<D.today?'預定已過，尚未完成':'預定 '+relDate(n.date).t}</span>`:'<span class="badge st-已結案">已完成</span>'}${(n.tags||[]).map(tagChip).join('')}</div>
-    <div class="kv">${kv('日期',n.date)}${kv('經銷商',dName(n.dealer))}${kv('參與人員',n.attendees)}</div>
+    <div class="kv">${kv('日期',n.date + (n.time?' '+n.time:''))}${kv('經銷商',dName(n.dealer))}${kv('參與人員',n.attendees)}</div>
+    ${n.recurId && recurList().find(r=>r.id===n.recurId) ? `<div style="font-size:12.5px;color:var(--text-2);margin:-6px 0 12px">固定會議・${recDesc(recurList().find(r=>r.id===n.recurId))}</div>` : ''}
     ${planned ? `${n.purpose?`<div class="n-sec"><div class="n-sec-t">${n.type==='拜訪'?'拜訪目的':'議程／目的'}</div><div class="n-sec-b">${esc(n.purpose)}</div></div>`:''}${briefHtml(n)}`
       : (secHtml || '<div style="font-size:13px;color:var(--text-3)">沒有填寫內容</div>')}
     <div class="sec-t"><span>${planned?'相關待辦':'會後待辦'} ${ts.length?`<span style="font-weight:500;color:var(--text-3);margin-left:4px">${ts.filter(t=>t.status==='完成').length}/${ts.length} 完成</span>`:''}</span><button class="btn sm" onclick="openTodoForm('', '', '${id}')">${IC.plus.replace('<svg','<svg style="width:14px;height:14px"')}待辦</button></div>
@@ -1135,18 +1164,97 @@ function openNote(id){
 }
 function secHtml0(n){ const s = n.sections || {}; return (TEMPLATES[n.type]||[]).some(([k]) => s[k]); }
 
+/* ---------- 固定會議 ---------- */
+const WD = ['一','二','三','四','五','六','日'];
+const recurList = () => D.settings.recurring || [];
+function recOccursOn(r, d){
+  if (!r || !r.weekdays || !r.weekdays.length) return false;
+  if (r.start && d < r.start) return false;
+  if (r.end && d > r.end) return false;
+  const wd = (parseD(d).getDay() + 6) % 7 + 1;
+  if (!r.weekdays.includes(wd)) return false;
+  if (+r.interval === 2) { const w = Math.round(diffDays(weekStart(r.start || d), weekStart(d)) / 7); if (w % 2 !== 0) return false; }
+  return true;
+}
+const recDesc = r => `${+r.interval===2?'隔週':'每週'}${r.weekdays.slice().sort().map(w=>WD[w-1]).join('、')}${r.time?' '+r.time:''}`;
+function recNote(rid, d){ return D.notes.find(n => n.recurId === rid && n.date === d); }
+function openRecForm(rid){
+  const r = rid ? {...recurList().find(x=>x.id===rid)} : {title:'', weekdays:[(parseD(calSel||D.today).getDay()+6)%7+1], interval:1, time:'09:30', start: weekStart(D.today), end:'', dealer:'', attendees:'', purpose:''};
+  modal(rid ? '編輯固定會議' : '新增固定會議', `<div class="form">
+    <label class="full"><span class="req">會議名稱</span><input type="text" id="r_title" value="${esc(r.title)}" placeholder="例如 北區服務週會"></label>
+    <label class="full"><span class="req">星期</span><div class="seg" id="r_wd">${WD.map((w,i)=>`<button type="button" class="${r.weekdays.includes(i+1)?'on':''}" onclick="this.classList.toggle('on')">${w}</button>`).join('')}</div></label>
+    <label>頻率<div class="seg" id="r_int"><button type="button" class="${+r.interval!==2?'on':''}" onclick="segPick(this)">每週</button><button type="button" class="${+r.interval===2?'on':''}" onclick="segPick(this)">隔週</button></div></label>
+    <label>時間<input type="time" id="r_time" value="${esc(r.time||'')}"></label>
+    <label><span class="req">開始日期</span><input type="date" id="r_start" value="${r.start||''}"></label>
+    <label>結束日期<input type="date" id="r_end" value="${r.end||''}" title="選填，不填就一直持續"></label>
+    <label>經銷商<select id="r_dealer">${opt(dealerOpts(), r.dealer, '不指定')}</select></label>
+    <label>參與人員<input type="text" id="r_att" value="${esc(r.attendees)}" placeholder="選填"></label>
+    <label class="full">固定議程<textarea id="r_purpose" style="min-height:70px" placeholder="選填，例如：上週待辦追蹤、客訴檢討、本週重點">${esc(r.purpose)}</textarea></label>
+  </div>`, `${rid?`<button class="btn danger l" onclick="delRec('${rid}')">刪除</button>`:''}<button class="btn" onclick="requestClose()">取消</button><button class="btn primary" onclick="saveRec('${rid||''}')">儲存</button>`);
+}
+function saveRec(rid){
+  const weekdays = [...document.querySelectorAll('#r_wd button')].map((b,i)=>b.classList.contains('on')?i+1:0).filter(Boolean);
+  const r = { id: rid || newId('R'), title: $('r_title').value.trim(), weekdays, interval: ($('r_int').querySelector('.on')||{}).textContent==='隔週' ? 2 : 1,
+    time: $('r_time').value, start: $('r_start').value, end: $('r_end').value, dealer: $('r_dealer').value, attendees: $('r_att').value.trim(), purpose: $('r_purpose').value.trim() };
+  if (!r.title || !weekdays.length || !r.start) { toast('請填寫會議名稱、星期和開始日期'); return; }
+  if (r.end && r.end < r.start) { toast('結束日期不能早於開始日期'); return; }
+  const list = recurList().filter(x => x.id !== r.id); list.push(r);
+  saveSettings({ recurring: list }); closeModal(); toast(rid ? '已更新固定會議' : '已新增固定會議');
+}
+function delRec(rid){
+  const n = D.notes.filter(x => x.recurId === rid).length;
+  if (!confirm('刪除這個固定會議？' + (n ? `\n已經寫好的 ${n} 筆會議紀錄會保留。` : ''))) return;
+  saveSettings({ recurring: recurList().filter(x => x.id !== rid) }); closeModal(); toast('已刪除');
+}
+function openRecOcc(rid, d){
+  const r = recurList().find(x => x.id === rid); if (!r) return;
+  const ex = recNote(rid, d); if (ex) return openNote(ex.id);
+  const past = D.notes.filter(n => n.recurId === rid && n.date < d).sort((a,b)=>b.date.localeCompare(a.date));
+  const last = past[0];
+  const openT = D.todos.filter(t => t.status !== '完成' && past.some(n => n.id === t.noteId)).sort((a,b)=>(a.dueDate||'9').localeCompare(b.dueDate||'9'));
+  const dt = parseD(d);
+  modal(r.title, `
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px"><span class="badge ty-會議">會議</span><span class="badge b-gray">固定・${recDesc(r)}</span>${d < D.today ? '<span class="badge b-over">尚未記錄</span>' : `<span class="badge b-plan">預定 ${relDate(d).t}</span>`}</div>
+    <div class="kv">${[['日期', `${dt.getMonth()+1}/${dt.getDate()}（週${WEEK[dt.getDay()]}）${r.time?' '+r.time:''}`], ['經銷商', dName(r.dealer)], ['參與人員', r.attendees]].map(([l,v])=>`<div><small>${l}</small>${v?esc(v):'<span style="color:var(--text-3)">—</span>'}</div>`).join('')}</div>
+    ${r.purpose?`<div class="n-sec"><div class="n-sec-t">固定議程</div><div class="n-sec-b">${esc(r.purpose)}</div></div>`:''}
+    <div class="brief"><div class="brief-h">上次會議追蹤</div>
+      ${last ? `<div class="b-line">上次 ${md(last.date)}：${esc((last.sections&&last.sections.decision) ? '決議 ' + last.sections.decision : noteSnippet(last) || '（沒有內容）')}</div><div class="b-item" onclick="openNote('${last.id}')" style="justify-content:center;color:var(--accent);font-weight:600">查看上次紀錄</div>` : '<div class="b-line">這是第一次會議</div>'}
+      ${openT.length ? `<div class="b-sub">之前會議還沒完成的待辦 ${openT.length} 項</div>${openT.map(t=>`<div class="b-item"><button class="chk" onclick="event.stopPropagation();toggleTodo('${t.id}');setTimeout(()=>openRecOcc('${rid}','${d}'),60)">${IC.check}</button><span style="flex:1;cursor:pointer" onclick="openTodoForm('${t.id}')">${esc(t.title)}</span>${t.dueDate?`<span class="due ${relDate(t.dueDate).c}">${relDate(t.dueDate).t}</span>`:''}</div>`).join('')}` : (past.length ? '<div class="b-line" style="color:var(--ok)">之前會議的待辦都完成了 ✓</div>' : '')}
+    </div>
+  `, `<button class="btn l" onclick="openRecForm('${rid}')">編輯固定會議</button><button class="btn primary" onclick="openNoteForm(null,{type:'會議',status:'${d > D.today ? '預定' : '已完成'}',title:${JSON.stringify(r.title).replace(/"/g,'&quot;')},date:'${d}',dealer:'${r.dealer||''}',attendees:${JSON.stringify(r.attendees||'').replace(/"/g,'&quot;')},recurId:'${rid}',time:'${r.time||''}',purpose:${JSON.stringify(r.purpose||'').replace(/"/g,'&quot;')}})">${d > D.today ? '先寫議程' : '填寫會議紀錄'}</button>`);
+}
+function renderRecAdmin(){
+  const el = $('recAdmin'); if (!el) return;
+  const list = recurList().slice().sort((a,b)=>Math.min(...a.weekdays)-Math.min(...b.weekdays) || (a.time||'').localeCompare(b.time||''));
+  el.innerHTML = list.length ? list.map(r => `<div class="dealer-row"><span class="dev-ic" style="background:#efebfc;color:#5a3ec8">${IC.cal.replace('<svg','<svg style="width:17px;height:17px"')}</span>
+    <div class="info"><div class="nm">${esc(r.title)}</div><div style="font-size:12.5px;color:var(--text-2);margin-top:3px">${recDesc(r)}${r.dealer?'・'+esc(dName(r.dealer)):''}${r.end?`・至 ${md(r.end)}`:''}・已記錄 ${D.notes.filter(n=>n.recurId===r.id).length} 次</div></div>
+    <button class="btn sm" onclick="openRecForm('${r.id}')">編輯</button></div>`).join('') : '<div style="font-size:13px;color:var(--text-3)">還沒有固定會議</div>';
+}
+
 /* ---------- 行事曆 ---------- */
 let calMonth = null, calSel = null;
+function noteState(n){
+  if (isPlanned(n)) return n.date < D.today ? 'miss' : 'plan';
+  const ts = D.todos.filter(t => t.noteId === n.id);
+  return ts.some(t => t.status !== '完成') ? 'open' : 'done';
+}
 function calItems(d){
   const out = [];
-  D.todos.filter(t => t.dueDate === d).forEach(t => out.push({k:'todo', o:t, done:t.status==='完成'}));
-  D.notes.filter(n => n.date === d).forEach(n => out.push({k: isPlanned(n)?'plan':'note', o:n}));
-  D.complaints.filter(c => c.dueDate === d && c.status !== '已結案').forEach(c => out.push({k:'case', o:c}));
-  const ord = {plan:0, case:1, todo:2, note:3};
-  return out.sort((a,b) => ord[a.k]-ord[b.k] || (a.done?1:0)-(b.done?1:0));
+  recurList().forEach(r => {
+    if (recOccursOn(r, d) && !recNote(r.id, d)) out.push({ kind:'rec', st: d < D.today ? 'miss' : 'plan', id: r.id, title: r.title, time: r.time || '', sub: (r.dealer ? dName(r.dealer) + '・' : '') + '固定會議', tag: '會議' });
+  });
+  D.notes.filter(n => n.date === d).forEach(n => {
+    const ts = D.todos.filter(t => t.noteId === n.id), open = ts.filter(t => t.status !== '完成').length;
+    out.push({ kind:'note', st: noteState(n), id: n.id, title: n.title, time: n.time || '', tag: n.type,
+      sub: [dName(n.dealer), n.recurId ? '固定會議' : '', ts.length ? (open ? `待辦 ${ts.length-open}/${ts.length}` : `待辦全部完成`) : ''].filter(Boolean).join('・') });
+  });
+  D.complaints.filter(c => c.dueDate === d && c.status !== '已結案').forEach(c => out.push({ kind:'case', st:'case', id: c.id, title: `客訴 ${c.plate} 結案期限`, sub: `${dName(c.dealer)}・${c.category}`, tag:'客訴' }));
+  D.todos.filter(t => t.dueDate === d).forEach(t => out.push({ kind:'todo', st: t.status==='完成' ? 'tdone' : 'todo', id: t.id, title: t.title, sub: dName(t.dealer) }));
+  const ord = { rec:0, note:0, case:1, todo:2 };
+  return out.sort((a,b) => ord[a.kind]-ord[b.kind] || (a.time||'99').localeCompare(b.time||'99') || (a.st==='tdone')-(b.st==='tdone'));
 }
-const calLabel = x => x.k==='todo' ? x.o.title : x.k==='case' ? `客訴 ${x.o.plate} 結案期限` : `${x.o.type}・${x.o.title}`;
-function calOpen(k, id){ k==='todo' ? openTodoForm(id) : k==='case' ? openCase(id) : openNote(id); }
+const ST_LABEL = { plan:'預定', miss:'未記錄', open:'待辦未完成', done:'已完成' };
+function calOpenItem(kind, id, d){ kind==='todo' ? openTodoForm(id) : kind==='case' ? openCase(id) : kind==='rec' ? openRecOcc(id, d) : openNote(id); }
 function calMove(n){ const d = parseD(calMonth+'-01'); d.setMonth(d.getMonth()+n); calMonth = ymd(d).slice(0,7); renderCal(); }
 function calToday(){ calMonth = D.today.slice(0,7); calSel = D.today; renderCal(); }
 function calPick(d){ calSel = d; if (d.slice(0,7) !== calMonth) calMonth = d.slice(0,7); renderCal(); }
@@ -1161,19 +1269,18 @@ function renderCal(){
     const d = addDays(start, i);
     if (i >= 35 && d.slice(0,7) !== calMonth) break;
     const items = calItems(d), other = d.slice(0,7) !== calMonth;
-    const chips = items.slice(0,3).map(x => `<div class="cal-chip k-${x.k} ${x.done?'done':''}" onclick="event.stopPropagation();calOpen('${x.k}','${x.o.id}')">${esc(calLabel(x))}</div>`).join('') + (items.length > 3 ? `<div class="cal-more">還有 ${items.length-3} 項</div>` : '');
-    const kinds = [...new Set(items.filter(x=>!x.done).map(x=>x.k))];
+    const chips = items.slice(0,3).map(x => `<div class="cal-chip s-${x.st}" onclick="event.stopPropagation();calOpenItem('${x.kind}','${x.id}','${d}')">${x.time?`<b>${x.time}</b> `:''}${esc(x.title)}</div>`).join('') + (items.length > 3 ? `<div class="cal-more">還有 ${items.length-3} 項</div>` : '');
+    const kinds = [...new Set(items.filter(x=>x.st!=='tdone').map(x=>x.st))].slice(0,4);
     cells += `<div class="cal-cell ${other?'other':''} ${d===D.today?'today':''} ${d===calSel?'sel':''}" onclick="calPick('${d}')">
-      <div class="cal-d">${+d.slice(8)}</div><div class="cal-chips">${chips}</div><div class="cal-dots">${kinds.map(k=>`<i class="k-${k}"></i>`).join('')}</div></div>`;
+      <div class="cal-d">${+d.slice(8)}</div><div class="cal-chips">${chips}</div><div class="cal-dots">${kinds.map(k=>`<i class="s-${k}"></i>`).join('')}</div></div>`;
   }
-  $('calGrid').innerHTML = ['一','二','三','四','五','六','日'].map(w=>`<div class="cal-w">${w}</div>`).join('') + cells;
+  $('calGrid').innerHTML = WD.map(w=>`<div class="cal-w">${w}</div>`).join('') + cells;
   const items = calItems(calSel), dt = parseD(calSel);
   $('calDayT').innerHTML = `${dt.getMonth()+1}/${dt.getDate()}（週${WEEK[dt.getDay()]}）${calSel===D.today?'<span class="badge b-today" style="margin-left:6px">今天</span>':''}`;
   $('calDay').innerHTML = items.length ? items.map(x => {
-    if (x.k === 'todo') return `<div class="mini-todo ${x.done?'done':''}"><button class="chk ${x.done?'on':''}" onclick="toggleTodo('${x.o.id}')">${IC.check}</button><div class="grow" onclick="openTodoForm('${x.o.id}')">${esc(x.o.title)}${x.o.dealer?`<div class="sub2">${esc(dName(x.o.dealer))}</div>`:''}</div></div>`;
-    const lab = x.k==='case' ? `<span class="cal-k k-case">客訴</span>` : `<span class="cal-k k-${x.k}">${x.o.type}${x.k==='plan'?'（預定）':''}</span>`;
-    const sub = x.k==='case' ? `${esc(dName(x.o.dealer))}・${esc(x.o.category)}` : esc(dName(x.o.dealer) || '');
-    return `<div class="mini-todo" onclick="calOpen('${x.k}','${x.o.id}')" style="cursor:pointer">${lab}<div class="grow">${esc(x.k==='case'?x.o.plate+' 結案期限':x.o.title)}${sub?`<div class="sub2">${sub}</div>`:''}</div></div>`;
+    if (x.kind === 'todo') { const done = x.st==='tdone'; return `<div class="mini-todo ${done?'done':''}"><button class="chk ${done?'on':''}" onclick="toggleTodo('${x.id}')">${IC.check}</button><div class="grow" onclick="openTodoForm('${x.id}')">${esc(x.title)}${x.sub?`<div class="sub2">${esc(x.sub)}</div>`:''}</div></div>`; }
+    const badge = x.kind==='case' ? '<span class="cal-k s-case">客訴</span>' : `<span class="cal-k s-${x.st}">${x.tag}・${ST_LABEL[x.st]}</span>`;
+    return `<div class="mini-todo" onclick="calOpenItem('${x.kind}','${x.id}','${calSel}')" style="cursor:pointer">${badge}<div class="grow">${x.time?`<b style="color:var(--text-2);margin-right:4px">${x.time}</b>`:''}${esc(x.title)}${x.sub?`<div class="sub2">${esc(x.sub)}</div>`:''}</div></div>`;
   }).join('') : '<div style="font-size:13px;color:var(--text-3);padding:10px 0">這天沒有安排</div>';
 }
 
@@ -1380,7 +1487,8 @@ function syncPushData(now){
   const c = pushCfg(); if (!c.url || !c.token || !DB || !DB.email) return Promise.resolve();
   const data = {
     todos: [...D.todos.filter(t => t.status !== '完成' && t.dueDate).map(t => ({ title: t.title, dueDate: t.dueDate, dealer: dName(t.dealer) })),
-            ...D.notes.filter(n => n.status === '預定' && n.date && n.date >= addDays(D.today, -1)).map(n => ({ title: `${n.type}：${n.title}`, dueDate: n.date, dealer: dName(n.dealer) }))]
+            ...D.notes.filter(n => n.status === '預定' && n.date && n.date >= addDays(D.today, -1)).map(n => ({ title: `${n.type}：${n.title}`, dueDate: n.date, dealer: dName(n.dealer) })),
+            ...[0,1,2,3,4,5,6,7].flatMap(k => { const d = addDays(D.today, k); return recurList().filter(r => recOccursOn(r, d) && !recNote(r.id, d)).map(r => ({ title: `會議：${r.title}${r.time?' '+r.time:''}`, dueDate: d, dealer: dName(r.dealer) })); })]
       .sort((a,b)=>a.dueDate.localeCompare(b.dueDate)).slice(0, 200),
     cases: D.complaints.filter(x => x.status !== '已結案' && x.dueDate).map(x => ({ plate: x.plate, dealer: dName(x.dealer), dueDate: x.dueDate, category: x.category })).slice(0, 200)
   };
@@ -1409,6 +1517,7 @@ function renderAdmin(){
   $('catChips').innerHTML = chips('categories');
   if (!D.settings.rootCauses) D.settings.rootCauses = rootCauses().slice();
   $('causeChips').innerHTML = chips('rootCauses');
+  renderRecAdmin();
   if (!D.settings.noteTags) D.settings.noteTags = noteTags().slice();
   $('tagChips').innerHTML = (D.settings.noteTags||[]).map((x,i)=>`<span class="chip"><i class="dot" style="background:${tagColor(x)};border-radius:50%"></i>${esc(x)}<button onclick="removeListItem('noteTags',${i})" aria-label="刪除">×</button></span>`).join('');
   if (document.activeElement !== $('targetDaysInput')) $('targetDaysInput').value = targetDays();
@@ -1629,7 +1738,7 @@ function delTodo(id){
 
 /* ================= 預覽模式（尚未填 Firebase 設定時使用） ================= */
 function startDemo(){
-  const KEY = 'cts-demo-v6';
+  const KEY = 'cts-demo-v7';
   let db; try { db = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
   if (!db) {
     const t = todayStr(); let r = 7; const rnd = n => (r = (r*9301+49297)%233280, Math.floor(r/233280*n));
@@ -1654,14 +1763,18 @@ function startDemo(){
       {title:'追蹤高雄九和交車延誤改善方案', dealer:'860', dueDate:'', priority:'中', meeting:'12月服務會議'},
       {title:'確認上正汽車客休室滿意度問卷', dealer:'861', dueDate:addDays(t,-1), priority:'低', status:'完成', doneDate:t}
     ].map((x,i)=>({id:'T'+i, createdAt:t, complaintId:'', note:'', status:'待辦', doneDate:'', ...x}));
+    settings.recurring = [{id:'R1', title:'北區服務週會', weekdays:[1], interval:1, time:'09:30', start:addDays(weekStart(t),-28), end:'', dealer:'', attendees:'北區各廠服務經理', purpose:'上週待辦追蹤、客訴檢討、本週重點'}];
     const notes = [
+      {id:'N6', type:'會議', status:'已完成', title:'北區服務週會', date:addDays(weekStart(t),-7), time:'09:30', recurId:'R1', dealer:'', attendees:'北區各廠服務經理', tags:['營運'], sections:{topic:'客訴檢討', decision:'各廠本週內回覆逾期客訴'}, createdAt:addDays(t,-7)},
+      {id:'N7', type:'會議', status:'已完成', title:'北區服務週會', date:addDays(weekStart(t),-14), time:'09:30', recurId:'R1', dealer:'', attendees:'北區各廠服務經理', tags:['營運'], sections:{decision:'年底排班確認'}, createdAt:addDays(t,-14)},
       {id:'N1', type:'拜訪', status:'已完成', title:'建富汽車月度拜訪', date:addDays(t,-5), dealer:'553', attendees:'王廠長、陳主任', tags:['服務品質','人員'], sections:{obs:'客休室動線擁擠，假日等候時間長', issue:'冷氣返修案例 2 件，技師診斷不足', resp:'廠長同意安排技師複訓', decision:'1. 本月完成冷氣系統複訓\n2. 每週回報客訴處理進度', next:'下次拜訪確認複訓成效'}, createdAt:addDays(t,-5)},
       {id:'N2', type:'會議', status:'已完成', title:'12月服務會議', date:addDays(t,-2), dealer:'', attendees:'各廠服務經理', tags:['營運'], sections:{topic:'年底保養高峰排班', decision:'各廠提前排班；交車延誤需提前通知客戶', owner:'各廠服務經理'}, createdAt:addDays(t,-2)},
       {id:'N3', type:'拜訪', status:'已完成', title:'台中九和拜訪', date:addDays(t,-70), dealer:'650', attendees:'', tags:['教育訓練'], sections:{decision:'規劃專員溝通訓練'}, createdAt:addDays(t,-70)},
       {id:'N4', type:'拜訪', status:'預定', title:'建富汽車追蹤拜訪', date:addDays(t,2), dealer:'553', attendees:'王廠長', tags:['服務品質'], purpose:'確認冷氣複訓成效、檢討逾期客訴', createdAt:t},
       {id:'N5', type:'會議', status:'預定', title:'北區服務經理會議', date:addDays(t,5), dealer:'', attendees:'北區各廠', tags:['營運'], purpose:'第一季服務目標', createdAt:t}
     ];
-    todos[0].noteId = 'N1'; todos[2].noteId = 'N2'; todos[4].noteId = 'N2';
+    todos[0].noteId = 'N1'; todos[2].noteId = 'N2'; todos[4].noteId = 'N6';
+    todos.push({id:'T9', title:'確認年底排班表', status:'完成', doneDate:addDays(t,-10), dueDate:addDays(t,-10), priority:'中', noteId:'N7', createdAt:addDays(t,-14), complaintId:'', note:''});
     // 重複客訴示範：同一車牌
     complaints[1].plate = complaints[0].plate; complaints[1].date = addDays(complaints[0].date, 20) <= t ? addDays(complaints[0].date, 20) : complaints[1].date;
     complaints.filter(c=>c.status==='已結案').forEach((c,i) => { c.rootCause = settings.rootCauses[i % 5]; c.countermeasure = ['加強技師診斷訓練','交車前說明費用明細','調整預約排程','零件提前備料','結帳前確認客戶認知'][i % 5]; });
