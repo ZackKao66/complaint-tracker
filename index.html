@@ -11,6 +11,7 @@
 <title>客訴與待辦追蹤</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 :root{
@@ -481,6 +482,19 @@ table.t small{color:var(--text-3);margin-left:5px;font-size:11.5px}
             <div class="sub" style="margin-top:10px;font-size:12.5px;color:var(--text-2)">新增客訴時，預計結案日自動帶入「發生日期＋目標天數」。</div>
           </div>
           <div class="card">
+            <div class="card-h"><h3>早上推播提醒</h3><span class="hint">週一到週五 08:30</span></div>
+            <div class="form" style="grid-template-columns:1fr">
+              <label>推播服務網址<input type="text" id="pushUrl" placeholder="https://complaint-push.xxx.workers.dev" autocomplete="off" autocapitalize="off"></label>
+              <label>推播密碼<input type="text" id="pushToken" placeholder="與推播服務相同的密碼" autocomplete="off" autocapitalize="off"></label>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+              <button class="btn sm" onclick="savePushCfg()">儲存設定</button>
+              <button class="btn primary sm" onclick="enablePush()">在這台裝置開啟推播</button>
+              <button class="btn sm" onclick="testPush()">傳送測試推播</button>
+            </div>
+            <div id="pushStatus" style="font-size:12.5px;color:var(--text-2);margin-top:10px"></div>
+          </div>
+          <div class="card">
             <div class="card-h"><h3>資料匯出／備份</h3></div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
               <div style="font-size:13px;color:var(--text-2)">客訴、處理紀錄、待辦、拜訪會議紀錄匯出成一個 Excel 檔</div>
@@ -597,7 +611,7 @@ const dealerOpts = () => dealers().map(d => ({v:d.code, l:`${d.code} ${d.name}`}
 const emptyBox = (icon, text) => `<div class="empty">${IC[icon]||''}${text}</div>`;
 
 function write(p){ return Promise.resolve(p).then(() => {}, e => toast('同步失敗：' + (e && e.message || e))); }
-function onData(part){ ['notes','todos','logs','complaints'].forEach(k => { if (k in part && !Array.isArray(part[k])) part[k] = []; }); if (part.complaints) part.complaints.forEach(c => { if (c.status !== '已結案') c.status = '處理中'; }); Object.assign(D, part); D.today = todayStr(); render(); }
+function onData(part){ ['notes','todos','logs','complaints'].forEach(k => { if (k in part && !Array.isArray(part[k])) part[k] = []; }); if (part.complaints) part.complaints.forEach(c => { if (c.status !== '已結案') c.status = '處理中'; }); Object.assign(D, part); D.today = todayStr(); render(); syncPushData(); }
 
 /* ================= 導覽 ================= */
 function show(v){
@@ -985,6 +999,68 @@ async function exportExcel(){
   toast('已匯出 Excel');
 }
 
+/* ---------- 早上推播 ---------- */
+const pushCfg = () => D.settings.push || {};
+const pushSupported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function u8(s){ s = s.replace(/-/g,'+').replace(/_/g,'/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
+async function pushPost(path, body){
+  const c = pushCfg(); if (!c.url || !c.token) throw new Error('請先填寫推播服務網址和推播密碼');
+  const r = await fetch(c.url.replace(/\/+$/,'') + path, { method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({ token: c.token, ...body }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || ('連線失敗 ' + r.status));
+  return j;
+}
+async function renderPushStatus(){
+  const el = $('pushStatus'); if (!el) return;
+  if (!pushSupported()) { el.innerHTML = '這個瀏覽器不支援推播' + (/iPhone|iPad/.test(navigator.userAgent) && !isStandalone() ? '。iPhone 請從主畫面的 App 圖示打開再設定。' : '。'); return; }
+  let sub = null; try { const reg = await navigator.serviceWorker.getRegistration(); sub = reg && await reg.pushManager.getSubscription(); } catch(e) {}
+  const perm = Notification.permission;
+  el.innerHTML = sub && perm === 'granted' ? '<span style="color:var(--ok);font-weight:600">● 這台裝置已開啟推播</span>' : perm === 'denied' ? '<span style="color:var(--bad)">通知權限被拒絕，請到手機「設定」裡允許這個 App 的通知</span>' : '這台裝置尚未開啟推播';
+}
+function savePushCfg(){
+  const url = $('pushUrl').value.trim(), token = $('pushToken').value.trim();
+  if (!/^https:\/\//.test(url)) { toast('網址要以 https:// 開頭'); return; }
+  if (!token) { toast('請輸入推播密碼'); return; }
+  saveSettings({ push: { url, token } }); lastPushSync = ''; toast('已儲存推播設定');
+}
+async function enablePush(){
+  try {
+    if (!pushSupported()) { toast('這個瀏覽器不支援推播'); return; }
+    if (!pushCfg().url) { toast('請先儲存推播服務網址和密碼'); return; }
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') { toast('沒有取得通知權限'); renderPushStatus(); return; }
+    const reg = await navigator.serviceWorker.ready;
+    const { publicKey } = await (await fetch(pushCfg().url.replace(/\/+$/,'') + '/vapid')).json();
+    let sub = await reg.pushManager.getSubscription();
+    if (sub) { const cur = sub.options && sub.options.applicationServerKey; if (cur && btoa(String.fromCharCode(...new Uint8Array(cur))) !== btoa(String.fromCharCode(...u8(publicKey)))) { await sub.unsubscribe(); sub = null; } }
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(publicKey) });
+    const device = /iPhone/.test(navigator.userAgent) ? 'iPhone' : /Android/.test(navigator.userAgent) ? 'Android' : '電腦';
+    const r = await pushPost('/subscribe', { subscription: sub.toJSON(), device });
+    lastPushSync = ''; syncPushData();
+    toast(`已開啟推播（共 ${r.devices} 台裝置）`); renderPushStatus();
+  } catch(e) { toast('開啟失敗：' + e.message); }
+}
+async function testPush(){
+  try { await syncPushData(true); const r = await pushPost('/test', {}); toast(r.sent ? `已送出測試推播到 ${r.sent} 台裝置` : (r.devices ? '送出失敗：' + (r.errors[0]||'') : '還沒有裝置開啟推播')); }
+  catch(e) { toast('測試失敗：' + e.message); }
+}
+let lastPushSync = '', pushTimer = null;
+function syncPushData(now){
+  const c = pushCfg(); if (!c.url || !c.token || !DB || !DB.email) return Promise.resolve();
+  const data = {
+    todos: D.todos.filter(t => t.status !== '完成' && t.dueDate).map(t => ({ title: t.title, dueDate: t.dueDate, dealer: dName(t.dealer) })).sort((a,b)=>a.dueDate.localeCompare(b.dueDate)).slice(0, 200),
+    cases: D.complaints.filter(x => x.status !== '已結案' && x.dueDate).map(x => ({ plate: x.plate, dealer: dName(x.dealer), dueDate: x.dueDate, category: x.category })).slice(0, 200)
+  };
+  const sig = JSON.stringify(data);
+  if (sig === lastPushSync) return Promise.resolve();
+  clearTimeout(pushTimer);
+  const run = () => pushPost('/sync', { data }).then(() => { lastPushSync = sig; }).catch(() => {});
+  if (now) return run();
+  pushTimer = setTimeout(run, 4000);
+  return Promise.resolve();
+}
+
 /* ---------- 後台設定頁 ---------- */
 function renderAdmin(){
   let html = '';
@@ -1003,6 +1079,9 @@ function renderAdmin(){
   $('causeChips').innerHTML = chips('rootCauses');
   if (document.activeElement !== $('targetDaysInput')) $('targetDaysInput').value = targetDays();
   $('whoami').textContent = DB && DB.email ? DB.email : '預覽模式（資料只存在這台裝置）';
+  if (document.activeElement !== $('pushUrl')) $('pushUrl').value = pushCfg().url || '';
+  if (document.activeElement !== $('pushToken')) $('pushToken').value = pushCfg().token || '';
+  renderPushStatus();
 }
 function saveSettings(part){ D.settings = {...D.settings, ...part}; render(); return write(DB.saveSettings(part)); }
 function addListItem(key, inputId){
