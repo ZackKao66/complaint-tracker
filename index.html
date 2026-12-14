@@ -305,10 +305,10 @@ table.t td.n{text-align:right;font-variant-numeric:tabular-nums}
         <div class="seg" id="todoSeg"><button class="on" data-v="open">未完成</button><button data-v="done">已完成</button></div>
       </div>
       <div class="quick">
-        <input type="text" id="qTitle" placeholder="快速新增：例如 致電建富確認返修進度" onkeydown="if(event.key==='Enter')quickAdd()">
+        <input type="text" id="qTitle" placeholder="輸入待辦事項，例如 致電建富確認返修進度" enterkeyhint="done" onkeydown="if(event.key==='Enter'&&!event.isComposing)quickAdd()">
         <input type="date" id="qDue">
         <select id="qDealer"></select>
-        <button class="btn primary" onclick="quickAdd()">新增</button>
+        <button class="btn primary" onclick="quickAdd()">＋ 新增待辦</button>
       </div>
       <div id="todoList"></div>
     </section>
@@ -505,6 +505,7 @@ function renderTrend(all, start){
   while (m <= D.today.slice(0,7)) { months.push(m); m = monthStart(m+'-01', -1).slice(0,7); }
   const cs = cats();
   $('trendLegend').innerHTML = cs.map((c,i)=>`<span><i class="dot" style="background:${CAT_HEX[i]}"></i>${esc(c)}</span>`).join('');
+  if (!$('trendChart')) return;
   if (typeof Chart === 'undefined') { $('trendChart').parentElement.innerHTML = '<div class="empty">圖表元件載入失敗，請檢查網路</div>'; return; }
   const datasets = cs.map((c,i) => ({
     label: c, data: months.map(mm => all.filter(x => x.category===c && (x.date||'').slice(0,7)===mm).length),
@@ -611,7 +612,8 @@ function toggleTodo(id){
   saveTodoObj(t); toast(t.status==='完成' ? '已完成 ✓' : '已改回未完成');
 }
 function quickAdd(){
-  const title = $('qTitle').value.trim(); if (!title) { $('qTitle').focus(); return; }
+  const title = $('qTitle').value.trim();
+  if (!title) { openTodoForm(); return; }  // 沒打字就開完整的新增表單
   saveTodoObj({title, dueDate:$('qDue').value, dealer:$('qDealer').value, priority:'中', status:'待辦', complaintId:'', note:''});
   $('qTitle').value=''; toast('已新增待辦');
 }
