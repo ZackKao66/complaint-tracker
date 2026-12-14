@@ -324,7 +324,7 @@ table.t small{color:var(--text-3);margin-left:5px;font-size:11.5px}
     <section id="v-todos">
       <div class="page-head">
         <div><h1>待辦事項</h1><div class="sub" id="todoSub"></div></div>
-        <div class="seg" id="todoSeg"><button class="on" data-v="open">未完成</button><button data-v="done">已完成</button></div>
+        <div class="filters"><select id="tMeeting" class="hidden" title="依會議篩選"></select><div class="seg" id="todoSeg"><button class="on" data-v="open">未完成</button><button data-v="done">已完成</button></div></div>
       </div>
       <div class="stat-strip" id="todoStats"></div>
       <div class="composer desk-only">
@@ -368,7 +368,7 @@ table.t small{color:var(--text-3);margin-left:5px;font-size:11.5px}
       <div class="grid g4">
         <div class="card kpi" onclick="show('todos')"><div class="lbl"><i style="background:var(--navy)"></i>今天要處理的待辦</div><div class="num" id="kTodo">0</div><div class="foot" id="kTodoF"></div></div>
         <div class="card kpi" onclick="todoMode='done';syncTodoSeg();show('todos')"><div class="lbl"><i style="background:var(--ok)"></i>本週完成待辦</div><div class="num" id="kDone">0</div><div class="foot" id="kDoneF"></div></div>
-        <div class="card kpi" onclick="goCases('open')"><div class="lbl"><i style="background:var(--bad)"></i>未結案客訴</div><div class="num" id="kOpen">0</div><div class="foot" id="kOpenF"></div></div>
+        <div class="card kpi" onclick="goCases('open')"><div class="lbl"><i style="background:var(--bad)"></i>處理中客訴</div><div class="num" id="kOpen">0</div><div class="foot" id="kOpenF"></div></div>
         <div class="card kpi" onclick="goCases('all')"><div class="lbl"><i style="background:var(--s1)"></i>期間新增客訴</div><div class="num" id="kNew">0</div><div class="foot" id="kNewF"></div></div>
       </div>
       <div class="grid g-main mt">
@@ -453,7 +453,7 @@ table.t small{color:var(--text-3);margin-left:5px;font-size:11.5px}
 <div class="loading" id="loading"><div class="spin"></div>載入中…</div>
 <script>
 /* ================= 狀態與工具 ================= */
-const STATUSES = ['新案','處理中','待客戶回覆','已結案'];
+const STATUSES = ['處理中','已結案'];
 const CAT_HEX = ['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17'];
 const WEEK = ['日','一','二','三','四','五','六'];
 const DEFAULT_SETTINGS = {
@@ -510,6 +510,8 @@ const catColor = c => CAT_HEX[cats().indexOf(c)] || '#97a0ad';
 const isOverC = c => c.status !== '已結案' && c.dueDate && c.dueDate < D.today;
 const isOverT = t => t.status !== '完成' && t.dueDate && t.dueDate < D.today;
 const openTodos = () => D.todos.filter(t => t.status !== '完成');
+const meetings = () => { const seen = {}; D.todos.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')).forEach(t => { const x = (t.meeting||'').trim(); if (x) seen[x] = 1; }); return Object.keys(seen); };
+const matchMeeting = t => { const f = $('tMeeting').value; return !f || (t.meeting||'').trim() === f; };
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2000); }
 function loading(on){ $('loading').classList.toggle('hidden', !on); }
 function opt(list, sel, first){ return (first!==undefined?`<option value="">${first}</option>`:'') + list.map(x => { const v = typeof x==='object'?x.v:x, l = typeof x==='object'?x.l:x; return `<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(l)}</option>`; }).join(''); }
@@ -517,7 +519,7 @@ const dealerOpts = () => dealers().map(d => ({v:d.code, l:`${d.code} ${d.name}`}
 const emptyBox = (icon, text) => `<div class="empty">${IC[icon]||''}${text}</div>`;
 
 function write(p){ return Promise.resolve(p).then(() => {}, e => toast('同步失敗：' + (e && e.message || e))); }
-function onData(part){ Object.assign(D, part); D.today = todayStr(); render(); }
+function onData(part){ if (part.complaints) part.complaints.forEach(c => { if (c.status !== '已結案') c.status = '處理中'; }); Object.assign(D, part); D.today = todayStr(); render(); }
 
 /* ================= 導覽 ================= */
 function show(v){
@@ -571,8 +573,12 @@ function fillSelects(){
 /* ---------- 待辦 ---------- */
 function syncTodoSeg(){ document.querySelectorAll('#todoSeg button').forEach(x => x.classList.toggle('on', x.dataset.v===todoMode)); }
 document.querySelectorAll('#todoSeg button').forEach(b => b.onclick = () => { todoMode = b.dataset.v; syncTodoSeg(); renderTodos(); });
+document.getElementById('tMeeting').onchange = () => renderTodos();
 function renderTodos(){
   syncTodoSeg();
+  const ms = meetings(), curM = $('tMeeting').value;
+  $('tMeeting').innerHTML = opt(ms, ms.includes(curM) ? curM : '', '全部會議');
+  $('tMeeting').classList.toggle('hidden', !ms.length);
   const open = openTodos(), wkEnd = addDays(D.today, 7);
   const over = open.filter(isOverT).length, today = open.filter(t => t.dueDate===D.today).length;
   const week = open.filter(t => t.dueDate > D.today && t.dueDate <= wkEnd).length;
@@ -580,15 +586,16 @@ function renderTodos(){
   $('todoSub').textContent = `${D.today.replace(/-/g,'/')}（週${WEEK[parseD(D.today).getDay()]}）・未完成 ${open.length} 項`;
   $('todoStats').innerHTML = `<div class="stat ${over?'bad':''}"><b>${over}</b><span>已逾期</span></div><div class="stat ${today?'warn':''}"><b>${today}</b><span>今天到期</span></div><div class="stat"><b>${week}</b><span>7 天內</span></div><div class="stat"><b>${doneWk}</b><span>本週完成</span></div>`;
   let html = '';
+  const openF = open.filter(matchMeeting);
   if (todoMode === 'open') {
     const pr = {'高':0,'中':1,'低':2};
     [['已逾期', t=>t.dueDate && t.dueDate<D.today, 'bad'], ['今天', t=>t.dueDate===D.today], ['7 天內', t=>t.dueDate>D.today && t.dueDate<=wkEnd], ['之後', t=>t.dueDate>wkEnd], ['未設期限', t=>!t.dueDate]].forEach(([name, fn, cls]) => {
-      const g = open.filter(fn).sort((a,b)=>(a.dueDate||'').localeCompare(b.dueDate||'') || (pr[a.priority]??1)-(pr[b.priority]??1));
+      const g = openF.filter(fn).sort((a,b)=>(a.dueDate||'').localeCompare(b.dueDate||'') || (pr[a.priority]??1)-(pr[b.priority]??1));
       if (g.length) html += `<div class="group-t ${cls||''}">${name}<span class="n">${g.length}</span></div><div class="todo-list">${g.map(todoRow).join('')}</div>`;
     });
-    if (!open.length) html = `<div class="todo-list">${emptyBox('done','目前沒有未完成的待辦')}</div>`;
+    if (!openF.length) html = `<div class="todo-list">${emptyBox('done', $('tMeeting').value ? '這個會議的待辦都完成了' : '目前沒有未完成的待辦')}</div>`;
   } else {
-    const done = D.todos.filter(t=>t.status==='完成').sort((a,b)=>(b.doneDate||'').localeCompare(a.doneDate||''));
+    const done = D.todos.filter(t=>t.status==='完成' && matchMeeting(t)).sort((a,b)=>(b.doneDate||'').localeCompare(a.doneDate||''));
     html = `<div class="todo-list" style="margin-top:14px">${done.length ? done.slice(0,100).map(todoRow).join('') : emptyBox('inbox','還沒有完成的項目')}</div>`;
   }
   $('todoList').innerHTML = html;
@@ -600,7 +607,7 @@ function todoRow(t){
   return `<div class="todo ${done?'done':''} ${t.priority==='高'&&!done?'pri-high':''}">
     <button class="chk ${done?'on':''}" onclick="toggleTodo('${t.id}')" aria-label="完成">${IC.check}</button>
     <div class="body" onclick="openTodoForm('${t.id}')"><div class="title">${esc(t.title)}</div>
-      <div class="meta">${due?`<span class="due ${due.c}">${IC.cal}${due.t}</span>`:''}${done&&t.doneDate?`<span class="due">完成於 ${md(t.doneDate)}</span>`:''}${t.priority==='高'&&!done?'<span class="badge b-over">高優先</span>':''}${t.dealer?`<span class="badge b-gray">${esc(dName(t.dealer))}</span>`:''}${c?`<span class="badge b-gray">客訴 ${esc(c.plate||'')}</span>`:''}${t.status==='進行中'?'<span class="badge st-處理中">進行中</span>':''}</div>
+      <div class="meta">${due?`<span class="due ${due.c}">${IC.cal}${due.t}</span>`:''}${done&&t.doneDate?`<span class="due">完成於 ${md(t.doneDate)}</span>`:''}${t.priority==='高'&&!done?'<span class="badge b-over">高優先</span>':''}${t.dealer?`<span class="badge b-gray">${esc(dName(t.dealer))}</span>`:''}${t.meeting?`<span class="badge b-gray">會議・${esc(t.meeting)}</span>`:''}${c?`<span class="badge b-gray">客訴 ${esc(c.plate||'')}</span>`:''}${t.status==='進行中'?'<span class="badge st-處理中">進行中</span>':''}</div>
       ${t.note?`<div class="note">${esc(t.note)}</div>`:''}</div></div>`;
 }
 function saveTodoObj(t){
@@ -625,7 +632,7 @@ function quickAdd(){
 /* ---------- 客訴清單 ---------- */
 function matchStatus(c, v){ if (v==='all') return true; if (v==='open') return c.status!=='已結案'; if (v==='over') return isOverC(c); return c.status===v; }
 function renderCases(){
-  const segs = [['open','未結案'],['over','逾期'],...STATUSES.map(s=>[s,s]),['all','全部']];
+  const segs = [['open','處理中'],['over','逾期'],['已結案','已結案'],['all','全部']];
   $('caseStatusSeg').innerHTML = segs.map(([v,l]) => `<button class="${caseStatus===v?'on':''}" onclick="caseStatus='${v}';renderCases()">${l}<span class="c">${D.complaints.filter(c => matchStatus(c, v)).length}</span></button>`).join('');
   const dl = $('cDealer').value, pend = $('cAdv').dataset.pending, cur = pend || $('cAdv').value;
   const advs = [...new Set(D.complaints.filter(c => (!dl || c.dealer===dl) && c.advisor).map(c=>c.advisor.trim()))].sort();
@@ -635,7 +642,7 @@ function renderCases(){
       (!q || [c.plate,c.content,c.advisor,c.model,dName(c.dealer),c.site,c.resolution].join(' ').toLowerCase().includes(q)))
     .sort((a,b) => (isOverC(b)-isOverC(a)) || (b.date||'').localeCompare(a.date||'') || (b.createdAt||'').localeCompare(a.createdAt||''));
   const openN = D.complaints.filter(c=>c.status!=='已結案').length, overN = D.complaints.filter(isOverC).length;
-  $('caseSub').textContent = `未結案 ${openN} 件${overN?`・逾期 ${overN} 件`:''}・目前顯示 ${list.length} 件`;
+  $('caseSub').textContent = `處理中 ${openN} 件${overN?`・逾期 ${overN} 件`:''}・目前顯示 ${list.length} 件`;
   $('caseList').innerHTML = list.length ? list.map(c => {
     const age = c.status==='已結案' ? `${Math.max(0,diffDays(c.date,c.closedDate||c.date))} 天結案` : `已開 ${Math.max(0,diffDays(c.date,D.today))} 天`;
     const bits = [`<span class="badge b-gray"><i class="dot" style="background:${catColor(c.category)}"></i>${esc(c.category)}</span>`];
@@ -704,7 +711,7 @@ function renderDealerTable(inP, todos){
     return {d, todo: ot.length, open: oc.length, over, period: inP.filter(c=>c.dealer===d.code).length};
   }).sort((a,b) => b.over-a.over || b.open-a.open || b.todo-a.todo || b.period-a.period);
   const z = n => n ? n : '<span class="z">0</span>';
-  $('dealerTable').innerHTML = rows.length ? `<thead><tr><th>經銷商</th><th class="n">待辦</th><th class="n">未結案</th><th class="n">逾期</th><th class="n">期間客訴</th></tr></thead><tbody>` +
+  $('dealerTable').innerHTML = rows.length ? `<thead><tr><th>經銷商</th><th class="n">待辦</th><th class="n">處理中客訴</th><th class="n">逾期</th><th class="n">期間客訴</th></tr></thead><tbody>` +
     rows.map(r => `<tr onclick="goCases('all',{dealer:'${esc(r.d.code)}'})"><td><b style="font-weight:600">${esc(r.d.name)}</b><small>${esc(r.d.code)}</small></td><td class="n">${z(r.todo)}</td><td class="n">${z(r.open)}</td><td class="n">${r.over?`<span class="red">${r.over}</span>`:'<span class="z">0</span>'}</td><td class="n">${z(r.period)}</td></tr>`).join('') + '</tbody>'
     : `<tbody><tr><td>${emptyBox('inbox','請先到後台新增經銷商')}</td></tr></tbody>`;
 }
@@ -739,7 +746,7 @@ function renderAdvisors(list){
   const m = {};
   list.forEach(c => { const a = (c.advisor||'').trim(); if(!a) return; const k = c.dealer+'|'+a; (m[k] = m[k] || {dealer:c.dealer, name:a, n:0, open:0, cat:{}}); m[k].n++; if(c.status!=='已結案') m[k].open++; m[k].cat[c.category]=(m[k].cat[c.category]||0)+1; });
   const rows = Object.values(m).sort((a,b)=>b.n-a.n || b.open-a.open).slice(0,10), cs = cats();
-  $('advTable').innerHTML = rows.length ? `<thead><tr><th>#</th><th>服務專員</th><th class="n">件數</th><th class="n">未結案</th><th>分類</th></tr></thead><tbody>` +
+  $('advTable').innerHTML = rows.length ? `<thead><tr><th>#</th><th>服務專員</th><th class="n">件數</th><th class="n">處理中</th><th>分類</th></tr></thead><tbody>` +
     rows.map((r,i) => `<tr onclick='goCases("all",${JSON.stringify({dealer:r.dealer,advisor:r.name}).replace(/'/g,"&#39;")})'><td style="color:var(--text-3)">${i+1}</td><td><b style="font-weight:600">${esc(r.name)}</b><small>${esc(dName(r.dealer))}</small></td><td class="n"><b>${r.n}</b></td><td class="n">${r.open?`<span class="red">${r.open}</span>`:'<span class="z">0</span>'}</td>
       <td><div class="minibar" title="${esc(cs.map(c=>c+' '+(r.cat[c]||0)).join('、'))}">${cs.map((c,j)=>r.cat[c]?`<span style="flex:${r.cat[c]};background:${CAT_HEX[j]}"></span>`:'').join('')}</div></td></tr>`).join('') + '</tbody>'
     : `<tbody><tr><td>${emptyBox('inbox','期間內沒有填寫服務專員的客訴')}</td></tr></tbody>`;
@@ -825,7 +832,7 @@ document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); }
 function segPick(b){ b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b)); }
 
 function openCaseForm(id){
-  const c = id ? {...D.complaints.find(x=>x.id===id)} : {date:D.today, severity:'中', status:'新案', dealer:$('cDealer').value||''};
+  const c = id ? {...D.complaints.find(x=>x.id===id)} : {date:D.today, severity:'中', status:'處理中', dealer:$('cDealer').value||''};
   const modelList = models().includes(c.model) || !c.model ? models() : [...models(), c.model];
   modal(id?'編輯客訴':'新增客訴', `<div class="form">
     <label><span class="req">車牌</span><input type="text" id="f_plate" value="${esc(c.plate)}" placeholder="ABC-1234" style="text-transform:uppercase;font-weight:700;letter-spacing:.04em" autocomplete="off" autocapitalize="characters"></label>
@@ -854,7 +861,7 @@ function saveCase(id){
   const g = k => $('f_'+k) ? $('f_'+k).value.trim() : (base[k]||'');
   const c = {...base, plate:g('plate').toUpperCase(), model:g('model'), dealer:g('dealer'), site:g('site'), date:g('date'),
     advisor:g('advisor'), category:g('category'), severity:($('f_sev').querySelector('.on')||{}).textContent||'',
-    dueDate:g('due'), content:g('content'), status: id ? g('status') : '新案', resolution: id ? g('resolution') : ''};
+    dueDate:g('due'), content:g('content'), status: id ? g('status') : '處理中', resolution: id ? g('resolution') : ''};
   if (!c.plate || !c.date || !c.dealer || !c.category || !c.content) { toast('請填寫標 * 的欄位'); return; }
   const isNew = !id;
   if (isNew) { c.id = newId('C'); c.createdAt = nowStr(); }
@@ -863,7 +870,7 @@ function saveCase(id){
   c.updatedAt = nowStr();
   const statusLog = !isNew && base.status !== c.status ? base.status + ' → ' + c.status : null;
   write(DB.saveComplaint(c));
-  if (isNew) write(DB.saveLog({id:newId('L'), complaintId:c.id, time:nowStr(), note:'建立案件', status:'新案'}));
+  if (isNew) write(DB.saveLog({id:newId('L'), complaintId:c.id, time:nowStr(), note:'建立案件', status:'處理中'}));
   else if (statusLog) write(DB.saveLog({id:newId('L'), complaintId:c.id, time:nowStr(), note:'編輯案件', status:statusLog}));
   toast(isNew ? '已新增客訴' : '已更新');
   setTimeout(() => openCase(c.id), 50);
@@ -917,6 +924,7 @@ function openTodoForm(id, complaintId){
     <label>優先<div class="seg" id="t_pri">${['高','中','低'].map(s=>`<button type="button" class="${t.priority===s?'on':''}" onclick="segPick(this)">${s}</button>`).join('')}</div></label>
     <label>經銷商<select id="t_dealer">${opt(dealerOpts(), t.dealer, '不指定')}</select></label>
     <label>關聯客訴<select id="t_case">${opt(caseOpts, t.complaintId, '不關聯')}</select></label>
+    <label class="full">來源會議<input type="text" id="t_meeting" value="${esc(t.meeting)}" list="meetingList" placeholder="選填，例如 12月服務會議" autocomplete="off"><datalist id="meetingList">${meetings().map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label>
     <label class="full">備註<textarea id="t_note" style="min-height:76px" placeholder="選填">${esc(t.note)}</textarea></label>
     ${id?`<label class="w2">狀態<select id="t_status">${opt(['待辦','進行中','完成'], t.status)}</select></label>`:''}
   </div>`, `${id?`<button class="btn danger l" onclick="delTodo('${id}')">刪除</button>`:''}<button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="saveTodo('${id||''}','${complaintId||''}')">儲存</button>`);
@@ -925,7 +933,7 @@ function openTodoForm(id, complaintId){
 function saveTodo(id, fromCase){
   const base = id ? D.todos.find(x=>x.id===id) : {};
   const t = {...base, title:$('t_title').value.trim(), dueDate:$('t_due').value, priority:($('t_pri').querySelector('.on')||{}).textContent||'中',
-    dealer:$('t_dealer').value, complaintId:$('t_case').value, note:$('t_note').value.trim(), status: id ? $('t_status').value : '待辦'};
+    dealer:$('t_dealer').value, complaintId:$('t_case').value, meeting:$('t_meeting').value.trim(), note:$('t_note').value.trim(), status: id ? $('t_status').value : '待辦'};
   if (!t.title) { toast('請輸入事項'); return; }
   saveTodoObj(t); toast('已儲存待辦');
   fromCase ? setTimeout(() => openCase(fromCase), 50) : closeModal();
@@ -937,7 +945,7 @@ function delTodo(id){
 
 /* ================= 預覽模式（尚未填 Firebase 設定時使用） ================= */
 function startDemo(){
-  const KEY = 'cts-demo-v3';
+  const KEY = 'cts-demo-v4';
   let db; try { db = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
   if (!db) {
     const t = todayStr(); let r = 7; const rnd = n => (r = (r*9301+49297)%233280, Math.floor(r/233280*n));
@@ -957,9 +965,9 @@ function startDemo(){
     const todos = [
       {title:'致電建富確認冷氣返修進度', dealer:'553', dueDate:addDays(t,-2), priority:'高'},
       {title:'週報：提醒各廠預約保養等候時間', dueDate:t, priority:'中'},
-      {title:'拜訪台中九和，檢討專員溝通問題', dealer:'650', dueDate:addDays(t,3), priority:'中'},
+      {title:'拜訪台中九和，檢討專員溝通問題', dealer:'650', dueDate:addDays(t,3), priority:'中', meeting:'12月服務會議'},
       {title:'整理本月客訴摘要給主管', dueDate:addDays(t,10), priority:'低'},
-      {title:'追蹤高雄九和交車延誤改善方案', dealer:'860', dueDate:'', priority:'中'},
+      {title:'追蹤高雄九和交車延誤改善方案', dealer:'860', dueDate:'', priority:'中', meeting:'12月服務會議'},
       {title:'確認上正汽車客休室滿意度問卷', dealer:'861', dueDate:addDays(t,-1), priority:'低', status:'完成', doneDate:t}
     ].map((x,i)=>({id:'T'+i, createdAt:t, complaintId:'', note:'', status:'待辦', doneDate:'', ...x}));
     db = {complaints, logs, todos, settings};
