@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="客訴追蹤">
+<title>客訴與待辦追蹤</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+
+:root{
+  --navy:#1f3a5f; --navy-2:#2b4c77; --bg:#f4f6f9; --card:#ffffff; --line:#e3e7ee;
+  --text:#1b2430; --text-2:#5d6878; --text-3:#8a94a3;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --ok:#0a8a3a; --ok-bg:#e6f5ec; --warn:#a86a00; --warn-bg:#fff4dc;
+  --bad:#c62f30; --bad-bg:#fdeaea; --info:#1f63b8; --info-bg:#e8f1fc;
+  --radius:12px; --shadow:0 1px 2px rgba(20,30,50,.06),0 2px 8px rgba(20,30,50,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:15px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+/* 側邊欄（桌機） */
+.side{width:220px;background:var(--navy);color:#fff;padding:20px 14px;position:sticky;top:0;height:100vh;flex-shrink:0;display:flex;flex-direction:column;gap:4px}
+.brand{font-weight:700;font-size:17px;padding:4px 10px 18px;line-height:1.35}
+.brand small{display:block;font-weight:400;font-size:12px;opacity:.7;margin-top:2px}
+.nav-btn{display:flex;align-items:center;gap:10px;background:none;border:0;color:#cfd9e6;padding:10px 12px;border-radius:8px;text-align:left;font-size:15px}
+.nav-btn svg{width:20px;height:20px;flex-shrink:0}
+.nav-btn.active,.nav-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+.nav-btn .cnt{margin-left:auto;background:#ec4647;color:#fff;border-radius:10px;font-size:11px;padding:1px 7px;font-weight:600}
+.side .add-main{margin-top:14px;background:#fff;color:var(--navy);border:0;border-radius:8px;padding:10px;font-weight:600}
+.side .foot{margin-top:auto;font-size:12px;opacity:.6;padding:0 10px}
+main{flex:1;min-width:0;padding:24px 28px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+.sub{color:var(--text-2);font-size:13px;margin-top:2px}
+/* 底部導覽（手機） */
+.bottom{display:none}
+.fab{display:none}
+@media (max-width:860px){
+  .side{display:none}
+  main{padding:16px 14px calc(84px + env(safe-area-inset-bottom))}
+  .bottom{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:30}
+  .bottom button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--text-3);padding:4px 0;position:relative}
+  .bottom button svg{width:22px;height:22px}
+  .bottom button.active{color:var(--navy);font-weight:600}
+  .bottom .cnt{position:absolute;top:0;left:calc(50% + 6px);background:#ec4647;color:#fff;border-radius:9px;font-size:10px;padding:0 5px}
+  .fab{display:flex;position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;
+    background:var(--navy);color:#fff;border:0;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(31,58,95,.35);z-index:31}
+  .fab svg{width:26px;height:26px}
+  h1{font-size:20px}
+}
+/* 通用元件 */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+.card h3{margin:0 0 12px;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
+.card h3 .hint{font-weight:400;font-size:12px;color:var(--text-3)}
+.grid{display:grid;gap:14px}
+.grid > *{min-width:0}
+.kpis{grid-template-columns:repeat(4,1fr)}
+.two{grid-template-columns:3fr 2fr}
+@media (max-width:1100px){.two{grid-template-columns:1fr}}
+@media (max-width:860px){.kpis{grid-template-columns:repeat(2,1fr);gap:10px}}
+.kpi{padding:14px 16px;cursor:pointer}
+.kpi .lbl{font-size:13px;color:var(--text-2)}
+.kpi .num{font-size:30px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi .num small{font-size:14px;font-weight:500;color:var(--text-2);margin-left:3px}
+.kpi .foot{font-size:12px;margin-top:6px;color:var(--text-3)}
+.kpi .foot.bad{color:var(--bad)} .kpi .foot.ok{color:var(--ok)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select,input[type=text],input[type=date],input[type=search],input[type=tel],textarea{
+  background:#fff;border:1px solid #d3d9e2;border-radius:8px;padding:8px 10px;min-height:38px;outline:none}
+select:focus,input:focus,textarea:focus{border-color:var(--navy-2);box-shadow:0 0 0 3px rgba(43,76,119,.12)}
+textarea{width:100%;resize:vertical;min-height:84px}
+.btn{border:1px solid #d3d9e2;background:#fff;border-radius:8px;padding:8px 14px;min-height:38px;font-weight:500}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.danger{color:var(--bad);border-color:#f0c4c4}
+.btn.sm{padding:5px 10px;min-height:32px;font-size:13px}
+.seg{display:inline-flex;background:#e9edf3;border-radius:9px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:7px;font-size:13px;color:var(--text-2)}
+.seg button.on{background:#fff;color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 8px;border-radius:20px;font-weight:600;white-space:nowrap}
+.st-新案{background:var(--info-bg);color:var(--info)}
+.st-處理中{background:var(--warn-bg);color:var(--warn)}
+.st-待客戶回覆{background:#f0ebfd;color:#5b3fc9}
+.st-已結案{background:var(--ok-bg);color:var(--ok)}
+.b-over{background:var(--bad-bg);color:var(--bad)}
+.b-gray{background:#eef1f5;color:var(--text-2);font-weight:500}
+.sev{font-size:12px;font-weight:600}
+.sev-高{color:var(--bad)} .sev-中{color:var(--warn)} .sev-低{color:var(--text-3)}
+.dot{width:9px;height:9px;border-radius:2px;display:inline-block;flex-shrink:0}
+/* 排行條 */
+.rank{display:flex;flex-direction:column;gap:9px}
+.rank-row{display:grid;grid-template-columns:118px 1fr 34px;align-items:center;gap:10px;font-size:13px}
+.rank-row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-row .nm small{color:var(--text-3);margin-left:4px}
+.rank-row .bar{height:14px;background:#eef1f5;border-radius:0 4px 4px 0;position:relative}
+.rank-row .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--s1);border-radius:0 4px 4px 0}
+.rank-row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.rank-row:hover .bar i{filter:brightness(.9)}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{text-align:left;font-weight:600;color:var(--text-2);padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{padding:8px;white-space:nowrap;border-bottom:1px solid #f0f2f6;vertical-align:middle}
+table.t td.n{text-align:right;font-variant-numeric:tabular-nums}
+.minibar{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px;min-width:70px;background:#fff}
+.minibar span{display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-2)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.chart-box{position:relative;height:260px}
+/* 清單 */
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;cursor:pointer;border-left:4px solid transparent}
+.item:hover{box-shadow:0 2px 12px rgba(20,30,50,.1)}
+.item.over{border-left-color:var(--bad)}
+.item .row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.item .row1 .who{font-weight:600}
+.item .row1 .r{margin-left:auto;display:flex;gap:6px;align-items:center}
+.item .meta{font-size:12.5px;color:var(--text-2);margin-top:6px;display:flex;gap:12px;flex-wrap:wrap}
+.item .txt{margin-top:7px;font-size:14px;color:#2e3846;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.empty{text-align:center;color:var(--text-3);padding:36px 10px;font-size:14px}
+.att{display:flex;flex-direction:column}
+.att-row{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0f2f6;font-size:14px;cursor:pointer}
+.att-row:last-child{border-bottom:0}
+.att-row .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att-row .d{font-size:12px;color:var(--text-3);white-space:nowrap}
+/* 待辦 */
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.quick input[type=text]{flex:1;min-width:200px}
+.group-t{font-size:13px;font-weight:700;color:var(--text-2);margin:16px 2px 8px;display:flex;gap:6px;align-items:center}
+.group-t.bad{color:var(--bad)}
+.todo{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:10px;box-shadow:var(--shadow);padding:12px 14px;margin-bottom:8px}
+.chk{width:24px;height:24px;border-radius:50%;border:2px solid #b8c1cd;background:#fff;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;padding:0}
+.chk.on{background:var(--ok);border-color:var(--ok)}
+.chk svg{width:14px;height:14px;color:#fff}
+.todo .body{flex:1;min-width:0;cursor:pointer}
+.todo .title{font-size:15px}
+.todo.done .title{text-decoration:line-through;color:var(--text-3)}
+.todo .meta{font-size:12px;color:var(--text-2);margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pri-高{color:var(--bad);font-weight:700}
+/* 彈出視窗 */
+.mask{position:fixed;inset:0;background:rgba(15,25,40,.45);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+.mask.show{display:flex}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:640px;max-height:calc(100vh - 40px);display:flex;flex-direction:column;overflow:hidden}
+.modal header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.modal header h2{font-size:17px;margin:0;flex:1}
+.modal .x{background:none;border:0;font-size:24px;line-height:1;color:var(--text-3);padding:0 4px}
+.modal .content{padding:18px 20px;overflow:auto;flex:1}
+.modal footer{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.modal footer .l{margin-right:auto}
+@media (max-width:860px){
+  .mask{padding:0;align-items:flex-end}
+  .modal{max-width:none;border-radius:16px 16px 0 0;max-height:94vh}
+}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.form .full{grid-column:1/-1}
+.form label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--text-2);font-weight:500}
+.form label > *{width:100%}
+.req::after{content:" *";color:var(--bad)}
+@media (max-width:520px){.form{grid-template-columns:1fr}}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 14px;font-size:14px;margin-bottom:14px}
+.kv div small{display:block;color:var(--text-3);font-size:12px;margin-bottom:2px}
+@media (max-width:520px){.kv{grid-template-columns:1fr 1fr}}
+.desc{background:#f6f8fb;border-radius:10px;padding:12px 14px;font-size:14px;white-space:pre-wrap;line-height:1.6}
+.tl{margin-top:6px;border-left:2px solid var(--line);margin-left:6px;padding-left:16px}
+.tl .e{position:relative;padding:0 0 14px}
+.tl .e::before{content:"";position:absolute;left:-22px;top:5px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--navy-2)}
+.tl .e .tm{font-size:12px;color:var(--text-3)}
+.tl .e .nt{font-size:14px;margin-top:2px;white-space:pre-wrap}
+.addlog{display:flex;flex-direction:column;gap:8px;background:#f6f8fb;border-radius:10px;padding:12px;margin-top:6px}
+.addlog .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sec-t{font-size:13px;font-weight:700;color:var(--text-2);margin:18px 0 8px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#1b2430;color:#fff;padding:10px 18px;border-radius:24px;font-size:14px;opacity:0;transition:.25s;z-index:80;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.loading{position:fixed;inset:0;background:rgba(244,246,249,.85);display:flex;align-items:center;justify-content:center;z-index:90;font-size:14px;color:var(--text-2);gap:10px}
+.spin{width:22px;height:22px;border:3px solid #cfd8e3;border-top-color:var(--navy);border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hidden{display:none!important}
+.mt{margin-top:14px}
+
+/* 登入畫面 */
+.login{position:fixed;inset:0;background:linear-gradient(160deg,#1f3a5f,#2b4c77);display:flex;align-items:center;justify-content:center;z-index:95;padding:24px}
+.login .box{background:#fff;border-radius:18px;padding:32px 28px;max-width:360px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.login img{width:72px;height:72px;border-radius:16px}
+.login h2{margin:14px 0 4px;font-size:20px}
+.login p{color:var(--text-2);font-size:14px;margin:0 0 22px;line-height:1.6}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1px solid #d3d9e2;background:#fff;border-radius:10px;padding:12px;font-weight:600;font-size:15px}
+.gbtn svg{width:20px;height:20px}
+/* 後台 */
+.admin-sec{margin-bottom:18px}
+.dealer-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #f0f2f6}
+.dealer-row:last-child{border-bottom:0}
+.dealer-row .code{font-weight:700;color:var(--navy-2);min-width:40px;font-variant-numeric:tabular-nums}
+.dealer-row .info{flex:1;min-width:0}
+.dealer-row .nm{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:4px;background:#eef1f5;border-radius:16px;padding:4px 10px;font-size:13px}
+.chip button{border:0;background:none;color:var(--text-3);font-size:16px;line-height:1;padding:0 0 0 2px}
+.chip button:hover{color:var(--bad)}
+.addline{display:flex;gap:8px;margin-top:10px}
+.addline input{flex:1;min-width:0}
+.region-t{font-size:12px;font-weight:700;color:var(--text-3);margin:14px 0 2px;letter-spacing:.05em}
+.plate{font-weight:700;letter-spacing:.03em}
+.sync{display:inline-flex;align-items:center;gap:6px}
+.sync i{width:7px;height:7px;border-radius:50%;background:#3ccf7a;display:inline-block}
+.sync.off i{background:#f2a600}
+
+</style>
+</head>
+<body>
+<!-- 登入畫面 -->
+<div class="login hidden" id="loginScreen">
+  <div class="box">
+    <img src="icon.svg" alt="">
+    <h2>客訴與待辦追蹤</h2>
+    <p id="loginMsg">請用你的 Google 帳號登入</p>
+    <button class="gbtn" id="loginBtn"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>用 Google 登入</button>
+    <button class="btn sm hidden" id="logoutBtn2" style="margin-top:12px">登出，換別的帳號</button>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">客訴與待辦追蹤<small>區域經理工作台</small></div>
+    <button class="nav-btn" data-view="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg>總覽</button>
+    <button class="nav-btn" data-view="cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>客訴案件<span class="cnt hidden" id="navCaseCnt"></span></button>
+    <button class="nav-btn" data-view="todos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>待辦事項<span class="cnt hidden" id="navTodoCnt"></span></button>
+    <button class="nav-btn" data-view="admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>後台設定</button>
+    <button class="add-main" onclick="openCaseForm()">＋ 新增客訴</button>
+    <button class="add-main" style="margin-top:6px;background:rgba(255,255,255,.14);color:#fff" onclick="openTodoForm()">＋ 新增待辦</button>
+    <div class="foot"><div class="sync" id="syncInfo"><i></i>連線中</div></div>
+  </aside>
+
+  <main>
+    <!-- 總覽 -->
+    <section id="v-dash">
+      <div class="top">
+        <div><h1>總覽</h1><div class="sub" id="dashSub"></div></div>
+        <div class="filters">
+          <select id="fPeriod">
+            <option value="3">近 3 個月</option><option value="6" selected>近 6 個月</option>
+            <option value="12">近 12 個月</option><option value="ytd">今年</option>
+          </select>
+          <select id="fRegion"><option value="">全部區域</option><option>北區</option><option>南區</option></select>
+          <select id="fDealer"></select>
+        </div>
+      </div>
+      <div class="grid kpis">
+        <div class="card kpi" onclick="goCases('open')"><div class="lbl">未結案客訴</div><div class="num" id="kOpen">0</div><div class="foot" id="kOpenF"></div></div>
+        <div class="card kpi" onclick="goCases('all')"><div class="lbl">期間新增客訴</div><div class="num" id="kNew">0</div><div class="foot" id="kNewF"></div></div>
+        <div class="card kpi"><div class="lbl">平均結案天數</div><div class="num" id="kDays">–</div><div class="foot" id="kDaysF"></div></div>
+        <div class="card kpi" onclick="show('todos')"><div class="lbl">待辦（逾期／今天）</div><div class="num" id="kTodo">0</div><div class="foot" id="kTodoF"></div></div>
+      </div>
+      <div class="grid two mt">
+        <div class="card">
+          <h3>客訴趨勢（每月件數）<span class="legend" id="trendLegend"></span></h3>
+          <div class="chart-box"><canvas id="trendChart" aria-label="每月客訴件數趨勢"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>需要我處理<span class="hint">逾期與即將到期</span></h3>
+          <div class="att" id="attention"></div>
+        </div>
+      </div>
+      <div class="grid two mt">
+        <div class="card">
+          <h3>服務專員客訴排行<span class="hint">期間內件數，點選看案件</span></h3>
+          <div style="overflow:auto"><table class="t" id="advTable"></table></div>
+        </div>
+        <div class="card">
+          <h3>各經銷商客訴件數<span class="hint">點選看案件</span></h3>
+          <div class="rank" id="dealerRank"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 客訴清單 -->
+    <section id="v-cases" class="hidden">
+      <div class="top">
+        <div><h1>客訴案件</h1><div class="sub" id="caseSub"></div></div>
+        <button class="btn primary" onclick="openCaseForm()">＋ 新增客訴</button>
+      </div>
+      <div class="filters" style="margin-bottom:12px"><div class="seg" id="caseStatusSeg"></div></div>
+      <div class="filters" style="margin-bottom:14px">
+        <input type="search" id="cSearch" placeholder="搜尋車牌、內容、專員…" style="flex:1;min-width:200px">
+        <select id="cDealer"></select>
+        <select id="cCat"></select>
+        <select id="cAdv"><option value="">全部專員</option></select>
+      </div>
+      <div class="list" id="caseList"></div>
+    </section>
+
+    <!-- 待辦 -->
+    <section id="v-todos" class="hidden">
+      <div class="top">
+        <div><h1>待辦事項</h1><div class="sub" id="todoSub"></div></div>
+        <div class="seg" id="todoSeg"><button class="on" data-v="open">未完成</button><button data-v="done">已完成</button></div>
+      </div>
+      <div class="quick">
+        <input type="text" id="qTitle" placeholder="快速新增：例如 致電建富確認返修進度" onkeydown="if(event.key==='Enter')quickAdd()">
+        <input type="date" id="qDue">
+        <select id="qDealer"></select>
+        <button class="btn primary" onclick="quickAdd()">新增</button>
+      </div>
+      <div id="todoList"></div>
+    </section>
+
+    <!-- 後台 -->
+    <section id="v-admin" class="hidden">
+      <div class="top">
+        <div><h1>後台設定</h1><div class="sub">經銷商、服務廠、車型與客訴分類</div></div>
+        <button class="btn" onclick="logout()">登出</button>
+      </div>
+      <div class="grid two">
+        <div class="card admin-sec">
+          <h3>經銷商與服務廠<button class="btn primary sm" onclick="openDealerForm()">＋ 新增經銷商</button></h3>
+          <div id="dealerAdmin"></div>
+        </div>
+        <div>
+          <div class="card admin-sec">
+            <h3>車型<span class="hint">新增客訴時的下拉選單</span></h3>
+            <div class="chips" id="modelChips"></div>
+            <div class="addline"><input type="text" id="newModel" placeholder="輸入車型，例如 Kuga" onkeydown="if(event.key==='Enter')addListItem('models','newModel')"><button class="btn primary" onclick="addListItem('models','newModel')">新增</button></div>
+          </div>
+          <div class="card admin-sec">
+            <h3>客訴分類<span class="hint">最多 6 個</span></h3>
+            <div class="chips" id="catChips"></div>
+            <div class="addline"><input type="text" id="newCat" placeholder="輸入分類名稱" onkeydown="if(event.key==='Enter')addListItem('categories','newCat')"><button class="btn primary" onclick="addListItem('categories','newCat')">新增</button></div>
+          </div>
+          <div class="card admin-sec">
+            <h3>結案目標天數</h3>
+            <div class="addline" style="margin-top:0"><input type="number" id="targetDaysInput" min="1" max="60" style="max-width:120px;background:#fff;border:1px solid #d3d9e2;border-radius:8px;padding:8px 10px"><button class="btn primary" onclick="saveTargetDays()">儲存</button></div>
+            <div class="sub" style="margin-top:8px">新增客訴時，預計結案日會自動帶入「發生日期＋目標天數」。</div>
+          </div>
+          <div class="card admin-sec">
+            <h3>帳號</h3>
+            <div class="sub" id="whoami"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- 手機底部導覽 -->
+<nav class="bottom">
+  <button data-view="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg>總覽</button>
+  <button data-view="cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>客訴<span class="cnt hidden" id="bCaseCnt"></span></button>
+  <button data-view="todos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>待辦<span class="cnt hidden" id="bTodoCnt"></span></button>
+  <button data-view="admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>後台</button>
+</nav>
+<button class="fab" onclick="fabAction()" aria-label="新增"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></button>
+
+<div class="mask" id="mask" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <header><h2 id="mTitle"></h2><button class="x" onclick="closeModal()">×</button></header>
+    <div class="content" id="mBody"></div>
+    <footer id="mFoot"></footer>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="loading" id="loading"><div class="spin"></div>載入中…</div>
+
+<script>
+/* ================= 狀態與工具 ================= */
+const STATUSES = ['新案','處理中','待客戶回覆','已結案'];
+const CAT_HEX = ['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17'];
+const DEFAULT_SETTINGS = {
+  categories: ['維修品質','服務態度／溝通','等候時間／交車延誤'],
+  models: [],
+  targetDays: 7,
+  dealers: [
+    ['522','中太汽車','北區',['廠']],['527','台北九和','北區',['廠']],['553','建富汽車','北區',['廠','百貨配件廠','鈑噴中心']],
+    ['565','福祐汽車','北區',['廠']],['570','全進汽車','北區',['廠','伯玉廠']],['598','東港汽車','北區',['廠','吉安廠','租賃部']],
+    ['610','新苗汽車','北區',['廠','鈑噴中心']],['650','台中九和','南區',['廠']],['651','上立汽車','南區',['廠']],
+    ['688','福彰汽車','南區',['廠']],['856','瑞特汽車','南區',['廠']],['860','高雄九和','南區',['廠']],
+    ['861','上正汽車','南區',['廠']],['895','仁福汽車','南區',['廠']]
+  ].map(([code,name,region,sites]) => ({code,name,region,sites}))
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+function ymd(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function todayStr(){ return ymd(new Date()); }
+function nowStr(){ const d = new Date(); return ymd(d)+' '+pad(d.getHours())+':'+pad(d.getMinutes()); }
+function parseD(s){ const [y,m,d] = s.slice(0,10).split('-').map(Number); return new Date(y, m-1, d); }
+function addDays(s, n){ const d = parseD(s); d.setDate(d.getDate()+n); return ymd(d); }
+function diffDays(a, b){ return Math.round((parseD(b) - parseD(a)) / 864e5); }
+function md(s){ if(!s) return ''; const [y,m,d] = s.slice(0,10).split('-'); return (+m)+'/'+(+d); }
+function newId(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+let D = {complaints:[], logs:[], todos:[], settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), today: todayStr()};
+let view = 'dash', caseStatus = 'open', todoMode = 'open', trendChart = null, DB = null;
+
+const cats = () => D.settings.categories || [];
+const models = () => D.settings.models || [];
+const dealers = () => (D.settings.dealers || []).slice().sort((a,b)=>a.code.localeCompare(b.code));
+const targetDays = () => +(D.settings.targetDays || 7);
+const dealerOf = code => dealers().find(d => d.code === code) || {code, name: code, region: '', sites: []};
+const dName = code => code ? dealerOf(code).name : '';
+const catColor = c => CAT_HEX[cats().indexOf(c)] || '#8a94a3';
+const isOverC = c => c.status !== '已結案' && c.dueDate && c.dueDate < D.today;
+const isOverT = t => t.status !== '完成' && t.dueDate && t.dueDate < D.today;
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2200); }
+function loading(on){ $('loading').classList.toggle('hidden', !on); }
+function opt(list, sel, first){ return (first!==undefined?`<option value="">${first}</option>`:'') + list.map(x => { const v = typeof x==='object'?x.v:x, l = typeof x==='object'?x.l:x; return `<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(l)}</option>`; }).join(''); }
+const dealerOpts = () => dealers().map(d => ({v:d.code, l:`${d.code} ${d.name}`}));
+
+/* 寫入資料：畫面會先更新，雲端同步在背景完成 */
+function write(p, okMsg){
+  return Promise.resolve(p).then(() => {}, e => toast('同步失敗：' + (e && e.message || e)));
+}
+function onData(part){ Object.assign(D, part); D.today = todayStr(); render(); }
+
+/* ================= 導覽 ================= */
+function show(v){
+  view = v;
+  ['dash','cases','todos','admin'].forEach(x => $('v-'+x).classList.toggle('hidden', x!==v));
+  document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view===v));
+  document.querySelector('.fab').classList.toggle('hidden', v==='admin');
+  window.scrollTo(0,0);
+  render();
+}
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => show(b.dataset.view));
+function fabAction(){ view === 'todos' ? openTodoForm() : openCaseForm(); }
+function goCases(status, extra){
+  caseStatus = status;
+  fillSelects();
+  $('cDealer').value = (extra && extra.dealer) || $('fDealer').value || '';
+  $('cAdv').dataset.pending = (extra && extra.advisor) || '';
+  $('cCat').value = ''; $('cSearch').value = '';
+  show('cases');
+}
+
+/* ================= 渲染 ================= */
+function render(){
+  fillSelects();
+  const openC = D.complaints.filter(c => c.status !== '已結案').length;
+  const dueT = D.todos.filter(t => t.status !== '完成' && t.dueDate && t.dueDate <= D.today).length;
+  [['navCaseCnt',openC],['bCaseCnt',openC],['navTodoCnt',dueT],['bTodoCnt',dueT]].forEach(([id,n]) => { $(id).textContent=n; $(id).classList.toggle('hidden', !n); });
+  if (view === 'dash') renderDash();
+  if (view === 'cases') renderCases();
+  if (view === 'todos') renderTodos();
+  if (view === 'admin') renderAdmin();
+}
+let bound = false;
+function fillSelects(){
+  const keep = id => $(id).value;
+  const fd = keep('fDealer'), cd = keep('cDealer'), cc = keep('cCat'), qd = keep('qDealer');
+  $('fDealer').innerHTML = opt(dealerOpts(), fd, '全部經銷商');
+  $('cDealer').innerHTML = opt(dealerOpts(), cd, '全部經銷商');
+  $('cCat').innerHTML = opt(cats(), cc, '全部分類');
+  $('qDealer').innerHTML = opt(dealerOpts(), qd, '經銷商（選填）');
+  if (!bound) {
+    bound = true;
+    ['fPeriod','fRegion','fDealer'].forEach(id => $(id).onchange = renderDash);
+    ['cSearch','cDealer','cCat','cAdv'].forEach(id => $(id).oninput = renderCases);
+  }
+}
+
+/* ---------- 總覽 ---------- */
+function monthStart(s, back){ const d = parseD(s.slice(0,7)+'-01'); d.setMonth(d.getMonth()-back); return ymd(d); }
+function periodMonths(){ const p = $('fPeriod').value; return p==='ytd' ? +D.today.slice(5,7) : +p; }
+function periodStart(){ return monthStart(D.today, periodMonths()-1); }
+function scopeComplaints(){
+  const r = $('fRegion').value, dl = $('fDealer').value;
+  return D.complaints.filter(c => (!dl || c.dealer === dl) && (!r || dealerOf(c.dealer).region === r));
+}
+function renderDash(){
+  const start = periodStart(), all = scopeComplaints();
+  const inP = all.filter(c => c.date >= start && c.date <= D.today);
+  const open = all.filter(c => c.status !== '已結案'), over = open.filter(isOverC);
+  $('dashSub').textContent = `${D.today}　統計期間 ${start} 起`;
+  $('kOpen').textContent = open.length;
+  $('kOpenF').textContent = over.length ? `其中 ${over.length} 件已逾期` : '沒有逾期案件';
+  $('kOpenF').className = 'foot ' + (over.length ? 'bad' : 'ok');
+  $('kNew').innerHTML = inP.length + '<small>件</small>';
+  const prevStart = monthStart(start, periodMonths());
+  const prev = all.filter(c => c.date >= prevStart && c.date < start).length, delta = inP.length - prev;
+  $('kNewF').textContent = prev || inP.length ? `前期 ${prev} 件，${delta>0?'增加 '+delta:delta<0?'減少 '+(-delta):'持平'}` : '尚無資料';
+  $('kNewF').className = 'foot ' + (delta>0?'bad':delta<0?'ok':'');
+  const closed = inP.filter(c => c.status==='已結案' && c.closedDate);
+  if (closed.length){
+    const avg = closed.reduce((s,c)=>s+Math.max(0,diffDays(c.date,c.closedDate)),0)/closed.length;
+    $('kDays').innerHTML = avg.toFixed(1) + '<small>天</small>';
+    $('kDaysF').textContent = `目標 ${targetDays()} 天內，已結案 ${closed.length} 件`;
+    $('kDaysF').className = 'foot ' + (avg > targetDays() ? 'bad' : 'ok');
+  } else { $('kDays').textContent = '–'; $('kDaysF').textContent = '期間內尚無結案'; $('kDaysF').className='foot'; }
+  const tOver = D.todos.filter(isOverT).length, tToday = D.todos.filter(t => t.status!=='完成' && t.dueDate===D.today).length;
+  $('kTodo').innerHTML = `${tOver}<small>／${tToday}</small>`;
+  $('kTodoF').textContent = `未完成共 ${D.todos.filter(t=>t.status!=='完成').length} 項`;
+  $('kTodoF').className = 'foot ' + (tOver ? 'bad' : '');
+  renderTrend(all, start); renderAttention(); renderAdvisors(inP); renderDealerRank(inP);
+}
+function renderTrend(all, start){
+  const months = []; let m = start.slice(0,7);
+  while (m <= D.today.slice(0,7)) { months.push(m); m = monthStart(m+'-01', -1).slice(0,7); }
+  const cs = cats();
+  $('trendLegend').innerHTML = cs.map((c,i)=>`<span><i class="dot" style="background:${CAT_HEX[i]}"></i>${esc(c)}</span>`).join('');
+  if (typeof Chart === 'undefined') { $('trendChart').parentElement.innerHTML = '<div class="empty">圖表元件載入失敗，請檢查網路</div>'; return; }
+  const datasets = cs.map((c,i) => ({
+    label: c, data: months.map(mm => all.filter(x => x.category===c && (x.date||'').slice(0,7)===mm).length),
+    backgroundColor: CAT_HEX[i], borderColor: '#ffffff', borderWidth: i < cs.length-1 ? {top:2} : 0,
+    borderRadius: i === cs.length-1 ? {topLeft:4, topRight:4} : 0, borderSkipped: false, maxBarThickness: 34
+  }));
+  if (trendChart) trendChart.destroy();
+  trendChart = new Chart($('trendChart'), {
+    type: 'bar', data: { labels: months.map(mm => (+mm.slice(5))+'月'), datasets },
+    options: { responsive:true, maintainAspectRatio:false, animation:false, interaction:{mode:'index',intersect:false},
+      plugins:{ legend:{display:false}, tooltip:{ callbacks:{ footer: items => '合計 ' + items.reduce((s,i)=>s+i.parsed.y,0) + ' 件' } } },
+      scales:{ x:{stacked:true, grid:{display:false}, ticks:{color:'#5d6878'}},
+               y:{stacked:true, beginAtZero:true, ticks:{precision:0,color:'#8a94a3'}, grid:{color:'#eef1f5'}, border:{display:false}} },
+      datasets:{bar:{categoryPercentage:.7}} }
+  });
+}
+function caseLabel(c){ return `${dName(c.dealer)}｜${c.plate||'未填車牌'}｜${c.category}`; }
+function renderAttention(){
+  const items = [];
+  D.complaints.filter(isOverC).forEach(c => items.push({t:'c', o:c, d:c.dueDate, over:true}));
+  D.todos.filter(t => t.status!=='完成' && t.dueDate && t.dueDate <= addDays(D.today,3)).forEach(t => items.push({t:'t', o:t, d:t.dueDate, over:t.dueDate < D.today}));
+  D.complaints.filter(c => c.status!=='已結案' && !isOverC(c) && c.dueDate && c.dueDate <= addDays(D.today,2)).forEach(c => items.push({t:'c', o:c, d:c.dueDate, over:false}));
+  items.sort((a,b) => a.d.localeCompare(b.d));
+  $('attention').innerHTML = items.length ? items.slice(0,9).map(x => {
+    const late = x.over ? `<span class="badge b-over">逾期 ${diffDays(x.d, D.today)} 天</span>` : x.d===D.today ? '<span class="badge st-處理中">今天</span>' : `<span class="d">${md(x.d)} 到期</span>`;
+    if (x.t==='c') return `<div class="att-row" onclick="openCase('${x.o.id}')"><span class="badge b-gray">客訴</span><span class="grow">${esc(caseLabel(x.o))}</span>${late}</div>`;
+    return `<div class="att-row" onclick="openTodoForm('${x.o.id}')"><span class="badge b-gray">待辦</span><span class="grow">${esc(x.o.title)}</span>${late}</div>`;
+  }).join('') : '<div class="empty">目前沒有逾期或即將到期的項目 👍</div>';
+}
+function renderAdvisors(list){
+  const m = {};
+  list.forEach(c => { const a = (c.advisor||'').trim(); if(!a) return; const k = c.dealer+'|'+a; (m[k] = m[k] || {dealer:c.dealer, name:a, n:0, open:0, cat:{}}); m[k].n++; if(c.status!=='已結案') m[k].open++; m[k].cat[c.category]=(m[k].cat[c.category]||0)+1; });
+  const rows = Object.values(m).sort((a,b)=>b.n-a.n || b.open-a.open).slice(0,10), cs = cats();
+  $('advTable').innerHTML = rows.length ? `<thead><tr><th>#</th><th>服務專員</th><th>經銷商</th><th style="text-align:right">件數</th><th style="text-align:right">未結案</th><th>分類分布</th></tr></thead><tbody>` +
+    rows.map((r,i) => `<tr style="cursor:pointer" onclick='goCases("all",${JSON.stringify({dealer:r.dealer,advisor:r.name}).replace(/'/g,"&#39;")})'><td>${i+1}</td><td><b>${esc(r.name)}</b></td><td>${esc(dName(r.dealer))}</td><td class="n"><b>${r.n}</b></td><td class="n" style="color:${r.open?'var(--bad)':'var(--text-3)'}">${r.open}</td>
+      <td><div class="minibar" title="${esc(cs.map(c=>c+' '+(r.cat[c]||0)).join('、'))}">${cs.map((c,j)=>r.cat[c]?`<span style="flex:${r.cat[c]};background:${CAT_HEX[j]}"></span>`:'').join('')}</div></td></tr>`).join('') + '</tbody>'
+    : '<tr><td class="empty">期間內沒有填寫服務專員的客訴</td></tr>';
+}
+function renderDealerRank(list){
+  const r = $('fRegion').value;
+  const ds = dealers().filter(d => !r || d.region === r).map(d => ({d, n: list.filter(c=>c.dealer===d.code).length})).sort((a,b)=>b.n-a.n);
+  const max = Math.max(1, ...ds.map(x=>x.n));
+  $('dealerRank').innerHTML = ds.length ? ds.map(x => `<div class="rank-row" style="cursor:pointer" onclick="goCases('all',{dealer:'${esc(x.d.code)}'})" title="${esc(x.d.name)}：${x.n} 件"><span class="nm">${esc(x.d.name)}<small>${esc(x.d.code)}</small></span><span class="bar"><i style="width:${x.n/max*100}%"></i></span><span class="v">${x.n}</span></div>`).join('') : '<div class="empty">請先到後台新增經銷商</div>';
+}
+
+/* ---------- 客訴清單 ---------- */
+function matchStatus(c, v){ if (v==='all') return true; if (v==='open') return c.status!=='已結案'; if (v==='over') return isOverC(c); return c.status===v; }
+function renderCases(){
+  const segs = [['open','未結案'],['over','已逾期'],...STATUSES.map(s=>[s,s]),['all','全部']];
+  $('caseStatusSeg').innerHTML = segs.map(([v,l]) => `<button class="${caseStatus===v?'on':''}" onclick="caseStatus='${v}';renderCases()">${l} ${D.complaints.filter(c => matchStatus(c, v)).length}</button>`).join('');
+  const dl = $('cDealer').value, pend = $('cAdv').dataset.pending, cur = pend || $('cAdv').value;
+  const advs = [...new Set(D.complaints.filter(c => (!dl || c.dealer===dl) && c.advisor).map(c=>c.advisor.trim()))].sort();
+  $('cAdv').innerHTML = opt(advs, cur, '全部專員'); $('cAdv').dataset.pending = '';
+  const q = $('cSearch').value.trim().toLowerCase(), cat = $('cCat').value, adv = $('cAdv').value;
+  const list = D.complaints.filter(c => matchStatus(c, caseStatus) && (!dl || c.dealer===dl) && (!cat || c.category===cat) && (!adv || (c.advisor||'').trim()===adv) &&
+      (!q || [c.plate,c.content,c.advisor,c.model,dName(c.dealer),c.site,c.resolution].join(' ').toLowerCase().includes(q)))
+    .sort((a,b) => (isOverC(b)-isOverC(a)) || (b.date||'').localeCompare(a.date||'') || (b.createdAt||'').localeCompare(a.createdAt||''));
+  $('caseSub').textContent = `共 ${list.length} 件`;
+  $('caseList').innerHTML = list.length ? list.map(c => {
+    const age = c.status==='已結案' ? `${Math.max(0,diffDays(c.date,c.closedDate||c.date))} 天結案` : `已開 ${Math.max(0,diffDays(c.date,D.today))} 天`;
+    return `<div class="item ${isOverC(c)?'over':''}" onclick="openCase('${c.id}')">
+      <div class="row1"><span class="who plate">${esc(c.plate||'未填車牌')}</span><span class="who" style="font-weight:500">${esc(dName(c.dealer))}${c.site&&c.site!=='廠'?'・'+esc(c.site):''}</span>
+        <span class="r">${isOverC(c)?`<span class="badge b-over">逾期</span>`:''}<span class="badge st-${c.status}">${c.status}</span></span></div>
+      <div class="meta"><span class="badge b-gray"><i class="dot" style="background:${catColor(c.category)}"></i>${esc(c.category)}</span>${c.severity?`<span class="sev sev-${c.severity}">${c.severity}嚴重度</span>`:''}<span>${md(c.date)}</span>${c.model?`<span>${esc(c.model)}</span>`:''}${c.advisor?`<span>專員 ${esc(c.advisor)}</span>`:''}<span>${age}</span></div>
+      <div class="txt">${esc(c.content)}</div></div>`;
+  }).join('') : '<div class="empty">沒有符合條件的案件</div>';
+}
+
+/* ---------- 待辦 ---------- */
+document.querySelectorAll('#todoSeg button').forEach(b => b.onclick = () => { todoMode=b.dataset.v; document.querySelectorAll('#todoSeg button').forEach(x=>x.classList.toggle('on',x===b)); renderTodos(); });
+function renderTodos(){
+  const open = D.todos.filter(t => t.status!=='完成');
+  $('todoSub').textContent = `未完成 ${open.length} 項・逾期 ${open.filter(isOverT).length} 項`;
+  let html = '';
+  if (todoMode==='open'){
+    const wkEnd = addDays(D.today, 7), pr = {'高':0,'中':1,'低':2};
+    [['逾期', t=>t.dueDate && t.dueDate<D.today, 'bad'], ['今天', t=>t.dueDate===D.today], ['7 天內', t=>t.dueDate>D.today && t.dueDate<=wkEnd], ['之後', t=>t.dueDate>wkEnd], ['未設期限', t=>!t.dueDate]].forEach(([name, fn, cls]) => {
+      const g = open.filter(fn).sort((a,b)=>(a.dueDate||'').localeCompare(b.dueDate||'') || (pr[a.priority]??1)-(pr[b.priority]??1));
+      if (g.length) html += `<div class="group-t ${cls||''}">${name}・${g.length}</div>` + g.map(todoRow).join('');
+    });
+    if (!open.length) html = '<div class="empty">全部完成了！</div>';
+  } else {
+    const done = D.todos.filter(t=>t.status==='完成').sort((a,b)=>(b.doneDate||'').localeCompare(a.doneDate||''));
+    html = done.length ? done.slice(0,100).map(todoRow).join('') : '<div class="empty">還沒有完成的項目</div>';
+  }
+  $('todoList').innerHTML = html;
+}
+function todoRow(t){
+  const c = t.complaintId && D.complaints.find(x=>x.id===t.complaintId);
+  return `<div class="todo ${t.status==='完成'?'done':''}">
+    <button class="chk ${t.status==='完成'?'on':''}" onclick="toggleTodo('${t.id}')" aria-label="完成"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></button>
+    <div class="body" onclick="openTodoForm('${t.id}')"><div class="title">${t.priority==='高'?'<span class="pri-高">! </span>':''}${esc(t.title)}</div>
+      <div class="meta">${t.dueDate?`<span style="${isOverT(t)?'color:var(--bad);font-weight:600':''}">${isOverT(t)?'逾期・':''}${md(t.dueDate)}</span>`:''}${t.dealer?`<span class="badge b-gray">${esc(dName(t.dealer))}</span>`:''}${c?`<span class="badge b-gray">客訴：${esc(c.plate||dName(c.dealer))}</span>`:''}${t.status==='完成'&&t.doneDate?`<span>完成於 ${md(t.doneDate)}</span>`:''}${t.note?`<span>📝 ${esc(t.note.slice(0,30))}</span>`:''}</div></div></div>`;
+}
+function saveTodoObj(t){
+  if (!t.id) { t.id = newId('T'); t.createdAt = nowStr(); }
+  if (t.status==='完成' && !t.doneDate) t.doneDate = D.today;
+  if (t.status!=='完成') t.doneDate = '';
+  t.updatedAt = nowStr();
+  return write(DB.saveTodo(t));
+}
+function toggleTodo(id){
+  const t = {...D.todos.find(x=>x.id===id)}; t.status = t.status==='完成' ? '待辦' : '完成';
+  saveTodoObj(t); toast(t.status==='完成' ? '已完成 ✓' : '已改回未完成');
+}
+function quickAdd(){
+  const title = $('qTitle').value.trim(); if (!title) { $('qTitle').focus(); return; }
+  saveTodoObj({title, dueDate:$('qDue').value, dealer:$('qDealer').value, priority:'中', status:'待辦', complaintId:'', note:''});
+  $('qTitle').value=''; toast('已新增待辦');
+}
+
+/* ---------- 後台 ---------- */
+function renderAdmin(){
+  const ds = dealers();
+  let html = '';
+  ['北區','南區',''].forEach(r => {
+    const g = ds.filter(d => (d.region||'') === r); if (!g.length) return;
+    html += `<div class="region-t">${r || '未分區'}・${g.length} 家</div>` + g.map(d => `<div class="dealer-row">
+      <span class="code">${esc(d.code)}</span>
+      <div class="info"><div class="nm">${esc(d.name)}</div><div class="chips">${(d.sites||[]).map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div></div>
+      <button class="btn sm" onclick="openDealerForm('${esc(d.code)}')">編輯</button></div>`).join('');
+  });
+  $('dealerAdmin').innerHTML = html || '<div class="empty">尚未建立經銷商</div>';
+  const chips = (key) => (D.settings[key]||[]).map((x,i)=>`<span class="chip">${key==='categories'?`<i class="dot" style="background:${CAT_HEX[i]}"></i>`:''}${esc(x)}<button onclick="removeListItem('${key}',${i})" aria-label="刪除">×</button></span>`).join('');
+  $('modelChips').innerHTML = chips('models') || '<span class="sub">還沒有車型，從下面新增</span>';
+  $('catChips').innerHTML = chips('categories');
+  if (document.activeElement !== $('targetDaysInput')) $('targetDaysInput').value = targetDays();
+  $('whoami').textContent = DB && DB.email ? `目前登入：${DB.email}` : '預覽模式（資料只存在這台裝置）';
+}
+function saveSettings(part){ D.settings = {...D.settings, ...part}; render(); return write(DB.saveSettings(part)); }
+function addListItem(key, inputId){
+  const v = $(inputId).value.trim(); if (!v) return;
+  const list = [...(D.settings[key]||[])];
+  if (list.includes(v)) { toast('已經有這個項目'); return; }
+  if (key==='categories' && list.length >= 6) { toast('分類最多 6 個'); return; }
+  list.push(v); $(inputId).value = '';
+  saveSettings({[key]: list}); toast('已新增');
+}
+function removeListItem(key, i){
+  const list = [...(D.settings[key]||[])], v = list[i];
+  if (key==='categories') {
+    if (list.length <= 1) { toast('至少要保留 1 個分類'); return; }
+    const used = D.complaints.filter(c=>c.category===v).length;
+    if (!confirm(`刪除分類「${v}」？` + (used ? `\n已有 ${used} 筆客訴使用此分類，資料會保留，但圖表不再統計它。` : ''))) return;
+  } else if (!confirm(`刪除「${v}」？`)) return;
+  list.splice(i,1); saveSettings({[key]: list}); toast('已刪除');
+}
+function saveTargetDays(){
+  const n = parseInt($('targetDaysInput').value, 10);
+  if (!(n >= 1 && n <= 60)) { toast('請輸入 1～60 天'); return; }
+  saveSettings({targetDays:n}); toast('已儲存');
+}
+let editSites = [];
+function openDealerForm(code){
+  const d = code ? {...dealerOf(code)} : {code:'', name:'', region:'北區', sites:['廠']};
+  editSites = [...(d.sites||[])];
+  modal(code ? '編輯經銷商' : '新增經銷商', `<div class="form">
+    <label><span class="req">經銷商代碼</span><input type="text" id="d_code" value="${esc(d.code)}" ${code?'readonly style="background:#f3f5f8"':''} placeholder="例如 522"></label>
+    <label><span class="req">名稱</span><input type="text" id="d_name" value="${esc(d.name)}" placeholder="例如 中太汽車"></label>
+    <label class="full">區域<div class="seg" id="d_region">${['北區','南區'].map(r=>`<button type="button" class="${d.region===r?'on':''}" onclick="segPick(this)">${r}</button>`).join('')}</div></label>
+    <label class="full">服務廠／據點<div class="chips" id="d_sites"></div>
+      <div class="addline"><input type="text" id="d_newSite" placeholder="例如 鈑噴中心" onkeydown="if(event.key==='Enter'){event.preventDefault();addSite()}"><button type="button" class="btn" onclick="addSite()">加入</button></div></label>
+  </div>`, `${code?`<button class="btn danger l" onclick="deleteDealer('${esc(code)}')">刪除</button>`:''}<button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="saveDealer(${code?'true':'false'})">儲存</button>`);
+  drawSites();
+}
+function drawSites(){ $('d_sites').innerHTML = editSites.map((s,i)=>`<span class="chip">${esc(s)}<button type="button" onclick="editSites.splice(${i},1);drawSites()">×</button></span>`).join('') || '<span class="sub">至少加入一個服務廠</span>'; }
+function addSite(){ const v = $('d_newSite').value.trim(); if (!v) return; if (!editSites.includes(v)) editSites.push(v); $('d_newSite').value=''; drawSites(); $('d_newSite').focus(); }
+function saveDealer(isEdit){
+  if ($('d_newSite').value.trim()) addSite();
+  const code = $('d_code').value.trim(), name = $('d_name').value.trim();
+  const region = ($('d_region').querySelector('.on')||{}).textContent || '';
+  if (!code || !name) { toast('請填寫代碼和名稱'); return; }
+  if (!editSites.length) { toast('請至少加入一個服務廠'); return; }
+  const list = [...(D.settings.dealers||[])];
+  const i = list.findIndex(x=>x.code===code);
+  if (!isEdit && i >= 0) { toast('這個代碼已經存在'); return; }
+  const obj = {code, name, region, sites:[...editSites]};
+  i >= 0 ? list[i] = obj : list.push(obj);
+  saveSettings({dealers:list}); closeModal(); toast('已儲存經銷商');
+}
+function deleteDealer(code){
+  const used = D.complaints.filter(c=>c.dealer===code).length;
+  if (!confirm(`刪除經銷商 ${code}？` + (used ? `\n已有 ${used} 筆客訴屬於這家，客訴會保留，但只會顯示代碼。` : ''))) return;
+  saveSettings({dealers:(D.settings.dealers||[]).filter(x=>x.code!==code)}); closeModal(); toast('已刪除');
+}
+
+/* ================= 彈出視窗 ================= */
+function modal(title, body, foot){ $('mTitle').textContent=title; $('mBody').innerHTML=body; $('mFoot').innerHTML=foot; $('mask').classList.add('show'); $('mBody').scrollTop=0; }
+function closeModal(){ $('mask').classList.remove('show'); }
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+function segPick(b){ b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b)); }
+
+function openCaseForm(id){
+  const c = id ? {...D.complaints.find(x=>x.id===id)} : {date:D.today, severity:'中', status:'新案', dealer:$('fDealer').value||''};
+  const modelList = models().includes(c.model) || !c.model ? models() : [...models(), c.model];
+  modal(id?'編輯客訴':'新增客訴', `<div class="form">
+    <label><span class="req">車牌</span><input type="text" id="f_plate" value="${esc(c.plate)}" placeholder="例如 ABC-1234" style="text-transform:uppercase;font-weight:700;letter-spacing:.03em" autocomplete="off"></label>
+    <label>車型<select id="f_model">${opt(modelList, c.model, models().length ? '請選擇' : '（請先到後台新增車型）')}</select></label>
+    <label><span class="req">經銷商</span><select id="f_dealer" onchange="onDealerChange()">${opt(dealerOpts(), c.dealer, '請選擇')}</select></label>
+    <label>服務廠<select id="f_site"></select></label>
+    <label><span class="req">發生日期</span><input type="date" id="f_date" value="${c.date||''}" onchange="if(!${!!id})$('f_due').value=addDays(this.value,targetDays())"></label>
+    <label>服務專員<input type="text" id="f_advisor" value="${esc(c.advisor)}" placeholder="輸入姓名" autocomplete="off"></label>
+    <label><span class="req">分類</span><select id="f_category">${opt(cats().includes(c.category)||!c.category?cats():[...cats(),c.category], c.category, '請選擇')}</select></label>
+    <label>嚴重度<div class="seg" id="f_sev">${['高','中','低'].map(s=>`<button type="button" class="${c.severity===s?'on':''}" onclick="segPick(this)">${s}</button>`).join('')}</div></label>
+    <label>預計結案日<input type="date" id="f_due" value="${c.dueDate||addDays(c.date||D.today, targetDays())}"></label>
+    ${id?`<label>狀態<select id="f_status">${opt(STATUSES, c.status)}</select></label>`:'<span></span>'}
+    <label class="full"><span class="req">抱怨內容</span><textarea id="f_content" placeholder="客戶反映的問題、經過…">${esc(c.content)}</textarea></label>
+    ${id?`<label class="full">處理結果<textarea id="f_resolution" placeholder="結案說明、補償方式…">${esc(c.resolution)}</textarea></label>`:''}
+  </div>`, `${id?`<button class="btn danger l" onclick="delCase('${id}')">刪除</button>`:''}<button class="btn" onclick="${id?`openCase('${id}')`:'closeModal()'}">取消</button><button class="btn primary" onclick="saveCase('${id||''}')">儲存</button>`);
+  $('f_site').dataset.sel = c.site || '';
+  onDealerChange();
+}
+function onDealerChange(){
+  const d = dealerOf($('f_dealer').value), sel = $('f_site').dataset.sel;
+  const sites = (d.sites && d.sites.length) ? d.sites : ['廠'];
+  $('f_site').innerHTML = opt(sel && !sites.includes(sel) ? [...sites, sel] : sites, sel || sites[0]);
+}
+function saveCase(id){
+  const base = id ? D.complaints.find(x=>x.id===id) : {};
+  const g = k => $('f_'+k) ? $('f_'+k).value.trim() : (base[k]||'');
+  const c = {...base, plate:g('plate').toUpperCase(), model:g('model'), dealer:g('dealer'), site:g('site'), date:g('date'),
+    advisor:g('advisor'), category:g('category'), severity:($('f_sev').querySelector('.on')||{}).textContent||'',
+    dueDate:g('due'), content:g('content'), status: id ? g('status') : '新案', resolution: id ? g('resolution') : ''};
+  if (!c.plate || !c.date || !c.dealer || !c.category || !c.content) { toast('請填寫標 * 的欄位'); return; }
+  const isNew = !id;
+  if (isNew) { c.id = newId('C'); c.createdAt = nowStr(); }
+  if (c.status==='已結案' && !c.closedDate) c.closedDate = D.today;
+  if (c.status!=='已結案') c.closedDate = '';
+  c.updatedAt = nowStr();
+  let statusLog = null;
+  if (!isNew && base.status !== c.status) statusLog = base.status + ' → ' + c.status;
+  write(DB.saveComplaint(c));
+  if (isNew) write(DB.saveLog({id:newId('L'), complaintId:c.id, time:nowStr(), note:'建立案件', status:'新案'}));
+  else if (statusLog) write(DB.saveLog({id:newId('L'), complaintId:c.id, time:nowStr(), note:'編輯案件', status:statusLog}));
+  toast(isNew ? '已新增客訴' : '已更新');
+  setTimeout(() => openCase(c.id), 50);
+}
+function delCase(id){
+  if (!confirm('確定刪除這筆客訴與所有處理紀錄？')) return;
+  write(DB.deleteComplaint(id, D.logs.filter(l=>l.complaintId===id).map(l=>l.id)));
+  closeModal(); toast('已刪除');
+}
+function openCase(id){
+  const c = D.complaints.find(x=>x.id===id); if(!c) return closeModal();
+  const logs = D.logs.filter(l=>l.complaintId===id).sort((a,b)=>(b.time||'').localeCompare(a.time||''));
+  const todos = D.todos.filter(t=>t.complaintId===id);
+  const kv = (l,v) => `<div><small>${l}</small>${v?esc(v):'<span style="color:var(--text-3)">—</span>'}</div>`;
+  modal(`${c.plate||'客訴案件'}｜${dName(c.dealer)}`, `
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+      <span class="badge st-${c.status}">${c.status}</span>${isOverC(c)?`<span class="badge b-over">逾期 ${diffDays(c.dueDate,D.today)} 天</span>`:''}
+      <span class="badge b-gray"><i class="dot" style="background:${catColor(c.category)}"></i>${esc(c.category)}</span>
+      ${c.severity?`<span class="badge b-gray sev-${c.severity}">${c.severity}嚴重度</span>`:''}</div>
+    <div class="kv">${kv('車牌',c.plate)}${kv('車型',c.model)}${kv('經銷商／服務廠',dName(c.dealer)+(c.site?'・'+c.site:''))}
+      ${kv('服務專員',c.advisor)}${kv('發生日期',c.date)}${kv('預計結案',c.dueDate)}${kv('結案日',c.closedDate)}</div>
+    <div class="desc">${esc(c.content)}</div>
+    ${c.resolution?`<div class="sec-t">處理結果</div><div class="desc">${esc(c.resolution)}</div>`:''}
+    <div class="sec-t">追蹤處理</div>
+    <div class="addlog"><textarea id="logNote" placeholder="記錄這次追蹤：已致電經銷商、客戶回覆…" style="min-height:64px"></textarea>
+      <div class="r"><span style="font-size:13px;color:var(--text-2)">狀態改為</span><select id="logStatus">${opt(STATUSES, c.status)}</select>
+      <button class="btn primary sm" style="margin-left:auto" onclick="addLog('${id}')">加入紀錄</button></div></div>
+    <div class="tl mt">${logs.map(l=>`<div class="e"><div class="tm">${esc(l.time)}${l.status?`　<b style="color:var(--navy-2)">${esc(l.status)}</b>`:''}</div><div class="nt">${esc(l.note)}</div></div>`).join('') || '<div class="tm">尚無紀錄</div>'}</div>
+    <div class="sec-t" style="display:flex;justify-content:space-between;align-items:center">相關待辦<button class="btn sm" onclick="openTodoForm('', '${id}')">＋ 待辦</button></div>
+    ${todos.map(todoRow).join('') || '<div style="font-size:13px;color:var(--text-3)">沒有相關待辦</div>'}
+  `, `<button class="btn l" onclick="openCaseForm('${id}')">編輯</button><button class="btn" onclick="closeModal()">關閉</button>`);
+}
+function addLog(id){
+  const note = $('logNote').value.trim(), st = $('logStatus').value, c = {...D.complaints.find(x=>x.id===id)};
+  if (!note && st===c.status) { toast('請輸入內容或變更狀態'); return; }
+  let s = '';
+  if (st !== c.status) {
+    s = c.status + ' → ' + st; c.status = st; c.closedDate = st==='已結案' ? D.today : ''; c.updatedAt = nowStr();
+    write(DB.saveComplaint(c));
+  }
+  write(DB.saveLog({id:newId('L'), complaintId:id, time:nowStr(), note, status:s}));
+  toast('已加入紀錄'); setTimeout(() => openCase(id), 50);
+}
+function openTodoForm(id, complaintId){
+  const c = complaintId && D.complaints.find(x=>x.id===complaintId);
+  const t = id ? {...D.todos.find(x=>x.id===id)} : {priority:'中', dealer: c?c.dealer:'', complaintId: complaintId||'', dueDate: addDays(D.today,1)};
+  const caseOpts = D.complaints.filter(x=>x.status!=='已結案' || x.id===t.complaintId).map(x=>({v:x.id, l:`${x.plate||'未填車牌'}｜${dName(x.dealer)}｜${md(x.date)}`}));
+  modal(id?'編輯待辦':'新增待辦', `<div class="form">
+    <label class="full"><span class="req">事項</span><input type="text" id="t_title" value="${esc(t.title)}" placeholder="要做什麼？"></label>
+    <label>到期日<input type="date" id="t_due" value="${t.dueDate||''}"></label>
+    <label>優先<div class="seg" id="t_pri">${['高','中','低'].map(s=>`<button type="button" class="${t.priority===s?'on':''}" onclick="segPick(this)">${s}</button>`).join('')}</div></label>
+    <label>經銷商<select id="t_dealer">${opt(dealerOpts(), t.dealer, '不指定')}</select></label>
+    <label>關聯客訴<select id="t_case">${opt(caseOpts, t.complaintId, '不關聯')}</select></label>
+    <label class="full">備註<textarea id="t_note">${esc(t.note)}</textarea></label>
+    ${id?`<label>狀態<select id="t_status">${opt(['待辦','進行中','完成'], t.status)}</select></label>`:''}
+  </div>`, `${id?`<button class="btn danger l" onclick="delTodo('${id}')">刪除</button>`:''}<button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="saveTodo('${id||''}','${complaintId||''}')">儲存</button>`);
+  setTimeout(()=>{ if(!id) $('t_title').focus(); }, 50);
+}
+function saveTodo(id, fromCase){
+  const base = id ? D.todos.find(x=>x.id===id) : {};
+  const t = {...base, title:$('t_title').value.trim(), dueDate:$('t_due').value, priority:($('t_pri').querySelector('.on')||{}).textContent||'中',
+    dealer:$('t_dealer').value, complaintId:$('t_case').value, note:$('t_note').value.trim(), status: id ? $('t_status').value : '待辦'};
+  if (!t.title) { toast('請輸入事項'); return; }
+  saveTodoObj(t); toast('已儲存待辦');
+  fromCase ? setTimeout(() => openCase(fromCase), 50) : closeModal();
+}
+function delTodo(id){
+  if (!confirm('確定刪除這項待辦？')) return;
+  write(DB.deleteTodo(id)); closeModal(); toast('已刪除');
+}
+
+/* ================= 預覽模式（尚未填 Firebase 設定時使用） ================= */
+function startDemo(){
+  const KEY = 'cts-demo-v2';
+  let db; try { db = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
+  if (!db) {
+    const t = todayStr(); let r = 7; const rnd = n => (r = (r*9301+49297)%233280, Math.floor(r/233280*n));
+    const advs = ['王志明','陳怡君','林建宏','張雅婷','李俊傑','黃淑芬','吳家豪','劉佩玲'];
+    const txt = ['冷氣維修後一週又不冷，第二次進廠','專員未主動告知額外費用，結帳時才知道','預約保養仍等候超過兩小時','電話詢問進度沒有回電','交車時間延後兩天且未提前通知','異音問題檢查兩次仍未找到原因','結帳說明不清楚，客戶覺得被多收費','洗車未完成即交車'];
+    const settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS)); settings.models = ['Kuga','Focus','Ranger','Mustang Mach-E','Tourneo Connect'];
+    const complaints = [], logs = [];
+    for (let i=0;i<70;i++){
+      const back = rnd(200), date = addDays(t, -back), dl = settings.dealers[rnd(14)];
+      const closed = back > 35 || (back > 6 && rnd(10) > 3);
+      complaints.push({id:'C'+i, createdAt:date+' 10:00', date, dealer:dl.code, site:dl.sites[rnd(dl.sites.length)], advisor:advs[(+dl.code+rnd(3))%8],
+        category:settings.categories[rnd(10)<5?0:rnd(10)<6?1:2], severity:['高','中','中','低'][rnd(4)], plate:['ABC','BKR','RDE','EAK'][rnd(4)]+'-'+(1000+rnd(8999)),
+        model:settings.models[rnd(5)], content:txt[rnd(8)], status: closed?'已結案':['新案','處理中','待客戶回覆'][rnd(3)],
+        dueDate:addDays(date,7), closedDate: closed?addDays(date,2+rnd(9)):'', resolution: closed?'已與客戶溝通並完成處理。':'', updatedAt:date});
+      logs.push({id:'L'+i, complaintId:'C'+i, time:date+' 10:00', note:'建立案件', status:'新案'});
+    }
+    const todos = [
+      {title:'致電建富確認冷氣返修進度', dealer:'553', dueDate:addDays(t,-2), priority:'高'},
+      {title:'週報：提醒各廠預約保養等候時間', dueDate:t, priority:'中'},
+      {title:'拜訪台中九和，檢討專員溝通問題', dealer:'650', dueDate:addDays(t,3), priority:'中'},
+      {title:'整理本月客訴摘要給主管', dueDate:addDays(t,10), priority:'低'},
+      {title:'追蹤高雄九和交車延誤改善方案', dealer:'860', dueDate:'', priority:'中'}
+    ].map((x,i)=>({id:'T'+i, createdAt:t, complaintId:'', note:'', status:'待辦', doneDate:'', ...x}));
+    db = {complaints, logs, todos, settings};
+  }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e) {} };
+  const emit = () => { save(); onData(JSON.parse(JSON.stringify(db))); };
+  const up = (arr, o) => { const i = arr.findIndex(x=>x.id===o.id); i>=0 ? arr[i]={...o} : arr.push({...o}); };
+  DB = {
+    email: '',
+    saveComplaint(c){ up(db.complaints, c); emit(); },
+    saveLog(l){ up(db.logs, l); emit(); },
+    deleteComplaint(id, logIds){ db.complaints = db.complaints.filter(x=>x.id!==id); db.logs = db.logs.filter(x=>!logIds.includes(x.id)); emit(); },
+    saveTodo(t){ up(db.todos, t); emit(); },
+    deleteTodo(id){ db.todos = db.todos.filter(x=>x.id!==id); emit(); },
+    saveSettings(p){ db.settings = {...db.settings, ...p}; emit(); }
+  };
+  $('syncInfo').innerHTML = '<i></i>預覽模式'; $('syncInfo').classList.add('off');
+  loading(false); show('dash'); emit();
+}
+function logout(){ if (DB && DB.logout) DB.logout(); else toast('預覽模式不需要登出'); }
+</script>
+
+<!-- Firebase 連線 -->
+<script type="module">
+import { firebaseConfig, OWNER_EMAIL } from './firebase-config.js';
+
+if (!firebaseConfig.apiKey || firebaseConfig.apiKey.startsWith('YOUR')) {
+  startDemo();
+} else {
+  const V = '10.12.2';
+  const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+  const { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+  const { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, onSnapshot, setDoc, deleteDoc, writeBatch } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  getRedirectResult(auth).catch(() => {});
+
+  const login = $('loginScreen');
+  $('loginBtn').onclick = async () => {
+    try { await signInWithPopup(auth, provider); }
+    catch (e) {
+      if (['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code)) signInWithRedirect(auth, provider);
+      else if (e.code !== 'auth/popup-closed-by-user') { $('loginMsg').textContent = '登入失敗：' + e.code; }
+    }
+  };
+  $('logoutBtn2').onclick = () => signOut(auth);
+
+  let unsubs = [];
+  onAuthStateChanged(auth, user => {
+    unsubs.forEach(u => u()); unsubs = [];
+    loading(false);
+    if (!user) { login.classList.remove('hidden'); $('loginMsg').textContent = '請用你的 Google 帳號登入'; $('logoutBtn2').classList.add('hidden'); return; }
+    if ((user.email || '').toLowerCase() !== OWNER_EMAIL.toLowerCase()) {
+      login.classList.remove('hidden'); $('loginMsg').textContent = `${user.email} 沒有使用權限`; $('logoutBtn2').classList.remove('hidden'); return;
+    }
+    login.classList.add('hidden');
+    const strip = o => JSON.parse(JSON.stringify(o));
+    DB = {
+      email: user.email,
+      saveComplaint: c => setDoc(doc(db, 'complaints', c.id), strip(c)),
+      saveLog: l => setDoc(doc(db, 'logs', l.id), strip(l)),
+      deleteComplaint: (id, logIds) => { const b = writeBatch(db); b.delete(doc(db, 'complaints', id)); logIds.forEach(x => b.delete(doc(db, 'logs', x))); return b.commit(); },
+      saveTodo: t => setDoc(doc(db, 'todos', t.id), strip(t)),
+      deleteTodo: id => deleteDoc(doc(db, 'todos', id)),
+      saveSettings: p => setDoc(doc(db, 'settings', 'main'), strip(p), { merge: true }),
+      logout: () => { if (confirm('確定登出？')) signOut(auth); }
+    };
+    const watch = (name) => onSnapshot(collection(db, name), snap => {
+      onData({ [name]: snap.docs.map(d => ({ id: d.id, ...d.data() })) });
+      const off = snap.metadata.fromCache;
+      $('syncInfo').innerHTML = off ? '<i></i>離線（恢復網路後自動同步）' : '<i></i>已同步雲端';
+      $('syncInfo').classList.toggle('off', off);
+    }, err => toast('讀取失敗：' + err.code));
+    unsubs.push(watch('complaints'), watch('logs'), watch('todos'));
+    unsubs.push(onSnapshot(doc(db, 'settings', 'main'), snap => {
+      if (!snap.exists()) { if (!snap.metadata.fromCache) setDoc(doc(db, 'settings', 'main'), DEFAULT_SETTINGS); return; }
+      onData({ settings: { ...DEFAULT_SETTINGS, ...snap.data() } });
+    }));
+    show(view);
+  });
+}
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { D.today = todayStr(); render(); } });
+</script>
+</body>
+</html>
