@@ -1,5 +1,5 @@
 // 離線快取：網頁外殼先抓網路最新版，失敗才用快取
-const CACHE = 'complaint-tracker-v7';
+const CACHE = 'complaint-tracker-v8';
 const SHELL = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './firebase-config.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

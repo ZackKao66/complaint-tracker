@@ -310,6 +310,14 @@ table.t small{color:var(--text-3);margin-left:5px;font-size:11.5px}
 .month-t:first-child{margin-top:4px}
 .report-out{width:100%;min-height:300px;font-size:13.5px;line-height:1.65;background:#f6f7f9;font-family:inherit}
 
+.dev-row{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line-2)}
+.dev-row:last-child{border-bottom:0}
+.dev-row .grow{flex:1;min-width:0}
+.dev-row .t{font-size:14px;font-weight:600}
+.dev-row .s{font-size:12px;color:var(--text-3);margin-top:2px}
+.dev-ic{width:34px;height:34px;border-radius:10px;background:#f0f2f5;color:var(--text-2);display:flex;align-items:center;justify-content:center}
+.dev-ic svg{width:18px;height:18px}
+
 /* ---------- 提示 / 載入 / 登入 ---------- */
 .toast{position:fixed;left:50%;bottom:calc(32px + var(--safe-b));transform:translateX(-50%) translateY(16px);background:#141c28;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;transition:.22s;z-index:80;pointer-events:none;box-shadow:var(--sh-lg);white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -493,6 +501,7 @@ table.t small{color:var(--text-3);margin-left:5px;font-size:11.5px}
               <button class="btn sm" onclick="testPush()">傳送測試推播</button>
             </div>
             <div id="pushStatus" style="font-size:12.5px;color:var(--text-2);margin-top:10px"></div>
+            <div id="pushDevices"></div>
           </div>
           <div class="card">
             <div class="card-h"><h3>資料匯出／備份</h3></div>
@@ -1022,7 +1031,7 @@ function savePushCfg(){
   const url = $('pushUrl').value.trim(), token = $('pushToken').value.trim();
   if (!/^https:\/\//.test(url)) { toast('網址要以 https:// 開頭'); return; }
   if (!token) { toast('請輸入推播密碼'); return; }
-  saveSettings({ push: { url, token } }); lastPushSync = ''; toast('已儲存推播設定');
+  saveSettings({ push: { url, token } }); lastPushSync = ''; toast('已儲存推播設定'); loadDevices(true);
 }
 async function enablePush(){
   try {
@@ -1035,16 +1044,60 @@ async function enablePush(){
     let sub = await reg.pushManager.getSubscription();
     if (sub) { const cur = sub.options && sub.options.applicationServerKey; if (cur && btoa(String.fromCharCode(...new Uint8Array(cur))) !== btoa(String.fromCharCode(...u8(publicKey)))) { await sub.unsubscribe(); sub = null; } }
     if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(publicKey) });
-    const device = /iPhone/.test(navigator.userAgent) ? 'iPhone' : /Android/.test(navigator.userAgent) ? 'Android' : '電腦';
-    const r = await pushPost('/subscribe', { subscription: sub.toJSON(), device });
+    const r = await pushPost('/subscribe', { subscription: sub.toJSON(), device: deviceName() });
     lastPushSync = ''; syncPushData();
-    toast(`已開啟推播（共 ${r.devices} 台裝置）`); renderPushStatus();
+    toast(`已開啟推播（共 ${r.devices} 台裝置）`); renderPushStatus(); loadDevices(true);
   } catch(e) { toast('開啟失敗：' + e.message); }
 }
 async function testPush(){
-  try { await syncPushData(true); const r = await pushPost('/test', {}); toast(r.sent ? `已送出測試推播到 ${r.sent} 台裝置` : (r.devices ? '送出失敗：' + (r.errors[0]||'') : '還沒有裝置開啟推播')); }
+  try { await syncPushData(true); const r = await pushPost('/test', {}); setTimeout(() => loadDevices(true), 800); toast(r.sent ? `已送出測試推播到 ${r.sent} 台裝置` : (r.devices ? '送出失敗：' + (r.errors[0]||'') : '還沒有裝置開啟推播')); }
   catch(e) { toast('測試失敗：' + e.message); }
 }
+function deviceName(){
+  const ua = navigator.userAgent;
+  const os = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android 手機' : /Windows/.test(ua) ? 'Windows 電腦' : /Mac/.test(ua) ? 'Mac 電腦' : '裝置';
+  if (/iPhone|iPad/.test(ua)) return os + (isStandalone() ? '（主畫面 App）' : '');
+  const br = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : '';
+  return os + (br ? '・' + br : '') + (isStandalone() ? '（App）' : '');
+}
+let pushDevices = null, pushDevAt = 0, myEndpoint = null;
+async function currentEndpoint(){
+  try { const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && await reg.pushManager.getSubscription(); return sub ? sub.endpoint : null; } catch(e) { return null; }
+}
+async function loadDevices(force){
+  if (!$('pushDevices')) return;
+  if (!pushCfg().url || !pushCfg().token) { $('pushDevices').innerHTML = ''; return; }
+  if (!force && pushDevices && Date.now() - pushDevAt < 30000) { renderDevices(); return; }
+  pushDevAt = Date.now();
+  myEndpoint = pushSupported() ? await currentEndpoint() : null;
+  try { pushDevices = (await pushPost('/devices', {})).devices || []; }
+  catch(e) { pushDevices = { error: /not found/.test(e.message) ? '推播服務需要更新程式才能顯示裝置清單' : e.message }; }
+  renderDevices();
+}
+function renderDevices(){
+  const el = $('pushDevices'); if (!el || !pushDevices) return;
+  if (pushDevices.error) { el.innerHTML = `<div class="warn-box" style="margin-top:12px">${esc(pushDevices.error)}</div>`; return; }
+  const fmtT = iso => { if (!iso) return ''; const d = new Date(iso); return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+  const icon = n => /電腦/.test(n) ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>';
+  el.innerHTML = `<div class="sec-t" style="margin:16px 0 4px"><span>已綁定裝置 ${pushDevices.length}</span><button class="link-btn" onclick="loadDevices(true)">重新整理</button></div>` +
+    (pushDevices.length ? pushDevices.map((d, i) => `<div class="dev-row">
+      <span class="dev-ic">${icon(d.device)}</span>
+      <div class="grow"><div class="t">${esc(d.device)}${d.endpoint===myEndpoint?' <span class="badge st-已結案" style="margin-left:4px">這台裝置</span>':''}</div>
+        <div class="s">綁定於 ${fmtT(d.at)}${d.lastAt ? `・上次推播 ${fmtT(d.lastAt)} ${d.lastStatus==='ok'?'<span style="color:var(--ok)">成功</span>':'<span style="color:var(--bad)">失敗</span>'}` : '・尚未推播'}</div></div>
+      <button class="btn sm danger" onclick="removeDevice(${i})">刪除</button></div>`).join('')
+    : '<div style="font-size:13px;color:var(--text-3);padding:6px 0">還沒有裝置開啟推播</div>');
+}
+async function removeDevice(i){
+  const d = pushDevices && pushDevices[i]; if (!d) return;
+  const mine = d.endpoint === myEndpoint;
+  if (!confirm(`刪除「${d.device}」？${mine ? '\n這是你目前使用的裝置，刪除後這台不會再收到推播。' : '\n刪除後這台裝置不會再收到推播。'}`)) return;
+  try {
+    await pushPost('/unsubscribe', { endpoint: d.endpoint });
+    if (mine) { try { const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch(e) {} }
+    toast('已刪除裝置'); await loadDevices(true); renderPushStatus();
+  } catch(e) { toast('刪除失敗：' + e.message); }
+}
+
 let lastPushSync = '', pushTimer = null;
 function syncPushData(now){
   const c = pushCfg(); if (!c.url || !c.token || !DB || !DB.email) return Promise.resolve();
@@ -1081,7 +1134,7 @@ function renderAdmin(){
   $('whoami').textContent = DB && DB.email ? DB.email : '預覽模式（資料只存在這台裝置）';
   if (document.activeElement !== $('pushUrl')) $('pushUrl').value = pushCfg().url || '';
   if (document.activeElement !== $('pushToken')) $('pushToken').value = pushCfg().token || '';
-  renderPushStatus();
+  renderPushStatus(); loadDevices(false);
 }
 function saveSettings(part){ D.settings = {...D.settings, ...part}; render(); return write(DB.saveSettings(part)); }
 function addListItem(key, inputId){
