@@ -318,6 +318,82 @@ table.t small{color:var(--text-3);margin-left:5px;font-size:11.5px}
 .dev-ic{width:34px;height:34px;border-radius:10px;background:#f0f2f5;color:var(--text-2);display:flex;align-items:center;justify-content:center}
 .dev-ic svg{width:18px;height:18px}
 
+/* ---------- 搜尋 / 頂列 ---------- */
+.side-search{display:flex;align-items:center;gap:9px;width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:#b9c6d8;border-radius:9px;padding:8px 11px;margin:-8px 0 16px;font-size:13.5px}
+.side-search:hover{background:rgba(255,255,255,.12);color:#fff}
+.side-search svg{width:16px;height:16px}
+.side-search kbd{margin-left:auto;font-family:inherit;font-size:11px;opacity:.6;border:1px solid rgba(255,255,255,.2);border-radius:5px;padding:0 5px}
+.mbar{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 6px;font-size:12.5px;font-weight:600;color:var(--text-3);letter-spacing:.04em}
+.mbar div{display:flex;gap:6px}
+.mbar button{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;color:var(--text-2)}
+.mbar svg{width:18px;height:18px}
+.g-t{font-size:12.5px;font-weight:700;color:var(--text-3);margin:14px 2px 6px;display:flex;gap:6px;letter-spacing:.04em}
+.g-t:first-child{margin-top:0}
+.g-row{padding:10px 12px;border-radius:10px;cursor:pointer}
+.g-row:hover{background:#f5f7fa}
+.g-row .t{font-size:14px;font-weight:600;line-height:1.6}
+.g-row .t .badge{vertical-align:1px;margin-left:2px}
+.g-row .s{font-size:12.5px;color:var(--text-2);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-more{font-size:12px;color:var(--text-3);padding:4px 12px}
+mark{background:#fff0b3;color:inherit;border-radius:3px;padding:0}
+/* ---------- 標籤 / 範本 / 簡報 ---------- */
+.tag{display:inline-flex;align-items:center;font-size:12px;font-weight:600;padding:2px 8px;border-radius:7px;color:var(--c);background:color-mix(in srgb, var(--c) 12%, #fff)}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 8px}
+.tag-row:empty{display:none}
+.tag-f{border:1px solid #dfe3ea;background:#fff;border-radius:16px;padding:5px 12px;font-size:13px;color:var(--text-2);--c:var(--navy)}
+.tag-f.on{background:var(--c);border-color:var(--c);color:#fff;font-weight:600}
+.b-plan{background:#fff3e0;color:#b45309}
+.note-card.planned{border-style:dashed;border-color:#e8c48f;background:#fffdf8}
+.nf-l{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--text-2);font-weight:600;margin-bottom:12px}
+.nf-l textarea{min-height:70px}
+.nf-hint{font-size:12.5px;color:var(--text-3)}
+.n-sec{margin-bottom:12px}
+.n-sec-t{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px;letter-spacing:.03em}
+.n-sec-b{background:#f6f7f9;border-radius:10px;padding:10px 13px;font-size:14px;white-space:pre-wrap;line-height:1.6}
+.brief{border:1px solid #d9e4f5;background:#f6f9fe;border-radius:14px;padding:14px;margin-top:4px}
+.brief-h{font-size:13px;font-weight:700;color:var(--info);margin-bottom:10px}
+.b-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.b-stat{background:#fff;border-radius:10px;padding:8px;text-align:center}
+.b-stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.b-stat span{font-size:11px;color:var(--text-2)}
+.b-stat.bad b{color:var(--bad)}
+.b-line{font-size:13px;color:var(--text-2);margin:4px 0}
+.b-sub{font-size:12px;font-weight:700;color:var(--text-2);margin:12px 0 4px}
+.b-item{font-size:13.5px;padding:7px 10px;background:#fff;border-radius:8px;margin-bottom:5px;cursor:pointer;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+/* ---------- 行事曆 ---------- */
+.k-todo{background:#2563c9}.k-plan{background:#e08a1e}.k-note{background:#8b74e0}.k-case{background:#d64545}
+.cal-legend .dot{border-radius:50%}
+.cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.cal-card{padding:14px}
+.cal-head{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.cal-head b{font-size:16px;min-width:120px;text-align:center}
+.cal-head .ghost{font-size:20px;line-height:1;padding:4px 10px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-w{text-align:center;font-size:12px;color:var(--text-3);font-weight:600;padding:4px 0}
+.cal-cell{min-height:104px;border:1px solid var(--line-2);border-radius:10px;padding:5px;cursor:pointer;background:#fff;overflow:hidden;transition:border-color .15s}
+.cal-cell:hover{border-color:#cdd4de}
+.cal-cell.other{background:#fafbfc}.cal-cell.other .cal-d{color:#c3cad4}
+.cal-cell.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(37,99,201,.15)}
+.cal-d{font-size:12.5px;font-weight:600;color:var(--text-2);width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.cal-cell.today .cal-d{background:var(--navy);color:#fff}
+.cal-chips{display:flex;flex-direction:column;gap:2px;margin-top:2px}
+.cal-chip{font-size:11.5px;line-height:1.35;padding:1px 6px;border-radius:5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-chip.k-todo{background:#e8f0fd;color:#1d4fa3}.cal-chip.k-plan{background:#fdf0dc;color:#9a5a0b}.cal-chip.k-note{background:#efebfc;color:#5a3ec8}.cal-chip.k-case{background:#fdeaea;color:#b4282d}
+.cal-chip.done{text-decoration:line-through;opacity:.55}
+.cal-more{font-size:11px;color:var(--text-3);padding-left:4px}
+.cal-dots{display:none}
+.cal-k{font-size:11.5px;font-weight:600;color:#fff;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.sub2{font-size:12px;color:var(--text-3);margin-top:1px}
+@media (max-width:1100px){.cal-wrap{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .cal-legend{display:none}
+  .cal-cell{min-height:52px;padding:4px 2px;border-radius:9px;display:flex;flex-direction:column;align-items:center}
+  .cal-chips{display:none}
+  .cal-dots{display:flex;gap:3px;margin-top:3px;justify-content:center}
+  .cal-dots i{width:6px;height:6px;border-radius:50%}
+  .cal-card{padding:10px}
+}
+
 /* ---------- 提示 / 載入 / 登入 ---------- */
 .toast{position:fixed;left:50%;bottom:calc(32px + var(--safe-b));transform:translateX(-50%) translateY(16px);background:#141c28;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;transition:.22s;z-index:80;pointer-events:none;box-shadow:var(--sh-lg);white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -349,15 +425,18 @@ table.t small{color:var(--text-3);margin-left:5px;font-size:11.5px}
 <div class="app">
   <aside class="side">
     <div class="brand"><img src="icon.svg" alt=""><div><b>客訴與待辦追蹤</b><small>區域經理工作台</small></div></div>
+    <button class="side-search" onclick="openSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>搜尋</span><kbd>Ctrl K</kbd></button>
     <button class="nav-btn" data-view="todos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>待辦事項<span class="cnt hidden" id="navTodoCnt"></span></button>
     <button class="nav-btn" data-view="cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>客訴案件<span class="cnt hidden" id="navCaseCnt"></span></button>
     <button class="nav-btn" data-view="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>拜訪／會議紀錄</button>
+    <button class="nav-btn" data-view="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>行事曆</button>
     <button class="nav-btn" data-view="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>總覽</button>
     <button class="nav-btn" data-view="admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>後台設定</button>
     <div class="foot"><div class="sync" id="syncInfo"><i></i>連線中</div><div class="who" id="whoSide"></div></div>
   </aside>
 
   <main>
+    <div class="mbar mobile-only"><span>客訴與待辦追蹤</span><div><button onclick="openSearch()" aria-label="搜尋"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button><button onclick="show('admin')" aria-label="後台設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></button></div></div>
     <!-- 待辦 -->
     <section id="v-todos">
       <div class="page-head">
@@ -397,14 +476,34 @@ table.t small{color:var(--text-3);margin-left:5px;font-size:11.5px}
     <section id="v-notes" class="hidden">
       <div class="page-head">
         <div><h1>拜訪／會議紀錄</h1><div class="sub" id="noteSub"></div></div>
-        <button class="btn primary desk-only" onclick="openNoteForm()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>新增紀錄</button>
+        <div class="filters desk-only"><button class="btn" onclick="openNoteForm(null,{status:'預定',date:addDays(D.today,1)})"><svg style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>排定拜訪</button><button class="btn primary" onclick="openNoteForm()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>新增紀錄</button></div>
       </div>
       <div class="filters scroll" style="margin-bottom:12px"><div class="seg" id="noteTypeSeg"></div></div>
       <div class="filters" style="margin-bottom:10px">
         <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" id="nSearch" placeholder="搜尋標題、內容"></div>
         <select id="nDealer" style="min-width:160px"></select>
       </div>
+      <div class="tag-row" id="noteTagRow"></div>
       <div id="noteList" style="margin-top:6px"></div>
+    </section>
+
+    <!-- 行事曆 -->
+    <section id="v-cal" class="hidden">
+      <div class="page-head">
+        <div><h1>行事曆</h1><div class="sub">待辦、拜訪會議、客訴結案期限</div></div>
+        <div class="legend cal-legend"><span><i class="dot k-todo"></i>待辦</span><span><i class="dot k-plan"></i>預定拜訪／會議</span><span><i class="dot k-note"></i>已完成紀錄</span><span><i class="dot k-case"></i>客訴期限</span></div>
+      </div>
+      <div class="cal-wrap">
+        <div class="card cal-card">
+          <div class="cal-head"><button class="btn sm ghost" onclick="calMove(-1)" aria-label="上個月">‹</button><b id="calTitle"></b><button class="btn sm ghost" onclick="calMove(1)" aria-label="下個月">›</button><button class="btn sm" style="margin-left:auto" onclick="calToday()">今天</button></div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3 id="calDayT"></h3></div>
+          <div style="display:flex;gap:8px;margin-bottom:10px"><button class="btn sm" onclick="openTodoForm('', '', '', {dueDate:calSel})">＋ 待辦</button><button class="btn sm" onclick="openNoteForm(null,{status: calSel < D.today ? '已完成' : '預定', date:calSel})">＋ 拜訪／會議</button></div>
+          <div id="calDay"></div>
+        </div>
+      </div>
     </section>
 
     <!-- 總覽 -->
@@ -480,6 +579,11 @@ table.t small{color:var(--text-3);margin-left:5px;font-size:11.5px}
             <div class="addline"><input type="text" id="newCat" placeholder="輸入分類名稱" onkeydown="if(event.key==='Enter'&&!event.isComposing)addListItem('categories','newCat')"><button class="btn primary" onclick="addListItem('categories','newCat')">新增</button></div>
           </div>
           <div class="card">
+            <div class="card-h"><h3>紀錄標籤</h3><span class="hint">拜訪／會議紀錄分類用</span></div>
+            <div class="chips" id="tagChips"></div>
+            <div class="addline"><input type="text" id="newTag" placeholder="輸入標籤名稱" onkeydown="if(event.key==='Enter'&&!event.isComposing)addListItem('noteTags','newTag')"><button class="btn primary" onclick="addListItem('noteTags','newTag')">新增</button></div>
+          </div>
+          <div class="card">
             <div class="card-h"><h3>根本原因分類</h3><span class="hint">結案時選擇</span></div>
             <div class="chips" id="causeChips"></div>
             <div class="addline"><input type="text" id="newCause" placeholder="輸入原因分類" onkeydown="if(event.key==='Enter'&&!event.isComposing)addListItem('rootCauses','newCause')"><button class="btn primary" onclick="addListItem('rootCauses','newCause')">新增</button></div>
@@ -527,8 +631,8 @@ table.t small{color:var(--text-3);margin-left:5px;font-size:11.5px}
   <button data-view="todos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>待辦<span class="cnt hidden" id="bTodoCnt"></span></button>
   <button data-view="cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>客訴<span class="cnt hidden" id="bCaseCnt"></span></button>
   <button data-view="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>紀錄</button>
+  <button data-view="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>行事曆</button>
   <button data-view="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>總覽</button>
-  <button data-view="admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>後台</button>
 </nav>
 <button class="fab" id="fab" onclick="fabAction()" aria-label="新增"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 
@@ -550,6 +654,7 @@ const DEFAULT_SETTINGS = {
   categories: ['維修品質','服務態度／溝通','等候時間／交車延誤'],
   models: [],
   rootCauses: ['技術能力','溝通不足','流程問題','零件延遲','客戶認知落差','其他'],
+  noteTags: ['服務品質','人員','設備','活動','教育訓練','營運'],
   targetDays: 7,
   dealers: [
     ['522','中太汽車','北區',['廠']],['527','台北九和','北區',['廠']],['553','建富汽車','北區',['廠','百貨配件廠','鈑噴中心']],
@@ -625,14 +730,14 @@ function onData(part){ ['notes','todos','logs','complaints'].forEach(k => { if (
 /* ================= 導覽 ================= */
 function show(v){
   view = v;
-  ['todos','cases','notes','dash','admin'].forEach(x => $('v-'+x).classList.toggle('hidden', x!==v));
+  ['todos','cases','notes','cal','dash','admin'].forEach(x => $('v-'+x).classList.toggle('hidden', x!==v));
   document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view===v));
   $('fab').classList.toggle('hidden', v==='admin' || v==='dash');
   window.scrollTo(0,0);
   render();
 }
 document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => show(b.dataset.view));
-function fabAction(){ view === 'cases' ? openCaseForm() : view === 'notes' ? openNoteForm() : openTodoForm(); }
+function fabAction(){ view === 'cases' ? openCaseForm() : view === 'notes' ? openNoteForm() : view === 'cal' ? openTodoForm('', '', '', {dueDate: calSel || D.today}) : openTodoForm(); }
 function goCases(status, extra){
   caseStatus = status;
   fillSelects();
@@ -654,6 +759,7 @@ function render(){
   if (view === 'todos') renderTodos();
   if (view === 'cases') renderCases();
   if (view === 'notes') renderNotes();
+  if (view === 'cal') renderCal();
   if (view === 'dash') renderDash();
   if (view === 'admin') renderAdmin();
 }
@@ -817,7 +923,7 @@ function renderDealerTable(inP, todos){
     const ot = todos.filter(t => t.dealer===d.code && t.status!=='完成');
     const over = oc.filter(isOverC).length + ot.filter(isOverT).length;
     const pc = inP.filter(c=>c.dealer===d.code);
-    const lastVisit = D.notes.filter(n => n.dealer===d.code && n.type==='拜訪' && n.date <= D.today).map(n=>n.date).sort().pop() || '';
+    const lastVisit = D.notes.filter(n => n.dealer===d.code && n.type==='拜訪' && n.status!=='預定' && n.date <= D.today).map(n=>n.date).sort().pop() || '';
     return {d, todo: ot.length, open: oc.length, over, period: pc.length, rep: pc.filter(isRepeat).length, lastVisit};
   }).sort((a,b) => b.over-a.over || b.open-a.open || b.todo-a.todo || b.period-a.period);
   const z = n => n ? n : '<span class="z">0</span>';
@@ -880,46 +986,109 @@ function renderRepeats(all, start){
 }
 
 /* ---------- 拜訪／會議紀錄 ---------- */
-let noteType = '';
+const TEMPLATES = {
+  '拜訪': [['obs','現況觀察'],['issue','發現問題'],['resp','經銷商回應'],['decision','決議事項'],['next','下次追蹤']],
+  '會議': [['topic','議題'],['decision','決議事項'],['owner','負責人／分工']],
+  '電話': [['content','通話內容'],['decision','結論']]
+};
+const TAG_HEX = ['#2563c9','#e0662b','#0f9d76','#b7791f','#d6457f','#5a3ec8','#3a7d1f','#7a5c3e'];
+const noteTags = () => (D.settings.noteTags && D.settings.noteTags.length) ? D.settings.noteTags : DEFAULT_SETTINGS.noteTags;
+const tagColor = t => TAG_HEX[noteTags().indexOf(t) % TAG_HEX.length] || '#97a0ad';
+const tagChip = t => `<span class="tag" style="--c:${tagColor(t)}">${esc(t)}</span>`;
+const noteStatus = n => n.status === '預定' ? '預定' : '已完成';
+const isPlanned = n => noteStatus(n) === '預定';
+function noteText(n){
+  const sec = n.sections || {};
+  return [n.purpose, ...Object.values(sec), n.content].filter(Boolean).join('\n');
+}
+function noteSnippet(n){
+  if (isPlanned(n)) return n.purpose ? '目的：' + n.purpose : '';
+  const sec = n.sections || {}, tpl = TEMPLATES[n.type] || [];
+  const pick = tpl.find(([k]) => k === 'decision' && sec[k]) || tpl.find(([k]) => sec[k]);
+  return pick ? `${pick[1]}：${sec[pick[0]]}` : (n.content || '');
+}
+let noteType = '', noteTag = '';
+function noteCard(n){
+  const ts = D.todos.filter(t => t.noteId === n.id), done = ts.filter(t=>t.status==='完成').length;
+  const planned = isPlanned(n), late = planned && n.date < D.today;
+  const snip = noteSnippet(n);
+  return `<div class="note-card ${planned?'planned':''}" onclick="openNote('${n.id}')">
+    <div class="row1"><span class="badge ty-${n.type}">${n.type}</span>${planned?`<span class="badge ${late?'b-over':'b-plan'}">${late?'預定已過':'預定'}</span>`:''}<span class="ttl">${esc(n.title)}</span><span class="r">${planned?relDate(n.date).t:md(n.date)}</span></div>
+    ${n.dealer||ts.length||(n.tags||[]).length?`<div class="meta">${n.dealer?`<span class="badge b-gray">${esc(dName(n.dealer))}</span>`:''}${(n.tags||[]).map(tagChip).join('')}${ts.length?`<span class="badge ${done===ts.length?'st-已結案':'st-處理中'}">待辦 ${done}/${ts.length}</span>`:''}</div>`:''}
+    ${snip?`<div class="txt">${esc(snip)}</div>`:''}</div>`;
+}
 function renderNotes(){
   const segs = [['','全部'], ...NOTE_TYPES.map(t=>[t,t])];
   $('noteTypeSeg').innerHTML = segs.map(([v,l]) => `<button class="${noteType===v?'on':''}" onclick="noteType='${v}';renderNotes()">${l}<span class="c">${D.notes.filter(n=>!v||n.type===v).length}</span></button>`).join('');
+  const usedTags = noteTags().filter(t => D.notes.some(n => (n.tags||[]).includes(t)));
+  $('noteTagRow').innerHTML = usedTags.length ? `<button class="tag-f ${!noteTag?'on':''}" onclick="noteTag='';renderNotes()">全部標籤</button>` + usedTags.map(t => `<button class="tag-f ${noteTag===t?'on':''}" style="--c:${tagColor(t)}" onclick="noteTag='${esc(t)}';renderNotes()">${esc(t)}</button>`).join('') : '';
   const q = $('nSearch').value.trim().toLowerCase(), dl = $('nDealer').value;
-  const list = D.notes.filter(n => (!noteType || n.type===noteType) && (!dl || n.dealer===dl) && (!q || [n.title,n.content,n.attendees,dName(n.dealer)].join(' ').toLowerCase().includes(q)))
-    .sort((a,b) => (b.date||'').localeCompare(a.date||'') || (b.createdAt||'').localeCompare(a.createdAt||''));
-  const thisMonth = D.notes.filter(n => n.type==='拜訪' && (n.date||'').slice(0,7)===D.today.slice(0,7)).length;
-  $('noteSub').textContent = `共 ${D.notes.length} 筆・本月拜訪 ${thisMonth} 次`;
-  let html = '', lastM = null;
-  list.forEach(n => {
+  const match = n => (!noteType || n.type===noteType) && (!dl || n.dealer===dl) && (!noteTag || (n.tags||[]).includes(noteTag)) &&
+    (!q || [n.title, noteText(n), n.attendees, dName(n.dealer), (n.tags||[]).join(' ')].join(' ').toLowerCase().includes(q));
+  const list = D.notes.filter(match);
+  const planned = list.filter(isPlanned).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  const done = list.filter(n=>!isPlanned(n)).sort((a,b) => (b.date||'').localeCompare(a.date||'') || (b.createdAt||'').localeCompare(a.createdAt||''));
+  const thisMonth = D.notes.filter(n => n.type==='拜訪' && !isPlanned(n) && (n.date||'').slice(0,7)===D.today.slice(0,7)).length;
+  const upN = D.notes.filter(n => isPlanned(n) && n.date >= D.today).length;
+  $('noteSub').textContent = `本月已拜訪 ${thisMonth} 次・預定行程 ${upN} 筆`;
+  let html = '';
+  if (planned.length) html += `<div class="month-t">預定行程</div>` + planned.map(noteCard).join('');
+  let lastM = null;
+  done.forEach(n => {
     const m = (n.date||'').slice(0,7);
     if (m !== lastM) { html += `<div class="month-t">${m ? m.slice(0,4)+' 年 '+(+m.slice(5))+' 月' : '未填日期'}</div>`; lastM = m; }
-    const ts = D.todos.filter(t => t.noteId === n.id), done = ts.filter(t=>t.status==='完成').length;
-    html += `<div class="note-card" onclick="openNote('${n.id}')">
-      <div class="row1"><span class="badge ty-${n.type}">${n.type}</span><span class="ttl">${esc(n.title)}</span><span class="r">${md(n.date)}</span></div>
-      ${n.dealer||ts.length||n.attendees?`<div class="meta">${n.dealer?`<span class="badge b-gray">${esc(dName(n.dealer))}</span>`:''}${ts.length?`<span class="badge ${done===ts.length?'st-已結案':'st-處理中'}">待辦 ${done}/${ts.length}</span>`:''}${n.attendees?`<span>參與：${esc(n.attendees)}</span>`:''}</div>`:''}
-      ${n.content?`<div class="txt">${esc(n.content)}</div>`:''}</div>`;
+    html += noteCard(n);
   });
-  $('noteList').innerHTML = html || `<div class="card">${emptyBox('inbox', D.notes.length ? '沒有符合條件的紀錄' : '還沒有紀錄，按「＋」新增第一筆拜訪或會議紀錄')}</div>`;
+  $('noteList').innerHTML = html || `<div class="card">${emptyBox('inbox', D.notes.length ? '沒有符合條件的紀錄' : '還沒有紀錄，按「＋」新增拜訪或會議紀錄，也可以先排預定拜訪')}</div>`;
 }
-function openNoteForm(id){
-  const n = id ? {...D.notes.find(x=>x.id===id)} : {type:'拜訪', date:D.today, dealer:$('nDealer').value||''};
-  modal(id?'編輯紀錄':'新增紀錄', `<div class="form">
-    <label class="full">類型<div class="seg" id="n_type">${NOTE_TYPES.map(t=>`<button type="button" class="${n.type===t?'on':''}" onclick="segPick(this)">${t}</button>`).join('')}</div></label>
+let nfState = null;
+function openNoteForm(id, preset){
+  const base = id ? {...D.notes.find(x=>x.id===id)} : {type:'拜訪', date:D.today, dealer:$('nDealer').value||'', status:'已完成', tags:[], sections:{}};
+  const n = {...base, ...(preset||{})};
+  if (!id && !preset && n.date > D.today) n.status = '預定';
+  nfState = { type: n.type, status: noteStatus(n), tags: [...(n.tags||[])], sections: {...(n.sections||{})}, purpose: n.purpose||'', content: n.content||'' };
+  modal(id?'編輯紀錄':(n.status==='預定'?'排定行程':'新增紀錄'), `<div class="form">
+    <label>類型<div class="seg" id="n_type">${NOTE_TYPES.map(t=>`<button type="button" class="${n.type===t?'on':''}" onclick="nfSet('type','${t}',this)">${t}</button>`).join('')}</div></label>
+    <label>狀態<div class="seg" id="n_status">${['預定','已完成'].map(s=>`<button type="button" class="${nfState.status===s?'on':''}" onclick="nfSet('status','${s}',this)">${s}</button>`).join('')}</div></label>
     <label class="full"><span class="req">標題</span><input type="text" id="n_title" value="${esc(n.title)}" placeholder="例如 建富汽車月度拜訪、12月服務會議"></label>
-    <label><span class="req">日期</span><input type="date" id="n_date" value="${n.date||''}"></label>
+    <label><span class="req">日期</span><input type="date" id="n_date" value="${n.date||''}" onchange="if(this.value>D.today&&nfState.status==='已完成'){nfState.status='預定';nfSync();}"></label>
     <label>經銷商<select id="n_dealer">${opt(dealerOpts(), n.dealer, '不指定')}</select></label>
     <label class="full">參與人員<input type="text" id="n_att" value="${esc(n.attendees)}" placeholder="選填，例如 王廠長、陳主任"></label>
-    <label class="full">紀錄內容<textarea id="n_content" style="min-height:160px" placeholder="討論重點、發現的問題、決議事項…">${esc(n.content)}</textarea></label>
-  </div>`, `${id?`<button class="btn danger l" onclick="delNote('${id}')">刪除</button>`:''}<button class="btn" onclick="${id?`openNote('${id}')`:'closeModal()'}">取消</button><button class="btn primary" onclick="saveNote('${id||''}')">儲存</button>`);
+    <label class="full">標籤<div class="chips" id="n_tags"></div></label>
+    <div class="full" id="n_fields"></div>
+  </div>`, `${id?`<button class="btn danger l" onclick="delNote('${id}')">刪除</button>`:''}<button class="btn" onclick="${id?`openNote('${id}')`:'requestClose()'}">取消</button><button class="btn primary" onclick="saveNote('${id||''}')">儲存</button>`);
+  nfSync();
+}
+function nfCollect(){
+  if (!nfState) return;
+  const p = $('n_purpose'); if (p) nfState.purpose = p.value;
+  const c = $('n_content'); if (c) nfState.content = c.value;
+  document.querySelectorAll('[data-sec]').forEach(el => nfState.sections[el.dataset.sec] = el.value);
+}
+function nfSet(key, val, btn){ nfCollect(); nfState[key] = val; segPick(btn); nfSync(); }
+function nfToggleTag(t){ nfCollect(); const i = nfState.tags.indexOf(t); i >= 0 ? nfState.tags.splice(i,1) : nfState.tags.push(t); modalDirty = true; nfSync(); }
+function nfSync(){
+  document.querySelectorAll('#n_status button').forEach(b => b.classList.toggle('on', b.textContent === nfState.status));
+  $('n_tags').innerHTML = noteTags().map(t => `<button type="button" class="tag-f ${nfState.tags.includes(t)?'on':''}" style="--c:${tagColor(t)}" onclick="nfToggleTag('${esc(t)}')">${esc(t)}</button>`).join('');
+  const box = $('n_fields');
+  if (nfState.status === '預定') {
+    box.innerHTML = `<label class="nf-l">${nfState.type==='拜訪'?'拜訪目的／想確認的事':'議程／目的'}<textarea id="n_purpose" style="min-height:90px" placeholder="例如：檢討冷氣返修、確認客休室改善進度">${esc(nfState.purpose)}</textarea></label>
+      <div class="nf-hint">完成後再打開這筆行程，按「完成拜訪」填寫紀錄。</div>`;
+  } else {
+    box.innerHTML = (TEMPLATES[nfState.type]||[]).map(([k,l]) => `<label class="nf-l">${l}<textarea data-sec="${k}" placeholder="${l}">${esc(nfState.sections[k]||'')}</textarea></label>`).join('') +
+      `<label class="nf-l">其他補充<textarea id="n_content" style="min-height:60px" placeholder="選填">${esc(nfState.content)}</textarea></label>`;
+  }
 }
 function saveNote(id){
+  nfCollect();
   const base = id ? D.notes.find(x=>x.id===id) : {};
-  const n = {...base, type:($('n_type').querySelector('.on')||{}).textContent||'拜訪', title:$('n_title').value.trim(), date:$('n_date').value,
-    dealer:$('n_dealer').value, attendees:$('n_att').value.trim(), content:$('n_content').value.trim()};
+  const sections = {}; Object.entries(nfState.sections).forEach(([k,v]) => { if ((v||'').trim()) sections[k] = v.trim(); });
+  const n = {...base, type:nfState.type, status:nfState.status, title:$('n_title').value.trim(), date:$('n_date').value,
+    dealer:$('n_dealer').value, attendees:$('n_att').value.trim(), tags:[...nfState.tags], purpose:(nfState.purpose||'').trim(), sections, content:(nfState.content||'').trim()};
   if (!n.title || !n.date) { toast('請填寫標題和日期'); return; }
   if (!id) { n.id = newId('N'); n.createdAt = nowStr(); }
   n.updatedAt = nowStr();
-  write(DB.saveNote(n)); toast(id ? '已更新紀錄' : '已新增紀錄');
+  write(DB.saveNote(n)); toast(id ? '已更新' : (n.status==='預定' ? '已排定行程' : '已新增紀錄'));
   setTimeout(() => openNote(n.id), 50);
 }
 function delNote(id){
@@ -927,18 +1096,126 @@ function delNote(id){
   if (!confirm('確定刪除這筆紀錄？' + (ts ? `\n它開出的 ${ts} 項待辦會保留。` : ''))) return;
   write(DB.deleteNote(id)); closeModal(); toast('已刪除');
 }
+function briefHtml(n){
+  if (!n.dealer) return '';
+  const dl = n.dealer;
+  const openC = D.complaints.filter(c => c.dealer===dl && c.status!=='已結案').sort((a,b)=>isOverC(b)-isOverC(a) || (a.dueDate||'').localeCompare(b.dueDate||''));
+  const openT = D.todos.filter(t => t.dealer===dl && t.status!=='完成').sort((a,b)=>(a.dueDate||'9').localeCompare(b.dueDate||'9'));
+  const since = addDays(D.today, -90);
+  const recent = D.complaints.filter(c => c.dealer===dl && c.date >= since);
+  const causes = {}; recent.filter(c=>c.rootCause).forEach(c => causes[c.rootCause] = (causes[c.rootCause]||0)+1);
+  const topCause = Object.entries(causes).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k,v])=>`${k} ${v}`).join('、');
+  const last = D.notes.filter(x => x.id!==n.id && x.dealer===dl && x.type==='拜訪' && !isPlanned(x) && x.date <= D.today).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  const lastTs = last ? D.todos.filter(t=>t.noteId===last.id) : [];
+  const stat = (v,l,bad) => `<div class="b-stat ${bad&&v?'bad':''}"><b>${v}</b><span>${l}</span></div>`;
+  return `<div class="brief"><div class="brief-h">拜訪前簡報・${esc(dName(dl))}</div>
+    <div class="b-stats">${stat(openC.length,'處理中客訴',true)}${stat(openC.filter(isOverC).length,'逾期客訴',true)}${stat(recent.filter(isRepeat).length,'近90天重複',true)}${stat(openT.length,'未完成待辦',false)}</div>
+    ${topCause?`<div class="b-line">近 90 天客訴 ${recent.length} 件，主要原因：${esc(topCause)}</div>`:`<div class="b-line">近 90 天客訴 ${recent.length} 件</div>`}
+    ${openC.length?`<div class="b-sub">處理中客訴</div>${openC.slice(0,5).map(c=>`<div class="b-item" onclick="openCase('${c.id}')"><b>${esc(c.plate)}</b>・${esc(c.category)}${isRepeat(c)?' <span class="badge b-repeat">重複</span>':''}${isOverC(c)?` <span class="badge b-over">逾期 ${diffDays(c.dueDate,D.today)} 天</span>`:''}</div>`).join('')}`:''}
+    ${openT.length?`<div class="b-sub">未完成待辦</div>${openT.slice(0,5).map(t=>`<div class="b-item" onclick="openTodoForm('${t.id}')">${esc(t.title)}${t.dueDate?` <span class="due ${relDate(t.dueDate).c}">${relDate(t.dueDate).t}</span>`:''}</div>`).join('')}`:''}
+    ${last?`<div class="b-sub">上次拜訪 ${md(last.date)}（${diffDays(last.date,D.today)} 天前）</div><div class="b-item" onclick="openNote('${last.id}')">${esc((last.sections&&last.sections.decision) ? '決議：'+last.sections.decision : noteSnippet(last) || last.title)}${lastTs.length?` <span class="badge ${lastTs.every(t=>t.status==='完成')?'st-已結案':'st-處理中'}">待辦 ${lastTs.filter(t=>t.status==='完成').length}/${lastTs.length}</span>`:''}</div>`:'<div class="b-line">這家經銷商還沒有拜訪紀錄</div>'}
+  </div>`;
+}
 function openNote(id){
   const n = D.notes.find(x=>x.id===id); if (!n) return closeModal();
+  const planned = isPlanned(n);
   const ts = D.todos.filter(t=>t.noteId===id).sort((a,b)=>(a.status==='完成')-(b.status==='完成') || (a.dueDate||'9').localeCompare(b.dueDate||'9'));
   const kv = (l,v) => `<div><small>${l}</small>${v?esc(v):'<span style="color:var(--text-3)">—</span>'}</div>`;
+  const sec = n.sections || {};
+  const secHtml = (TEMPLATES[n.type]||[]).filter(([k]) => sec[k]).map(([k,l]) => `<div class="n-sec"><div class="n-sec-t">${l}</div><div class="n-sec-b">${esc(sec[k])}</div></div>`).join('')
+    + (n.content ? `<div class="n-sec"><div class="n-sec-t">${secHtml0(n) ? '其他補充' : '內容'}</div><div class="n-sec-b">${esc(n.content)}</div></div>` : '');
   modal(n.title, `
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px"><span class="badge ty-${n.type}">${n.type}</span>${n.dealer?`<span class="badge b-gray">${esc(dName(n.dealer))}</span>`:''}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px"><span class="badge ty-${n.type}">${n.type}</span>${planned?`<span class="badge ${n.date<D.today?'b-over':'b-plan'}">${n.date<D.today?'預定已過，尚未完成':'預定 '+relDate(n.date).t}</span>`:'<span class="badge st-已結案">已完成</span>'}${(n.tags||[]).map(tagChip).join('')}</div>
     <div class="kv">${kv('日期',n.date)}${kv('經銷商',dName(n.dealer))}${kv('參與人員',n.attendees)}</div>
-    ${n.content?`<div class="desc">${esc(n.content)}</div>`:'<div style="font-size:13px;color:var(--text-3)">沒有填寫內容</div>'}
-    <div class="sec-t"><span>會後待辦 ${ts.length?`<span style="font-weight:500;color:var(--text-3);margin-left:4px">${ts.filter(t=>t.status==='完成').length}/${ts.length} 完成</span>`:''}</span><button class="btn sm" onclick="openTodoForm('', '', '${id}')">${IC.plus.replace('<svg','<svg style="width:14px;height:14px"')}待辦</button></div>
-    ${ts.map(t=>`<div class="mini-todo ${t.status==='完成'?'done':''}"><button class="chk ${t.status==='完成'?'on':''}" onclick="toggleTodo('${t.id}')">${IC.check}</button><div class="grow" onclick="openTodoForm('${t.id}')">${esc(t.title)}</div>${t.dueDate&&t.status!=='完成'?`<span class="due ${relDate(t.dueDate).c}">${relDate(t.dueDate).t}</span>`:''}</div>`).join('') || '<div style="font-size:13px;color:var(--text-3)">還沒有待辦，按「＋待辦」把決議事項列成待辦</div>'}
-  `, `<button class="btn l" onclick="openNoteForm('${id}')">編輯</button><button class="btn primary" onclick="closeModal()">完成</button>`);
+    ${planned ? `${n.purpose?`<div class="n-sec"><div class="n-sec-t">${n.type==='拜訪'?'拜訪目的':'議程／目的'}</div><div class="n-sec-b">${esc(n.purpose)}</div></div>`:''}${briefHtml(n)}`
+      : (secHtml || '<div style="font-size:13px;color:var(--text-3)">沒有填寫內容</div>')}
+    <div class="sec-t"><span>${planned?'相關待辦':'會後待辦'} ${ts.length?`<span style="font-weight:500;color:var(--text-3);margin-left:4px">${ts.filter(t=>t.status==='完成').length}/${ts.length} 完成</span>`:''}</span><button class="btn sm" onclick="openTodoForm('', '', '${id}')">${IC.plus.replace('<svg','<svg style="width:14px;height:14px"')}待辦</button></div>
+    ${ts.map(t=>`<div class="mini-todo ${t.status==='完成'?'done':''}"><button class="chk ${t.status==='完成'?'on':''}" onclick="toggleTodo('${t.id}')">${IC.check}</button><div class="grow" onclick="openTodoForm('${t.id}')">${esc(t.title)}</div>${t.dueDate&&t.status!=='完成'?`<span class="due ${relDate(t.dueDate).c}">${relDate(t.dueDate).t}</span>`:''}</div>`).join('') || `<div style="font-size:13px;color:var(--text-3)">${planned?'沒有相關待辦':'還沒有待辦，按「＋待辦」把決議事項列成待辦'}</div>`}
+  `, `<button class="btn l" onclick="openNoteForm('${id}')">編輯</button>${planned?`<button class="btn primary" onclick="openNoteForm('${id}',{status:'已完成'})">完成${n.type}，填寫紀錄</button>`:'<button class="btn primary" onclick="closeModal()">完成</button>'}`);
 }
+function secHtml0(n){ const s = n.sections || {}; return (TEMPLATES[n.type]||[]).some(([k]) => s[k]); }
+
+/* ---------- 行事曆 ---------- */
+let calMonth = null, calSel = null;
+function calItems(d){
+  const out = [];
+  D.todos.filter(t => t.dueDate === d).forEach(t => out.push({k:'todo', o:t, done:t.status==='完成'}));
+  D.notes.filter(n => n.date === d).forEach(n => out.push({k: isPlanned(n)?'plan':'note', o:n}));
+  D.complaints.filter(c => c.dueDate === d && c.status !== '已結案').forEach(c => out.push({k:'case', o:c}));
+  const ord = {plan:0, case:1, todo:2, note:3};
+  return out.sort((a,b) => ord[a.k]-ord[b.k] || (a.done?1:0)-(b.done?1:0));
+}
+const calLabel = x => x.k==='todo' ? x.o.title : x.k==='case' ? `客訴 ${x.o.plate} 結案期限` : `${x.o.type}・${x.o.title}`;
+function calOpen(k, id){ k==='todo' ? openTodoForm(id) : k==='case' ? openCase(id) : openNote(id); }
+function calMove(n){ const d = parseD(calMonth+'-01'); d.setMonth(d.getMonth()+n); calMonth = ymd(d).slice(0,7); renderCal(); }
+function calToday(){ calMonth = D.today.slice(0,7); calSel = D.today; renderCal(); }
+function calPick(d){ calSel = d; if (d.slice(0,7) !== calMonth) calMonth = d.slice(0,7); renderCal(); }
+function renderCal(){
+  if (!calMonth) calMonth = D.today.slice(0,7);
+  if (!calSel) calSel = D.today;
+  const first = parseD(calMonth+'-01'), startOff = (first.getDay()+6)%7;
+  const start = addDays(ymd(first), -startOff);
+  $('calTitle').textContent = `${first.getFullYear()} 年 ${first.getMonth()+1} 月`;
+  let cells = '';
+  for (let i = 0; i < 42; i++) {
+    const d = addDays(start, i);
+    if (i >= 35 && d.slice(0,7) !== calMonth) break;
+    const items = calItems(d), other = d.slice(0,7) !== calMonth;
+    const chips = items.slice(0,3).map(x => `<div class="cal-chip k-${x.k} ${x.done?'done':''}" onclick="event.stopPropagation();calOpen('${x.k}','${x.o.id}')">${esc(calLabel(x))}</div>`).join('') + (items.length > 3 ? `<div class="cal-more">還有 ${items.length-3} 項</div>` : '');
+    const kinds = [...new Set(items.filter(x=>!x.done).map(x=>x.k))];
+    cells += `<div class="cal-cell ${other?'other':''} ${d===D.today?'today':''} ${d===calSel?'sel':''}" onclick="calPick('${d}')">
+      <div class="cal-d">${+d.slice(8)}</div><div class="cal-chips">${chips}</div><div class="cal-dots">${kinds.map(k=>`<i class="k-${k}"></i>`).join('')}</div></div>`;
+  }
+  $('calGrid').innerHTML = ['一','二','三','四','五','六','日'].map(w=>`<div class="cal-w">${w}</div>`).join('') + cells;
+  const items = calItems(calSel), dt = parseD(calSel);
+  $('calDayT').innerHTML = `${dt.getMonth()+1}/${dt.getDate()}（週${WEEK[dt.getDay()]}）${calSel===D.today?'<span class="badge b-today" style="margin-left:6px">今天</span>':''}`;
+  $('calDay').innerHTML = items.length ? items.map(x => {
+    if (x.k === 'todo') return `<div class="mini-todo ${x.done?'done':''}"><button class="chk ${x.done?'on':''}" onclick="toggleTodo('${x.o.id}')">${IC.check}</button><div class="grow" onclick="openTodoForm('${x.o.id}')">${esc(x.o.title)}${x.o.dealer?`<div class="sub2">${esc(dName(x.o.dealer))}</div>`:''}</div></div>`;
+    const lab = x.k==='case' ? `<span class="cal-k k-case">客訴</span>` : `<span class="cal-k k-${x.k}">${x.o.type}${x.k==='plan'?'（預定）':''}</span>`;
+    const sub = x.k==='case' ? `${esc(dName(x.o.dealer))}・${esc(x.o.category)}` : esc(dName(x.o.dealer) || '');
+    return `<div class="mini-todo" onclick="calOpen('${x.k}','${x.o.id}')" style="cursor:pointer">${lab}<div class="grow">${esc(x.k==='case'?x.o.plate+' 結案期限':x.o.title)}${sub?`<div class="sub2">${sub}</div>`:''}</div></div>`;
+  }).join('') : '<div style="font-size:13px;color:var(--text-3);padding:10px 0">這天沒有安排</div>';
+}
+
+/* ---------- 全域搜尋 ---------- */
+function openSearch(){
+  modal('搜尋', `<div class="search" style="min-width:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" id="gSearch" placeholder="輸入車牌、經銷商、專員、關鍵字" autocomplete="off" oninput="runSearch()"></div>
+    <div id="gResults" style="margin-top:14px"></div>`, `<button class="btn" onclick="closeModal()">關閉</button>`);
+  runSearch();
+  setTimeout(() => $('gSearch') && $('gSearch').focus(), 60);
+}
+function hl(text, q){
+  const s = esc(text); if (!q) return s;
+  const i = s.toLowerCase().indexOf(esc(q).toLowerCase());
+  return i < 0 ? s : s.slice(0,i) + '<mark>' + s.slice(i, i+esc(q).length) + '</mark>' + s.slice(i+esc(q).length);
+}
+function around(text, q, n){
+  text = String(text||'').replace(/\n/g,' ');
+  const i = text.toLowerCase().indexOf(q.toLowerCase());
+  if (i < 0) return text.slice(0, n);
+  const st = Math.max(0, i - 12);
+  return (st ? '…' : '') + text.slice(st, st + n);
+}
+function runSearch(){
+  const q = ($('gSearch').value || '').trim();
+  const box = $('gResults');
+  if (!q) { box.innerHTML = '<div style="font-size:13px;color:var(--text-3);padding:8px 2px">可以搜尋客訴、待辦、拜訪會議紀錄。快捷鍵：Ctrl＋K</div>'; return; }
+  const ql = q.toLowerCase(), qp = normPlate(q);
+  const hit = arr => arr.join(' ').toLowerCase().includes(ql);
+  const cases = D.complaints.filter(c => hit([c.plate, c.content, c.advisor, c.model, dName(c.dealer), c.dealer, c.site, c.category, c.rootCause, c.countermeasure, c.resolution]) || (qp.length >= 3 && normPlate(c.plate).includes(qp)))
+    .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const todos = D.todos.filter(t => hit([t.title, t.note, t.meeting, dName(t.dealer), t.dealer])).sort((a,b)=>(a.status==='完成')-(b.status==='完成') || (b.createdAt||'').localeCompare(a.createdAt||''));
+  const notes = D.notes.filter(n => hit([n.title, noteText(n), n.attendees, dName(n.dealer), n.dealer, (n.tags||[]).join(' ')])).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const group = (title, list, row) => list.length ? `<div class="g-t">${title}<span>${list.length}</span></div>${list.slice(0,8).map(row).join('')}${list.length>8?`<div class="g-more">還有 ${list.length-8} 筆，請輸入更精確的關鍵字</div>`:''}` : '';
+  const html =
+    group('客訴', cases, c => `<div class="g-row" onclick="openCase('${c.id}')"><div class="t">${hl(c.plate,q)}・${hl(dName(c.dealer),q)} <span class="badge st-${c.status}">${c.status}</span></div><div class="s">${md(c.date)}・${hl(c.category,q)}${c.advisor?'・專員 '+hl(c.advisor,q):''}・${hl(around(c.content,q,40),q)}</div></div>`) +
+    group('待辦', todos, t => `<div class="g-row" onclick="openTodoForm('${t.id}')"><div class="t">${hl(t.title,q)} ${t.status==='完成'?'<span class="badge st-已結案">完成</span>':''}</div><div class="s">${[t.dueDate?md(t.dueDate):'', t.dealer?hl(dName(t.dealer),q):'', t.meeting?'會議・'+hl(t.meeting,q):''].filter(Boolean).join('・') || '—'}</div></div>`) +
+    group('拜訪／會議紀錄', notes, n => `<div class="g-row" onclick="openNote('${n.id}')"><div class="t"><span class="badge ty-${n.type}">${n.type}</span> ${hl(n.title,q)}${isPlanned(n)?' <span class="badge b-plan">預定</span>':''}</div><div class="s">${md(n.date)}${n.dealer?'・'+hl(dName(n.dealer),q):''}・${hl(around(noteText(n),q,40),q)}</div></div>`);
+  box.innerHTML = html || `<div class="empty" style="padding:24px">找不到「${esc(q)}」</div>`;
+}
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
+});
 
 /* ---------- 週報摘要 ---------- */
 let reportRange = 'this';
@@ -1102,7 +1379,9 @@ let lastPushSync = '', pushTimer = null;
 function syncPushData(now){
   const c = pushCfg(); if (!c.url || !c.token || !DB || !DB.email) return Promise.resolve();
   const data = {
-    todos: D.todos.filter(t => t.status !== '完成' && t.dueDate).map(t => ({ title: t.title, dueDate: t.dueDate, dealer: dName(t.dealer) })).sort((a,b)=>a.dueDate.localeCompare(b.dueDate)).slice(0, 200),
+    todos: [...D.todos.filter(t => t.status !== '完成' && t.dueDate).map(t => ({ title: t.title, dueDate: t.dueDate, dealer: dName(t.dealer) })),
+            ...D.notes.filter(n => n.status === '預定' && n.date && n.date >= addDays(D.today, -1)).map(n => ({ title: `${n.type}：${n.title}`, dueDate: n.date, dealer: dName(n.dealer) }))]
+      .sort((a,b)=>a.dueDate.localeCompare(b.dueDate)).slice(0, 200),
     cases: D.complaints.filter(x => x.status !== '已結案' && x.dueDate).map(x => ({ plate: x.plate, dealer: dName(x.dealer), dueDate: x.dueDate, category: x.category })).slice(0, 200)
   };
   const sig = JSON.stringify(data);
@@ -1130,6 +1409,8 @@ function renderAdmin(){
   $('catChips').innerHTML = chips('categories');
   if (!D.settings.rootCauses) D.settings.rootCauses = rootCauses().slice();
   $('causeChips').innerHTML = chips('rootCauses');
+  if (!D.settings.noteTags) D.settings.noteTags = noteTags().slice();
+  $('tagChips').innerHTML = (D.settings.noteTags||[]).map((x,i)=>`<span class="chip"><i class="dot" style="background:${tagColor(x)};border-radius:50%"></i>${esc(x)}<button onclick="removeListItem('noteTags',${i})" aria-label="刪除">×</button></span>`).join('');
   if (document.activeElement !== $('targetDaysInput')) $('targetDaysInput').value = targetDays();
   $('whoami').textContent = DB && DB.email ? DB.email : '預覽模式（資料只存在這台裝置）';
   if (document.activeElement !== $('pushUrl')) $('pushUrl').value = pushCfg().url || '';
@@ -1148,6 +1429,7 @@ function addListItem(key, inputId){
 function removeListItem(key, i){
   const list = [...(D.settings[key]||[])], v = list[i];
   if (key==='rootCauses' && list.length <= 1) { toast('至少要保留 1 個原因'); return; }
+  if (key==='noteTags' && list.length <= 1) { toast('至少要保留 1 個標籤'); return; }
   if (key==='categories') {
     if (list.length <= 1) { toast('至少要保留 1 個分類'); return; }
     const used = D.complaints.filter(c=>c.category===v).length;
@@ -1202,7 +1484,7 @@ function requestClose(){
   if (modalDirty && !confirm('剛剛輸入的內容還沒儲存，確定要關閉嗎？')) return;
   closeModal();
 }
-$('mBody').addEventListener('input', e => { if (e.target.id !== 'r_out') modalDirty = true; });
+$('mBody').addEventListener('input', e => { if (!['r_out','gSearch'].includes(e.target.id)) modalDirty = true; });
 // 只有「在灰色背景按下、也在灰色背景放開」才算點背景，避免拖曳選取文字時誤關
 $('mask').addEventListener('pointerdown', e => { maskDown = e.target === $('mask'); });
 $('mask').addEventListener('click', e => { if (e.target === $('mask') && maskDown) requestClose(); maskDown = false; });
@@ -1315,10 +1597,10 @@ function addLog(id){
   write(DB.saveLog({id:newId('L'), complaintId:id, time:nowStr(), note, status:s}));
   toast('已加入紀錄'); setTimeout(() => openCase(id), 50);
 }
-function openTodoForm(id, complaintId, noteId){
+function openTodoForm(id, complaintId, noteId, preset){
   const c = complaintId && D.complaints.find(x=>x.id===complaintId);
   const nt = noteId && D.notes.find(x=>x.id===noteId);
-  const t = id ? {...D.todos.find(x=>x.id===id)} : {priority:'中', dealer: c?c.dealer:(nt?nt.dealer:''), complaintId: complaintId||'', noteId: noteId||'', meeting: nt?nt.title:'', dueDate: D.today};
+  const t = id ? {...D.todos.find(x=>x.id===id)} : {priority:'中', dealer: c?c.dealer:(nt?nt.dealer:''), complaintId: complaintId||'', noteId: noteId||'', meeting: nt?nt.title:'', dueDate: (preset && preset.dueDate) || D.today};
   const caseOpts = D.complaints.filter(x=>x.status!=='已結案' || x.id===t.complaintId).map(x=>({v:x.id, l:`${x.plate||'未填車牌'}｜${dName(x.dealer)}｜${md(x.date)}`}));
   modal(id?'編輯待辦':'新增待辦', `<div class="form">
     <label class="full"><span class="req">事項</span><input type="text" id="t_title" value="${esc(t.title)}" placeholder="要做什麼？" enterkeyhint="done"></label>
@@ -1347,7 +1629,7 @@ function delTodo(id){
 
 /* ================= 預覽模式（尚未填 Firebase 設定時使用） ================= */
 function startDemo(){
-  const KEY = 'cts-demo-v5';
+  const KEY = 'cts-demo-v6';
   let db; try { db = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
   if (!db) {
     const t = todayStr(); let r = 7; const rnd = n => (r = (r*9301+49297)%233280, Math.floor(r/233280*n));
@@ -1373,9 +1655,11 @@ function startDemo(){
       {title:'確認上正汽車客休室滿意度問卷', dealer:'861', dueDate:addDays(t,-1), priority:'低', status:'完成', doneDate:t}
     ].map((x,i)=>({id:'T'+i, createdAt:t, complaintId:'', note:'', status:'待辦', doneDate:'', ...x}));
     const notes = [
-      {id:'N1', type:'拜訪', title:'建富汽車月度拜訪', date:addDays(t,-5), dealer:'553', attendees:'王廠長、陳主任', content:'1. 冷氣返修案例檢討，技師需加強系統診斷\n2. 客休室動線待改善\n3. 下月起每週回報客訴處理進度', createdAt:addDays(t,-5)},
-      {id:'N2', type:'會議', title:'12月服務會議', date:addDays(t,-2), dealer:'', attendees:'各廠服務經理', content:'年底保養高峰，請各廠提前排班；交車延誤需提前通知客戶。', createdAt:addDays(t,-2)},
-      {id:'N3', type:'拜訪', title:'台中九和拜訪', date:addDays(t,-70), dealer:'650', attendees:'', content:'專員溝通訓練規劃。', createdAt:addDays(t,-70)}
+      {id:'N1', type:'拜訪', status:'已完成', title:'建富汽車月度拜訪', date:addDays(t,-5), dealer:'553', attendees:'王廠長、陳主任', tags:['服務品質','人員'], sections:{obs:'客休室動線擁擠，假日等候時間長', issue:'冷氣返修案例 2 件，技師診斷不足', resp:'廠長同意安排技師複訓', decision:'1. 本月完成冷氣系統複訓\n2. 每週回報客訴處理進度', next:'下次拜訪確認複訓成效'}, createdAt:addDays(t,-5)},
+      {id:'N2', type:'會議', status:'已完成', title:'12月服務會議', date:addDays(t,-2), dealer:'', attendees:'各廠服務經理', tags:['營運'], sections:{topic:'年底保養高峰排班', decision:'各廠提前排班；交車延誤需提前通知客戶', owner:'各廠服務經理'}, createdAt:addDays(t,-2)},
+      {id:'N3', type:'拜訪', status:'已完成', title:'台中九和拜訪', date:addDays(t,-70), dealer:'650', attendees:'', tags:['教育訓練'], sections:{decision:'規劃專員溝通訓練'}, createdAt:addDays(t,-70)},
+      {id:'N4', type:'拜訪', status:'預定', title:'建富汽車追蹤拜訪', date:addDays(t,2), dealer:'553', attendees:'王廠長', tags:['服務品質'], purpose:'確認冷氣複訓成效、檢討逾期客訴', createdAt:t},
+      {id:'N5', type:'會議', status:'預定', title:'北區服務經理會議', date:addDays(t,5), dealer:'', attendees:'北區各廠', tags:['營運'], purpose:'第一季服務目標', createdAt:t}
     ];
     todos[0].noteId = 'N1'; todos[2].noteId = 'N2'; todos[4].noteId = 'N2';
     // 重複客訴示範：同一車牌
