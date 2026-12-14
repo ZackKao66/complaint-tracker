@@ -532,9 +532,9 @@ table.t small{color:var(--text-3);margin-left:5px;font-size:11.5px}
 </nav>
 <button class="fab" id="fab" onclick="fabAction()" aria-label="新增"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 
-<div class="mask" id="mask" onclick="if(event.target===this)closeModal()">
+<div class="mask" id="mask">
   <div class="modal">
-    <header><h2 id="mTitle"></h2><button class="x" onclick="closeModal()" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <header><h2 id="mTitle"></h2><button class="x" onclick="requestClose()" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
     <div class="content" id="mBody"></div>
     <footer id="mFoot"></footer>
   </div>
@@ -1194,9 +1194,19 @@ function deleteDealer(code){
 }
 
 /* ================= 彈出視窗 ================= */
-function modal(title, body, foot){ $('mTitle').textContent=title; $('mBody').innerHTML=body; $('mFoot').innerHTML=foot; $('mask').classList.add('show'); $('mBody').scrollTop=0; document.body.style.overflow='hidden'; }
-function closeModal(){ $('mask').classList.remove('show'); document.body.style.overflow=''; }
-document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+function modal(title, body, foot){ $('mTitle').textContent=title; $('mBody').innerHTML=body; $('mFoot').innerHTML=foot; $('mask').classList.add('show'); $('mBody').scrollTop=0; document.body.style.overflow='hidden'; modalDirty = false; }
+function closeModal(){ $('mask').classList.remove('show'); document.body.style.overflow=''; modalDirty = false; }
+// 使用者主動關閉（點灰色背景、按 ×、按 Esc）：有打字還沒儲存時先確認
+let modalDirty = false, maskDown = false;
+function requestClose(){
+  if (modalDirty && !confirm('剛剛輸入的內容還沒儲存，確定要關閉嗎？')) return;
+  closeModal();
+}
+$('mBody').addEventListener('input', e => { if (e.target.id !== 'r_out') modalDirty = true; });
+// 只有「在灰色背景按下、也在灰色背景放開」才算點背景，避免拖曳選取文字時誤關
+$('mask').addEventListener('pointerdown', e => { maskDown = e.target === $('mask'); });
+$('mask').addEventListener('click', e => { if (e.target === $('mask') && maskDown) requestClose(); maskDown = false; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('mask').classList.contains('show')) requestClose(); });
 function segPick(b){ b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b)); }
 
 function openCaseForm(id){
