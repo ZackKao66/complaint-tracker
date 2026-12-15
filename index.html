@@ -790,7 +790,7 @@ function nowStr(){ const d = new Date(); return ymd(d)+' '+pad(d.getHours())+':'
 function parseD(s){ const [y,m,d] = s.slice(0,10).split('-').map(Number); return new Date(y, m-1, d); }
 function addDays(s, n){ const d = parseD(s); d.setDate(d.getDate()+n); return ymd(d); }
 function diffDays(a, b){ return Math.round((parseD(b) - parseD(a)) / 864e5); }
-function md(s){ if(!s) return ''; const [y,m,d] = s.slice(0,10).split('-'); return (+m)+'/'+(+d); }
+function md(s){ if(!s) return ''; const [y,m,d] = s.slice(0,10).split('-'); return (y !== String(new Date().getFullYear()) ? y+'/' : '')+(+m)+'/'+(+d); }
 function newId(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
 function weekStart(s){ const d = parseD(s); const w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return ymd(d); }
 function relDate(s){
@@ -922,7 +922,10 @@ function renderTodos(){
     let groups = [];
     if (todoGroup === 'date') {
       const tmr = addDays(D.today, 1);
-      groups = [['已逾期', t=>t.dueDate && t.dueDate<D.today, 'bad'], ['今天', isToday, 'warn'], ['明天', t=>t.dueDate===tmr], ['7 天內', t=>t.dueDate>tmr && t.dueDate<=wkEnd], ['之後', t=>t.dueDate>wkEnd], ['未設期限', t=>!t.dueDate]]
+      const later = [...new Set(list.filter(t => t.dueDate > wkEnd).map(t => t.dueDate.slice(0,7)))].sort();
+      const ymLabel = ym => { const [y, m] = ym.split('-'); return y === D.today.slice(0,4) ? `${+m} 月` : `${y} 年 ${+m} 月`; };
+      groups = [['已逾期', t=>t.dueDate && t.dueDate<D.today, 'bad'], ['今天', isToday, 'warn'], ['明天', t=>t.dueDate===tmr], ['7 天內', t=>t.dueDate>tmr && t.dueDate<=wkEnd],
+        ...later.map(ym => [ymLabel(ym), t => t.dueDate > wkEnd && t.dueDate.slice(0,7) === ym]), ['未設期限', t=>!t.dueDate]]
         .map(([name, fn, cls]) => ({ name, cls, items: list.filter(fn).sort(byDue) }));
     } else if (todoGroup === 'dealer') {
       const m = {}; list.forEach(t => { const k = t.dealer || ''; (m[k] = m[k] || []).push(t); });
