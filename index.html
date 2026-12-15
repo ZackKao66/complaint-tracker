@@ -432,6 +432,67 @@ mark{background:#fff0b3;color:inherit;border-radius:3px;padding:0}
 .adv-hint button{border:1px solid #dfe3ea;background:#fff;border-radius:14px;padding:3px 10px;font-size:12.5px;color:var(--text);width:auto}
 .adv-hint button:hover{border-color:var(--accent);color:var(--accent)}
 
+/* ---------- 待辦（緊湊清單） ---------- */
+.todo-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.fchips{display:flex;gap:6px;flex-wrap:wrap}
+.fchip{display:inline-flex;align-items:center;gap:6px;border:1px solid #dfe3ea;background:#fff;border-radius:18px;padding:6px 12px;font-size:13.5px;font-weight:500;color:var(--text-2)}
+.fchip b{font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.fchip.alert b{color:var(--bad)}
+.fchip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.fchip.on b{color:#fff}
+.tb-r{display:flex;align-items:center;gap:8px}
+.tb-l{font-size:12.5px;color:var(--text-3);font-weight:600}
+.seg.sm button{padding:5px 11px;font-size:13px}
+.tlist{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.tlist > .empty{padding:44px 12px}
+.tg-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:7px;padding:9px 16px;background:#f7f8fa;border-bottom:1px solid var(--line-2);font-size:12.5px;font-weight:700;color:var(--text-2);letter-spacing:.02em}
+.tgroup:not(:first-child) .tg-h{border-top:1px solid var(--line-2)}
+.tg-h .n{color:var(--text-3);font-weight:600}
+.tgroup.bad .tg-h{color:var(--bad);background:#fdf5f5}
+.tgroup.warn .tg-h{color:var(--warn);background:#fefaf0}
+.trow{position:relative;border-bottom:1px solid var(--line-2);overflow:hidden}
+.tgroup .trow:last-child{border-bottom:0}
+.trow-bg{position:absolute;inset:0;display:none;align-items:center;justify-content:space-between;padding:0 22px;font-size:14px;font-weight:700;color:#fff}
+.trow.sw-l .trow-bg,.trow.sw-r .trow-bg{display:flex}
+.trow.sw-l .trow-bg{background:#9fd8b8}.trow.sw-l.sw-go .trow-bg{background:var(--ok)}
+.trow.sw-r .trow-bg{background:#f3cf9b}.trow.sw-r.sw-go .trow-bg{background:#e08a1e}
+.trow.sw-l .trow-bg .r,.trow.sw-r .trow-bg .l{visibility:hidden}
+.trow-fg{position:relative;display:flex;align-items:center;gap:12px;padding:11px 8px 11px 16px;background:#fff}
+.trow-fg:hover{background:#fafbfc}
+.trow.hi .trow-fg{box-shadow:inset 3px 0 0 var(--bad)}
+.tbody{flex:1;min-width:0;cursor:pointer}
+.ttitle{font-size:15px;font-weight:500;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.trow.done .ttitle{text-decoration:line-through;color:var(--text-3);font-weight:400}
+.hi-mark{color:var(--bad);font-weight:800;margin-right:5px}
+.tmeta{font-size:12.5px;color:var(--text-3);margin-top:3px;display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap}
+.tmeta .sep{width:3px;height:3px;border-radius:50%;background:#c9cfd8;flex-shrink:0}
+.tmeta .due{font-weight:600;color:var(--text-2);flex-shrink:0}
+.tmeta .due.over{color:var(--bad)} .tmeta .due.today{color:var(--warn)}
+.tmeta .tnote{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tmore{width:34px;height:34px;flex-shrink:0;border:0;background:none;border-radius:10px;font-size:18px;color:var(--text-3);line-height:1}
+.tmore:hover{background:#f0f2f5;color:var(--text)}
+@media (max-width:860px){
+  .todo-bar{flex-direction:column;align-items:stretch;gap:8px}
+  .fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+  .fchips::-webkit-scrollbar{display:none}
+  .fchip{flex-shrink:0}
+  .tb-r{justify-content:flex-end}
+  .tlist{margin:0 -16px;border-radius:0;border-left:0;border-right:0}
+  .tg-h{padding:8px 16px}
+}
+.sheet-t{font-size:12.5px;font-weight:700;color:var(--text-3);margin:2px 0 8px;letter-spacing:.04em}
+.snooze{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.snooze button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;text-align:left}
+.snooze button:hover{border-color:var(--accent)}
+.snooze b{font-size:15px}
+.snooze span{font-size:12.5px;color:var(--text-3)}
+.snooze-row{display:flex;gap:8px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.snooze-row input{flex:1;min-width:140px}
+.sheet-acts{display:flex;gap:8px;flex-wrap:wrap}
+.sheet-acts .btn{flex:1}
+.toast.act{pointer-events:auto;display:flex;align-items:center;gap:14px;padding:9px 10px 9px 18px}
+.toast.act button{background:rgba(255,255,255,.14);border:0;color:#fff;font-weight:700;border-radius:8px;padding:6px 12px;font-size:13.5px}
+
 /* ---------- 提示 / 載入 / 登入 ---------- */
 .toast{position:fixed;left:50%;bottom:calc(32px + var(--safe-b));transform:translateX(-50%) translateY(16px);background:#141c28;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;transition:.22s;z-index:80;pointer-events:none;box-shadow:var(--sh-lg);white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -479,9 +540,9 @@ mark{background:#fff0b3;color:inherit;border-radius:3px;padding:0}
     <section id="v-todos">
       <div class="page-head">
         <div><h1>待辦事項</h1><div class="sub" id="todoSub"></div></div>
-        <div class="filters"><select id="tMeeting" class="hidden" title="依會議篩選"></select><div class="seg" id="todoSeg"><button class="on" data-v="open">未完成</button><button data-v="done">已完成</button></div></div>
+        <div class="seg" id="todoSeg"><button class="on" data-v="open">未完成</button><button data-v="done">已完成</button></div>
       </div>
-      <div class="stat-strip" id="todoStats"></div>
+      <div class="todo-bar" id="todoBar"><div class="fchips" id="todoChips"></div><div class="tb-r"><span class="tb-l">分組</span><div class="seg sm" id="todoGroupSeg"></div></div></div>
       <div class="composer desk-only">
         <svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         <input type="text" id="qTitle" placeholder="新增待辦，按 Enter 送出" enterkeyhint="done" onkeydown="if(event.key==='Enter'&&!event.isComposing)quickAdd()">
@@ -764,8 +825,7 @@ const isOverC = c => c.status !== '已結案' && c.dueDate && c.dueDate < D.toda
 const isOverT = t => t.status !== '完成' && t.dueDate && t.dueDate < D.today;
 const openTodos = () => D.todos.filter(t => t.status !== '完成');
 const meetings = () => { const seen = {}; D.todos.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')).forEach(t => { const x = (t.meeting||'').trim(); if (x) seen[x] = 1; }); return Object.keys(seen); };
-const matchMeeting = t => { const f = $('tMeeting').value; return !f || (t.meeting||'').trim() === f; };
-function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2000); }
+function toast(msg){ const t=$('toast'); t.classList.remove('act'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2000); }
 function loading(on){ $('loading').classList.toggle('hidden', !on); }
 function opt(list, sel, first){ return (first!==undefined?`<option value="">${first}</option>`:'') + list.map(x => { const v = typeof x==='object'?x.v:x, l = typeof x==='object'?x.l:x; return `<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(l)}</option>`; }).join(''); }
 const dealerOpts = () => dealers().map(d => ({v:d.code, l:`${d.code} ${d.name}`}));
@@ -831,43 +891,129 @@ function fillSelects(){
 /* ---------- 待辦 ---------- */
 function syncTodoSeg(){ document.querySelectorAll('#todoSeg button').forEach(x => x.classList.toggle('on', x.dataset.v===todoMode)); }
 document.querySelectorAll('#todoSeg button').forEach(b => b.onclick = () => { todoMode = b.dataset.v; syncTodoSeg(); renderTodos(); });
-document.getElementById('tMeeting').onchange = () => renderTodos();
+let todoFilter = 'all', todoGroup = (() => { try { return localStorage.getItem('cts-todo-group') || 'date'; } catch(e) { return 'date'; } })();
+function setTodoGroup(g){ todoGroup = g; try { localStorage.setItem('cts-todo-group', g); } catch(e) {} renderTodos(); }
+const PR = {'高':0,'中':1,'低':2};
+const byDue = (a,b) => (a.dueDate||'9999').localeCompare(b.dueDate||'9999') || (PR[a.priority]??1)-(PR[b.priority]??1) || (a.createdAt||'').localeCompare(b.createdAt||'');
+function todoSource(t){
+  const nt = t.noteId && D.notes.find(x=>x.id===t.noteId);
+  if (nt) return { key:'n'+nt.id, label:`${nt.type}・${nt.title}`, sort:'1'+(nt.date||''), open:`openNote('${nt.id}')` };
+  const c = t.complaintId && D.complaints.find(x=>x.id===t.complaintId);
+  if (c) return { key:'c'+c.id, label:`客訴・${c.plate||''}`, sort:'2'+(c.date||''), open:`openCase('${c.id}')` };
+  if ((t.meeting||'').trim()) return { key:'m'+t.meeting.trim(), label:`會議・${t.meeting.trim()}`, sort:'3', open:'' };
+  return null;
+}
 function renderTodos(){
   syncTodoSeg();
-  const ms = meetings(), curM = $('tMeeting').value;
-  $('tMeeting').innerHTML = opt(ms, ms.includes(curM) ? curM : '', '全部會議');
-  $('tMeeting').classList.toggle('hidden', !ms.length);
   const open = openTodos(), wkEnd = addDays(D.today, 7);
-  const over = open.filter(isOverT).length, today = open.filter(t => t.dueDate===D.today).length;
-  const week = open.filter(t => t.dueDate > D.today && t.dueDate <= wkEnd).length;
-  const doneWk = D.todos.filter(t => t.status==='完成' && t.doneDate && t.doneDate >= weekStart(D.today)).length;
+  const isToday = t => t.dueDate === D.today, isWeek = t => t.dueDate > D.today && t.dueDate <= wkEnd;
+  const n = { all: open.length, over: open.filter(isOverT).length, today: open.filter(isToday).length, week: open.filter(isWeek).length };
   $('todoSub').textContent = `${D.today.replace(/-/g,'/')}（週${WEEK[parseD(D.today).getDay()]}）・未完成 ${open.length} 項`;
-  $('todoStats').innerHTML = `<div class="stat ${over?'bad':''}"><b>${over}</b><span>已逾期</span></div><div class="stat ${today?'warn':''}"><b>${today}</b><span>今天到期</span></div><div class="stat"><b>${week}</b><span>7 天內</span></div><div class="stat"><b>${doneWk}</b><span>本週完成</span></div>`;
-  let html = '';
-  const openF = open.filter(matchMeeting);
-  if (todoMode === 'open') {
-    const pr = {'高':0,'中':1,'低':2};
-    [['已逾期', t=>t.dueDate && t.dueDate<D.today, 'bad'], ['今天', t=>t.dueDate===D.today], ['7 天內', t=>t.dueDate>D.today && t.dueDate<=wkEnd], ['之後', t=>t.dueDate>wkEnd], ['未設期限', t=>!t.dueDate]].forEach(([name, fn, cls]) => {
-      const g = openF.filter(fn).sort((a,b)=>(a.dueDate||'').localeCompare(b.dueDate||'') || (pr[a.priority]??1)-(pr[b.priority]??1));
-      if (g.length) html += `<div class="group-t ${cls||''}">${name}<span class="n">${g.length}</span></div><div class="todo-list">${g.map(todoRow).join('')}</div>`;
-    });
-    if (!openF.length) html = `<div class="todo-list">${emptyBox('done', $('tMeeting').value ? '這個會議的待辦都完成了' : '目前沒有未完成的待辦')}</div>`;
-  } else {
-    const done = D.todos.filter(t=>t.status==='完成' && matchMeeting(t)).sort((a,b)=>(b.doneDate||'').localeCompare(a.doneDate||''));
-    html = `<div class="todo-list" style="margin-top:14px">${done.length ? done.slice(0,100).map(todoRow).join('') : emptyBox('inbox','還沒有完成的項目')}</div>`;
+  const isOpen = todoMode === 'open';
+  $('todoBar').classList.toggle('hidden', !isOpen);
+  if (isOpen) {
+    $('todoChips').innerHTML = [['all','全部'],['over','逾期'],['today','今天'],['week','7 天內']].map(([k,l]) =>
+      `<button class="fchip ${todoFilter===k?'on':''} ${k==='over'&&n.over?'alert':''}" onclick="todoFilter='${k}';renderTodos()">${l}<b>${n[k]}</b></button>`).join('');
+    $('todoGroupSeg').innerHTML = [['date','日期'],['dealer','經銷商'],['source','來源']].map(([k,l]) => `<button class="${todoGroup===k?'on':''}" onclick="setTodoGroup('${k}')">${l}</button>`).join('');
   }
-  $('todoList').innerHTML = html;
+  let html = '';
+  if (isOpen) {
+    const list = open.filter(t => todoFilter==='all' || (todoFilter==='over' ? isOverT(t) : todoFilter==='today' ? isToday(t) : isWeek(t)));
+    let groups = [];
+    if (todoGroup === 'date') {
+      const tmr = addDays(D.today, 1);
+      groups = [['已逾期', t=>t.dueDate && t.dueDate<D.today, 'bad'], ['今天', isToday, 'warn'], ['明天', t=>t.dueDate===tmr], ['7 天內', t=>t.dueDate>tmr && t.dueDate<=wkEnd], ['之後', t=>t.dueDate>wkEnd], ['未設期限', t=>!t.dueDate]]
+        .map(([name, fn, cls]) => ({ name, cls, items: list.filter(fn).sort(byDue) }));
+    } else if (todoGroup === 'dealer') {
+      const m = {}; list.forEach(t => { const k = t.dealer || ''; (m[k] = m[k] || []).push(t); });
+      groups = Object.entries(m).map(([k, items]) => ({ name: k ? dName(k) : '未指定經銷商', sub: k, items: items.sort(byDue), over: items.filter(isOverT).length, last: !k }))
+        .sort((a,b) => a.last-b.last || b.over-a.over || b.items.length-a.items.length || a.sub.localeCompare(b.sub));
+    } else {
+      const m = {};
+      list.forEach(t => { const s = todoSource(t) || { key:'_', label:'其他（沒有來源）', sort:'9', open:'' }; (m[s.key] = m[s.key] || { ...s, items: [] }).items.push(t); });
+      groups = Object.values(m).map(g => ({ name: g.label, open: g.open, items: g.items.sort(byDue), sort: g.sort })).sort((a,b) => a.sort[0] !== b.sort[0] ? a.sort[0].localeCompare(b.sort[0]) : b.sort.localeCompare(a.sort));
+    }
+    groups = groups.filter(g => g.items.length);
+    html = groups.map(g => `<div class="tgroup ${g.cls||''}"><div class="tg-h"><span>${esc(g.name)}</span><span class="n">${g.items.length}</span>${g.over?`<span class="badge b-over" style="margin-left:2px">逾期 ${g.over}</span>`:''}${g.open?`<button class="link-btn" style="margin-left:auto" onclick="${g.open}">查看</button>`:''}</div>${g.items.map(t => todoRow(t, todoGroup)).join('')}</div>`).join('');
+    if (!html) html = emptyBox('done', todoFilter==='all' ? '目前沒有未完成的待辦' : '這個篩選沒有待辦');
+  } else {
+    const done = D.todos.filter(t=>t.status==='完成').sort((a,b)=>(b.doneDate||'').localeCompare(a.doneDate||'') || (b.updatedAt||'').localeCompare(a.updatedAt||''));
+    const ws = weekStart(D.today);
+    const groups = [['今天完成', t=>t.doneDate===D.today], ['本週', t=>t.doneDate>=ws && t.doneDate<D.today], ['更早', t=>!t.doneDate || t.doneDate<ws]]
+      .map(([name, fn]) => ({ name, items: done.filter(fn) })).filter(g => g.items.length);
+    let shown = 0;
+    html = groups.map(g => { const items = g.items.slice(0, Math.max(0, 150 - shown)); shown += items.length; return items.length ? `<div class="tgroup"><div class="tg-h"><span>${g.name}</span><span class="n">${g.items.length}</span></div>${items.map(t => todoRow(t, 'done')).join('')}</div>` : ''; }).join('');
+    if (!html) html = emptyBox('inbox','還沒有完成的項目');
+  }
+  $('todoList').innerHTML = `<div class="tlist">${html}</div>`;
 }
-function todoRow(t){
-  const c = t.complaintId && D.complaints.find(x=>x.id===t.complaintId);
+function todoRow(t, mode){
   const done = t.status === '完成';
   const due = t.dueDate && !done ? relDate(t.dueDate) : null;
-  return `<div class="todo ${done?'done':''} ${t.priority==='高'&&!done?'pri-high':''}">
-    <button class="chk ${done?'on':''}" onclick="toggleTodo('${t.id}')" aria-label="完成">${IC.check}</button>
-    <div class="body" onclick="openTodoForm('${t.id}')"><div class="title">${esc(t.title)}</div>
-      <div class="meta">${due?`<span class="due ${due.c}">${IC.cal}${due.t}</span>`:''}${done&&t.doneDate?`<span class="due">完成於 ${md(t.doneDate)}</span>`:''}${t.priority==='高'&&!done?'<span class="badge b-over">高優先</span>':''}${t.dealer?`<span class="badge b-gray">${esc(dName(t.dealer))}</span>`:''}${(() => { const nt = t.noteId && D.notes.find(x=>x.id===t.noteId); return nt ? `<span class="badge ty-${nt.type}" onclick="event.stopPropagation();openNote('${nt.id}')" style="cursor:pointer">${nt.type}・${esc(nt.title)}</span>` : (t.meeting?`<span class="badge b-gray">會議・${esc(t.meeting)}</span>`:''); })()}${c?`<span class="badge b-gray">客訴 ${esc(c.plate||'')}</span>`:''}</div>
-      ${t.note?`<div class="note">${esc(t.note)}</div>`:''}</div></div>`;
+  const src = todoSource(t);
+  const parts = [];
+  if (due && !(mode === 'date' && (due.t === '今天' || due.t === '明天'))) parts.push(`<span class="due ${due.c}">${due.t}</span>`);
+  if (done && t.doneDate) parts.push(`完成於 ${md(t.doneDate)}`);
+  if (t.dealer && mode !== 'dealer') parts.push(esc(dName(t.dealer)));
+  if (src && mode !== 'source') parts.push(esc(src.label));
+  if (t.note) parts.push(`<span class="tnote">${esc(t.note)}</span>`);
+  const hi = t.priority === '高' && !done;
+  return `<div class="trow ${done?'done':''} ${hi?'hi':''}" data-id="${t.id}">
+    <div class="trow-bg"><span class="l">完成</span><span class="r">延後</span></div>
+    <div class="trow-fg">
+      <button class="chk ${done?'on':''}" onclick="toggleTodo('${t.id}')" aria-label="${done?'改回未完成':'完成'}">${IC.check}</button>
+      <div class="tbody" onclick="openTodoForm('${t.id}')"><div class="ttitle">${hi?'<span class="hi-mark">!</span>':''}${esc(t.title)}</div>${parts.length?`<div class="tmeta">${parts.join('<i class="sep"></i>')}</div>`:''}</div>
+      ${done ? '' : `<button class="tmore" onclick="openTodoMenu('${t.id}')" aria-label="更多">⋯</button>`}
+    </div></div>`;
 }
+function nextMonday(){ const d = parseD(D.today); const add = ((8 - d.getDay()) % 7) || 7; return addDays(D.today, add); }
+function openTodoMenu(id){
+  const t = D.todos.find(x=>x.id===id); if (!t) return;
+  const opts = [['明天', addDays(D.today,1)], ['後天', addDays(D.today,2)], ['下週一', nextMonday()], ['一週後', addDays(t.dueDate && t.dueDate > D.today ? t.dueDate : D.today, 7)]];
+  modal(t.title, `<div class="sheet-t">延後到</div>
+    <div class="snooze">${opts.map(([l,d]) => `<button onclick="snoozeTodo('${id}','${d}')"><b>${l}</b><span>${md(d)}（週${WEEK[parseD(d).getDay()]}）</span></button>`).join('')}</div>
+    <div class="snooze-row"><input type="date" id="snoozeDate" value="${t.dueDate||''}"><button class="btn sm" onclick="if($('snoozeDate').value)snoozeTodo('${id}',$('snoozeDate').value)">設定日期</button>${t.dueDate?`<button class="btn sm ghost" onclick="snoozeTodo('${id}','')">清除期限</button>`:''}</div>
+    <div class="sheet-t">其他</div>
+    <div class="sheet-acts"><button class="btn" onclick="toggleTodo('${id}');closeModal()">${IC.check.replace('<svg','<svg style="width:15px;height:15px"')}標為完成</button><button class="btn" onclick="openTodoForm('${id}')">編輯</button><button class="btn danger" onclick="delTodo('${id}')">刪除</button></div>`,
+    `<button class="btn" onclick="closeModal()">取消</button>`);
+}
+function snoozeTodo(id, d){
+  const t = {...D.todos.find(x=>x.id===id)}, prev = t.dueDate;
+  t.dueDate = d; saveTodoObj(t); closeModal();
+  toastUndo(d ? `已延後到 ${md(d)}` : '已清除期限', () => { const x = {...D.todos.find(y=>y.id===id)}; x.dueDate = prev; saveTodoObj(x); });
+}
+function toastUndo(msg, undo){
+  const el = $('toast'); el.innerHTML = `${esc(msg)}<button>復原</button>`; el.classList.add('show','act');
+  el.querySelector('button').onclick = () => { undo(); el.classList.remove('show','act'); };
+  clearTimeout(el._h); el._h = setTimeout(() => el.classList.remove('show','act'), 4000);
+}
+// 手機滑動：往右完成、往左延後
+(function(){
+  let sx = 0, sy = 0, row = null, fg = null, dx = 0, locked = null;
+  const list = document.getElementById('todoList');
+  list.addEventListener('touchstart', e => {
+    const r = e.target.closest('.trow'); if (!r || r.classList.contains('done') || e.target.closest('.chk,.tmore')) { row = null; return; }
+    row = r; fg = r.querySelector('.trow-fg'); sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; locked = null; fg.style.transition = 'none';
+  }, {passive:true});
+  list.addEventListener('touchmove', e => {
+    if (!row) return;
+    const x = e.touches[0].clientX - sx, y = e.touches[0].clientY - sy;
+    if (locked === null && (Math.abs(x) > 8 || Math.abs(y) > 8)) locked = Math.abs(x) > Math.abs(y) ? 'x' : 'y';
+    if (locked !== 'x') return;
+    e.preventDefault();
+    dx = Math.max(-120, Math.min(120, x)); fg.style.transform = `translateX(${dx}px)`;
+    row.classList.toggle('sw-l', dx > 0); row.classList.toggle('sw-r', dx < 0); row.classList.toggle('sw-go', Math.abs(dx) > 80);
+  }, {passive:false});
+  list.addEventListener('touchend', () => {
+    if (!row) return;
+    const id = row.dataset.id, d = dx, f = fg;
+    f.style.transition = 'transform .2s'; f.style.transform = '';
+    row.classList.remove('sw-l','sw-r','sw-go'); row = null;
+    if (locked === 'x' && d > 80) toggleTodo(id);
+    else if (locked === 'x' && d < -80) openTodoMenu(id);
+  });
+})();
+
 function saveTodoObj(t){
   if (!t.id) { t.id = newId('T'); t.createdAt = nowStr(); }
   if (t.status==='完成' && !t.doneDate) t.doneDate = D.today;
@@ -877,7 +1023,9 @@ function saveTodoObj(t){
 }
 function toggleTodo(id){
   const t = {...D.todos.find(x=>x.id===id)}; t.status = t.status==='完成' ? '待辦' : '完成';
-  saveTodoObj(t); toast(t.status==='完成' ? '已完成 ✓' : '已改回未完成');
+  saveTodoObj(t);
+  if (t.status === '完成') toastUndo('已完成 ✓', () => { const x = {...D.todos.find(y=>y.id===id)}; x.status = '待辦'; saveTodoObj(x); });
+  else toast('已改回未完成');
   if ($('mask').classList.contains('show')) {
     const ttl = $('mTitle').textContent, nt = t.noteId && D.notes.find(x=>x.id===t.noteId);
     if (nt && ttl === nt.title) setTimeout(() => openNote(nt.id), 30);
