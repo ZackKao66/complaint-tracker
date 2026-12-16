@@ -493,6 +493,13 @@ mark{background:#fff0b3;color:inherit;border-radius:3px;padding:0}
 .toast.act{pointer-events:auto;display:flex;align-items:center;gap:14px;padding:9px 10px 9px 18px}
 .toast.act button{background:rgba(255,255,255,.14);border:0;color:#fff;font-weight:700;border-radius:8px;padding:6px 12px;font-size:13.5px}
 
+.dealer-row.click{cursor:pointer;border-radius:10px;margin:0 -8px;padding-left:8px;padding-right:8px}
+.dealer-row.click:hover{background:#f7f9fc}
+.dealer-row .nm .badge{margin-left:4px;vertical-align:1px}
+.busy-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #dfe3ea;background:#fff;border-radius:16px;padding:5px 11px;font-size:13px;color:var(--text)}
+.busy-chip b{font-size:12px;background:#fdf0dc;color:#9a5a0b;border-radius:8px;padding:0 6px}
+.busy-chip.bad b{background:var(--bad-bg);color:var(--bad)}
+
 /* ---------- 提示 / 載入 / 登入 ---------- */
 .toast{position:fixed;left:50%;bottom:calc(32px + var(--safe-b));transform:translateX(-50%) translateY(16px);background:#141c28;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;transition:.22s;z-index:80;pointer-events:none;box-shadow:var(--sh-lg);white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -631,7 +638,7 @@ mark{background:#fff0b3;color:inherit;border-radius:3px;padding:0}
           <div id="focus"></div>
         </div>
         <div class="card">
-          <div class="card-h"><h3>經銷商狀況</h3><span class="hint">點選查看客訴</span></div>
+          <div class="card-h"><h3>經銷商狀況</h3><span class="hint">點選查看經銷商</span></div>
           <div style="overflow:auto"><table class="t" id="dealerTable"></table></div>
         </div>
       </div>
@@ -929,7 +936,7 @@ function renderTodos(){
         .map(([name, fn, cls]) => ({ name, cls, items: list.filter(fn).sort(byDue) }));
     } else if (todoGroup === 'dealer') {
       const m = {}; list.forEach(t => { const k = t.dealer || ''; (m[k] = m[k] || []).push(t); });
-      groups = Object.entries(m).map(([k, items]) => ({ name: k ? dName(k) : '未指定經銷商', sub: k, items: items.sort(byDue), over: items.filter(isOverT).length, last: !k }))
+      groups = Object.entries(m).map(([k, items]) => ({ name: k ? dName(k) : '未指定經銷商', sub: k, open: k ? `openDealer('${esc(k)}')` : '', items: items.sort(byDue), over: items.filter(isOverT).length, last: !k }))
         .sort((a,b) => a.last-b.last || b.over-a.over || b.items.length-a.items.length || a.sub.localeCompare(b.sub));
     } else {
       const m = {};
@@ -1110,7 +1117,8 @@ function renderFocus(todos, comps){
   const items = [];
   todos.filter(t => t.status!=='完成' && t.dueDate && t.dueDate <= addDays(D.today,3)).forEach(t => items.push({t:'t', o:t, d:t.dueDate}));
   comps.filter(c => c.status!=='已結案' && c.dueDate && c.dueDate <= addDays(D.today,3)).forEach(c => items.push({t:'c', o:c, d:c.dueDate}));
-  D.notes.filter(n => isPlanned(n) && (!n.dealer || inScope(n.dealer)) && n.date >= addDays(D.today,-7) && n.date <= addDays(D.today,3)).forEach(n => items.push({t:'n', o:n, d:n.date}));
+  D.notes.filter(n => isPlanned(n) && (!n.dealer || inScope(n.dealer)) && noteEnd(n) >= addDays(D.today,-7) && n.date <= addDays(D.today,3))
+    .forEach(n => items.push({t:'n', o:n, d: noteEnd(n) < D.today ? noteEnd(n) : (n.date < D.today ? D.today : n.date)}));
   for (let k = -7; k <= 3; k++) { const d = addDays(D.today, k); recurList().filter(r => recOccursOn(r, d) && !recNote(r.id, d)).forEach(r => items.push({t:'r', o:r, d})); }
   items.sort((a,b) => a.d.localeCompare(b.d) || ({r:0,n:0,t:1,c:2}[a.t]-{r:0,n:0,t:1,c:2}[b.t]));
   const max = 10;
@@ -1141,7 +1149,7 @@ function renderDealerTable(inP, todos){
   }).sort((a,b) => b.over-a.over || b.open-a.open || b.todo-a.todo || b.period-a.period);
   const z = n => n ? n : '<span class="z">0</span>';
   $('dealerTable').innerHTML = rows.length ? `<thead><tr><th>經銷商</th><th class="n">待辦</th><th class="n">處理中客訴</th><th class="n">逾期</th><th class="n hide-m">期間客訴</th><th class="n hide-m">重複</th><th class="n">上次拜訪</th></tr></thead><tbody>` +
-    rows.map(r => `<tr onclick="goCases('all',{dealer:'${esc(r.d.code)}'})"><td><b style="font-weight:600">${esc(r.d.name)}</b><small>${esc(r.d.code)}</small></td><td class="n">${z(r.todo)}</td><td class="n">${z(r.open)}</td><td class="n">${r.over?`<span class="red">${r.over}</span>`:'<span class="z">0</span>'}</td><td class="n hide-m">${z(r.period)}</td><td class="n hide-m">${r.rep?`<span class="badge b-repeat">${r.rep}</span>`:'<span class="z">0</span>'}</td><td class="n" style="color:${!r.lastVisit||diffDays(r.lastVisit,D.today)>60?'var(--bad)':'var(--text-2)'}">${r.lastVisit?diffDays(r.lastVisit,D.today)+' 天前':'未拜訪'}</td></tr>`).join('') + '</tbody>'
+    rows.map(r => `<tr onclick="openDealer('${esc(r.d.code)}')"><td><b style="font-weight:600">${esc(r.d.name)}</b><small>${esc(r.d.code)}</small></td><td class="n">${z(r.todo)}</td><td class="n">${z(r.open)}</td><td class="n">${r.over?`<span class="red">${r.over}</span>`:'<span class="z">0</span>'}</td><td class="n hide-m">${z(r.period)}</td><td class="n hide-m">${r.rep?`<span class="badge b-repeat">${r.rep}</span>`:'<span class="z">0</span>'}</td><td class="n" style="color:${!r.lastVisit||diffDays(r.lastVisit,D.today)>60?'var(--bad)':'var(--text-2)'}">${r.lastVisit?diffDays(r.lastVisit,D.today)+' 天前':'未拜訪'}</td></tr>`).join('') + '</tbody>'
     : `<tbody><tr><td>${emptyBox('inbox','請先到後台新增經銷商')}</td></tr></tbody>`;
 }
 function renderTrend(all, start, inP){
@@ -1220,6 +1228,12 @@ const tagColor = t => TAG_HEX[noteTags().indexOf(t) % TAG_HEX.length] || '#97a0a
 const tagChip = t => `<span class="tag" style="--c:${tagColor(t)}">${esc(t)}</span>`;
 const noteStatus = n => n.status === '預定' ? '預定' : '已完成';
 const isPlanned = n => noteStatus(n) === '預定';
+const noteEnd = n => (n.endDate && n.endDate > n.date) ? n.endDate : n.date;
+const noteDays = n => diffDays(n.date, noteEnd(n)) + 1;
+function dateRange(n, withTime){
+  const t = withTime && n.time ? ' ' + n.time : '';
+  return noteDays(n) > 1 ? `${md(n.date)}～${md(noteEnd(n))}（${noteDays(n)} 天）${t}` : md(n.date) + t;
+}
 function noteText(n){
   const sec = n.sections || {};
   return [n.purpose, ...Object.values(sec), n.content].filter(Boolean).join('\n');
@@ -1233,10 +1247,11 @@ function noteSnippet(n){
 let noteType = '', noteTag = '';
 function noteCard(n){
   const ts = D.todos.filter(t => t.noteId === n.id), done = ts.filter(t=>t.status==='完成').length;
-  const planned = isPlanned(n), late = planned && n.date < D.today;
+  const planned = isPlanned(n), late = planned && noteEnd(n) < D.today, multi = noteDays(n) > 1;
+  const now = planned && n.date <= D.today && noteEnd(n) >= D.today;
   const snip = noteSnippet(n);
   return `<div class="note-card ${planned?'planned':''}" onclick="openNote('${n.id}')">
-    <div class="row1"><span class="badge ty-${n.type}">${n.type}</span>${planned?`<span class="badge ${late?'b-over':'b-plan'}">${late?'預定已過':'預定'}</span>`:''}<span class="ttl">${esc(n.title)}</span><span class="r">${planned?relDate(n.date).t:md(n.date)}</span></div>
+    <div class="row1"><span class="badge ty-${n.type}">${n.type}</span>${planned?`<span class="badge ${late?'b-over':now?'b-today':'b-plan'}">${late?'預定已過':now?'進行中':'預定'}</span>`:''}<span class="ttl">${esc(n.title)}</span><span class="r">${multi ? `${md(n.date)}～${md(noteEnd(n))}` : planned ? relDate(n.date).t : md(n.date)}</span></div>
     ${n.dealer||ts.length||(n.tags||[]).length?`<div class="meta">${n.dealer?`<span class="badge b-gray">${esc(dName(n.dealer))}</span>`:''}${(n.tags||[]).map(tagChip).join('')}${ts.length?`<span class="badge ${done===ts.length?'st-已結案':'st-處理中'}">待辦 ${done}/${ts.length}</span>`:''}</div>`:''}
     ${snip?`<div class="txt">${esc(snip)}</div>`:''}</div>`;
 }
@@ -1270,14 +1285,16 @@ function openNoteForm(id, preset){
   const n = {...base, ...(preset||{})};
   if (!id && !preset && n.date > D.today) n.status = '預定';
   nfState = { type: n.type, status: noteStatus(n), tags: [...(n.tags||[])], sections: {...(n.sections||{})}, purpose: n.purpose||'', content: n.content||'', recurId: n.recurId||'' };
+  if (!id && !preset && n.date > D.today) nfState.status = '預定';
   modal(id?'編輯紀錄':(n.status==='預定'?'排定行程':'新增紀錄'), `<div class="form">
     <label>類型<div class="seg" id="n_type">${NOTE_TYPES.map(t=>`<button type="button" class="${n.type===t?'on':''}" onclick="nfSet('type','${t}',this)">${t}</button>`).join('')}</div></label>
     <label>狀態<div class="seg" id="n_status">${['預定','已完成'].map(s=>`<button type="button" class="${nfState.status===s?'on':''}" onclick="nfSet('status','${s}',this)">${s}</button>`).join('')}</div></label>
     <label class="full"><span class="req">標題</span><input type="text" id="n_title" value="${esc(n.title)}" placeholder="例如 建富汽車月度拜訪、12月服務會議"></label>
-    <label><span class="req">日期</span><input type="date" id="n_date" value="${n.date||''}" onchange="if(this.value>D.today&&nfState.status==='已完成'){nfState.status='預定';nfSync();}"></label>
+    <label><span class="req">開始日期</span><input type="date" id="n_date" value="${n.date||''}" onchange="if($('n_end').value&&$('n_end').value<this.value)$('n_end').value='';$('n_end').min=this.value;if(this.value>D.today&&nfState.status==='已完成'){nfState.status='預定';nfSync();}"></label>
+    <label>結束日期<input type="date" id="n_end" value="${n.endDate&&n.endDate>n.date?n.endDate:''}" min="${n.date||''}" title="選填，連續多天的行程才需要填"></label>
     <label>時間<input type="time" id="n_time" value="${esc(n.time||'')}"></label>
     <label>經銷商<select id="n_dealer">${opt(dealerOpts(), n.dealer, '不指定')}</select></label>
-    <label>參與人員<input type="text" id="n_att" value="${esc(n.attendees)}" placeholder="選填"></label>
+    <label class="full">參與人員<input type="text" id="n_att" value="${esc(n.attendees)}" placeholder="選填"></label>
     <label class="full">標籤<div class="chips" id="n_tags"></div></label>
     <div class="full" id="n_fields"></div>
   </div>`, `${id?`<button class="btn danger l" onclick="delNote('${id}')">刪除</button>`:''}<button class="btn" onclick="${id?`openNote('${id}')`:'requestClose()'}">取消</button><button class="btn primary" onclick="saveNote('${id||''}')">儲存</button>`);
@@ -1307,7 +1324,9 @@ function saveNote(id){
   nfCollect();
   const base = id ? D.notes.find(x=>x.id===id) : {};
   const sections = {}; Object.entries(nfState.sections).forEach(([k,v]) => { if ((v||'').trim()) sections[k] = v.trim(); });
-  const n = {...base, type:nfState.type, status:nfState.status, title:$('n_title').value.trim(), date:$('n_date').value,
+  const endV = $('n_end').value;
+  if (endV && $('n_date').value && endV < $('n_date').value) { toast('結束日期不能早於開始日期'); return; }
+  const n = {...base, type:nfState.type, status:nfState.status, title:$('n_title').value.trim(), date:$('n_date').value, endDate: endV && endV > $('n_date').value ? endV : '',
     dealer:$('n_dealer').value, attendees:$('n_att').value.trim(), time:$('n_time').value, recurId: nfState.recurId || base.recurId || '', tags:[...nfState.tags], purpose:(nfState.purpose||'').trim(), sections, content:(nfState.content||'').trim()};
   if (!n.title || !n.date) { toast('請填寫標題和日期'); return; }
   if (!id) { n.id = newId('N'); n.createdAt = nowStr(); }
@@ -1350,7 +1369,7 @@ function openNote(id){
     + (n.content ? `<div class="n-sec"><div class="n-sec-t">${secHtml0(n) ? '其他補充' : '內容'}</div><div class="n-sec-b">${esc(n.content)}</div></div>` : '');
   modal(n.title, `
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px"><span class="badge ty-${n.type}">${n.type}</span>${planned?`<span class="badge ${n.date<D.today?'b-over':'b-plan'}">${n.date<D.today?'預定已過，尚未完成':'預定 '+relDate(n.date).t}</span>`:'<span class="badge st-已結案">已完成</span>'}${(n.tags||[]).map(tagChip).join('')}</div>
-    <div class="kv">${kv('日期',n.date + (n.time?' '+n.time:''))}${kv('經銷商',dName(n.dealer))}${kv('參與人員',n.attendees)}</div>
+    <div class="kv">${kv('日期',dateRange(n, true))}${kv('經銷商',dName(n.dealer))}${kv('參與人員',n.attendees)}</div>
     ${n.recurId && recurList().find(r=>r.id===n.recurId) ? `<div style="font-size:12.5px;color:var(--text-2);margin:-6px 0 12px">固定會議・${recDesc(recurList().find(r=>r.id===n.recurId))}</div>` : ''}
     ${planned ? `${n.purpose?`<div class="n-sec"><div class="n-sec-t">${n.type==='拜訪'?'拜訪目的':'議程／目的'}</div><div class="n-sec-b">${esc(n.purpose)}</div></div>`:''}${briefHtml(n)}`
       : (secHtml || '<div style="font-size:13px;color:var(--text-3)">沒有填寫內容</div>')}
@@ -1430,7 +1449,7 @@ function renderRecAdmin(){
 /* ---------- 行事曆 ---------- */
 let calMonth = null, calSel = null;
 function noteState(n){
-  if (isPlanned(n)) return n.date < D.today ? 'miss' : 'plan';
+  if (isPlanned(n)) return noteEnd(n) < D.today ? 'miss' : 'plan';
   const ts = D.todos.filter(t => t.noteId === n.id);
   return ts.some(t => t.status !== '完成') ? 'open' : 'done';
 }
@@ -1439,9 +1458,10 @@ function calItems(d){
   recurList().forEach(r => {
     if (recOccursOn(r, d) && !recNote(r.id, d)) out.push({ kind:'rec', st: d < D.today ? 'miss' : 'plan', id: r.id, title: r.title, time: r.time || '', sub: (r.dealer ? dName(r.dealer) + '・' : '') + '固定會議', tag: '會議' });
   });
-  D.notes.filter(n => n.date === d).forEach(n => {
+  D.notes.filter(n => n.date <= d && d <= noteEnd(n)).forEach(n => {
     const ts = D.todos.filter(t => t.noteId === n.id), open = ts.filter(t => t.status !== '完成').length;
-    out.push({ kind:'note', st: noteState(n), id: n.id, title: n.title, time: n.time || '', tag: n.type,
+    const N = noteDays(n), k = diffDays(n.date, d) + 1;
+    out.push({ kind:'note', st: noteState(n), id: n.id, title: n.title + (N > 1 ? `（${k}/${N}）` : ''), time: k === 1 ? (n.time || '') : '', tag: n.type,
       sub: [dName(n.dealer), n.recurId ? '固定會議' : '', ts.length ? (open ? `待辦 ${ts.length-open}/${ts.length}` : `待辦全部完成`) : ''].filter(Boolean).join('・') });
   });
   D.complaints.filter(c => c.dueDate === d && c.status !== '已結案').forEach(c => out.push({ kind:'case', st:'case', id: c.id, title: `客訴 ${c.plate} 結案期限`, sub: `${dName(c.dealer)}・${c.category}`, tag:'客訴' }));
@@ -1505,15 +1525,17 @@ function runSearch(){
   if (!q) { box.innerHTML = '<div style="font-size:13px;color:var(--text-3);padding:8px 2px">可以搜尋客訴、待辦、拜訪會議紀錄。快捷鍵：Ctrl＋K</div>'; return; }
   const ql = q.toLowerCase(), qp = normPlate(q);
   const hit = arr => arr.join(' ').toLowerCase().includes(ql);
+  const dls = dealers().filter(d => hit([d.name, d.code, (d.sites||[]).join(' ')]));
   const cases = D.complaints.filter(c => hit([c.plate, c.content, c.advisor, c.model, dName(c.dealer), c.dealer, c.site, c.category, c.rootCause, c.countermeasure, c.resolution]) || (qp.length >= 3 && normPlate(c.plate).includes(qp)))
     .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   const todos = D.todos.filter(t => hit([t.title, t.note, t.meeting, dName(t.dealer), t.dealer])).sort((a,b)=>(a.status==='完成')-(b.status==='完成') || (b.createdAt||'').localeCompare(a.createdAt||''));
   const notes = D.notes.filter(n => hit([n.title, noteText(n), n.attendees, dName(n.dealer), n.dealer, (n.tags||[]).join(' ')])).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   const group = (title, list, row) => list.length ? `<div class="g-t">${title}<span>${list.length}</span></div>${list.slice(0,8).map(row).join('')}${list.length>8?`<div class="g-more">還有 ${list.length-8} 筆，請輸入更精確的關鍵字</div>`:''}` : '';
   const html =
+    group('經銷商', dls, d => { const st = dealerStats(d.code); return `<div class="g-row" onclick="openDealer('${esc(d.code)}')"><div class="t">${hl(d.name,q)} <span style="color:var(--text-3);font-weight:500">${hl(d.code,q)}</span></div><div class="s">待辦 ${st.todos.length} 項・處理中客訴 ${st.cases.length} 件${st.last?`・上次拜訪 ${md(st.last.date)}`:''}</div></div>`; }) +
     group('客訴', cases, c => `<div class="g-row" onclick="openCase('${c.id}')"><div class="t">${hl(c.plate,q)}・${hl(dName(c.dealer),q)} <span class="badge st-${c.status}">${c.status}</span></div><div class="s">${md(c.date)}・${hl(c.category,q)}${c.advisor?'・專員 '+hl(c.advisor,q):''}・${hl(around(c.content,q,40),q)}</div></div>`) +
     group('待辦', todos, t => `<div class="g-row" onclick="openTodoForm('${t.id}')"><div class="t">${hl(t.title,q)} ${t.status==='完成'?'<span class="badge st-已結案">完成</span>':''}</div><div class="s">${[t.dueDate?md(t.dueDate):'', t.dealer?hl(dName(t.dealer),q):'', t.meeting?'會議・'+hl(t.meeting,q):''].filter(Boolean).join('・') || '—'}</div></div>`) +
-    group('拜訪／會議紀錄', notes, n => `<div class="g-row" onclick="openNote('${n.id}')"><div class="t"><span class="badge ty-${n.type}">${n.type}</span> ${hl(n.title,q)}${isPlanned(n)?' <span class="badge b-plan">預定</span>':''}</div><div class="s">${md(n.date)}${n.dealer?'・'+hl(dName(n.dealer),q):''}・${hl(around(noteText(n),q,40),q)}</div></div>`);
+    group('拜訪／會議紀錄', notes, n => `<div class="g-row" onclick="openNote('${n.id}')"><div class="t"><span class="badge ty-${n.type}">${n.type}</span> ${hl(n.title,q)}${isPlanned(n)?' <span class="badge b-plan">預定</span>':''}</div><div class="s">${dateRange(n)}${n.dealer?'・'+hl(dName(n.dealer),q):''}・${hl(around(noteText(n),q,40),q)}</div></div>`);
   box.innerHTML = html || `<div class="empty" style="padding:24px">找不到「${esc(q)}」</div>`;
 }
 document.addEventListener('keydown', e => {
@@ -1549,8 +1571,8 @@ function buildReport(){
   const causes = {}; closedC.forEach(c => { if (c.rootCause) causes[c.rootCause] = (causes[c.rootCause]||0)+1; });
   const cs = Object.entries(causes).sort((a,b)=>b[1]-a[1]);
   if (cs.length) L.push(H('結案原因分布') + '\n・' + cs.map(([k,v])=>`${k} ${v} 件`).join('、'));
-  const doneN = D.notes.filter(n => n.date >= ws && n.date <= we && (!dl || n.dealer === dl)).sort((a,b)=>a.date.localeCompare(b.date));
-  if (doneN.length) L.push(H('本週拜訪與會議') + '\n' + doneN.map(n => `・${md(n.date)} ${n.type}｜${n.title}${!dl&&n.dealer?'（'+dName(n.dealer)+'）':''}${isPlanned(n)?'（預定）':''}${n.sections&&n.sections.decision?'\n　決議：'+n.sections.decision.replace(/\n/g,'；'):''}`).join('\n'));
+  const doneN = D.notes.filter(n => n.date <= we && noteEnd(n) >= ws && (!dl || n.dealer === dl)).sort((a,b)=>a.date.localeCompare(b.date));
+  if (doneN.length) L.push(H('本週拜訪與會議') + '\n' + doneN.map(n => `・${dateRange(n)} ${n.type}｜${n.title}${!dl&&n.dealer?'（'+dName(n.dealer)+'）':''}${isPlanned(n)?'（預定）':''}${n.sections&&n.sections.decision?'\n　決議：'+n.sections.decision.replace(/\n/g,'；'):''}`).join('\n'));
   const nws = addDays(we, 1), nwe = addDays(we, 7);
   const nextN = [...D.notes.filter(n => isPlanned(n) && n.date >= nws && n.date <= nwe && (!dl || n.dealer === dl)).map(n => ({d:n.date, t:`${n.type}｜${n.title}${!dl&&n.dealer?'（'+dName(n.dealer)+'）':''}`})),
     ...(!dl ? [0,1,2,3,4,5,6].flatMap(k => { const d = addDays(nws, k); return recurList().filter(r => recOccursOn(r, d)).map(r => ({d, t:`會議｜${r.title}${r.time?' '+r.time:''}`})); }) : [])].sort((a,b)=>a.d.localeCompare(b.d));
@@ -1580,7 +1602,7 @@ async function exportExcel(){
     '客訴': D.complaints.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(c => ({'發生日期':c.date,'車牌':c.plate,'車型':c.model,'經銷商代碼':c.dealer,'經銷商':dName(c.dealer),'服務廠':c.site,'區域':dealerOf(c.dealer).region,'服務專員':c.advisor,'分類':c.category,'嚴重度':c.severity,'重複客訴':isRepeat(c)?'是':'','狀態':c.status,'預計結案':c.dueDate,'結案日':c.closedDate,'結案天數':c.closedDate?diffDays(c.date,c.closedDate):'','根本原因':c.rootCause,'改善對策':c.countermeasure,'處理結果':c.resolution,'抱怨內容':c.content,'建立時間':c.createdAt})),
     '處理紀錄': D.logs.slice().sort((a,b)=>(a.time||'').localeCompare(b.time||'')).map(l => ({'時間':l.time,'車牌':cName(l.complaintId),'狀態變更':l.status,'內容':l.note})),
     '待辦': D.todos.slice().sort((a,b)=>(a.dueDate||'9').localeCompare(b.dueDate||'9')).map(t => ({'事項':t.title,'狀態':t.status,'優先':t.priority,'到期日':t.dueDate,'完成日':t.doneDate,'經銷商':dName(t.dealer),'來源會議':t.meeting,'來源紀錄':nName(t.noteId),'關聯客訴':cName(t.complaintId),'備註':t.note,'建立時間':t.createdAt})),
-    '拜訪會議紀錄': D.notes.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(n => ({'日期':n.date,'類型':n.type,'標題':n.title,'經銷商':dName(n.dealer),'參與人員':n.attendees,'內容':n.content,'待辦數':D.todos.filter(t=>t.noteId===n.id).length}))
+    '拜訪會議紀錄': D.notes.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(n => ({'開始日期':n.date,'結束日期':noteEnd(n),'時間':n.time||'','狀態':noteStatus(n),'類型':n.type,'標題':n.title,'經銷商':dName(n.dealer),'參與人員':n.attendees,'內容':n.content,'待辦數':D.todos.filter(t=>t.noteId===n.id).length}))
   };
   const wb = XLSX.utils.book_new();
   Object.entries(sheets).forEach(([name, rows]) => {
@@ -1689,7 +1711,9 @@ function syncPushData(now){
   const c = pushCfg(); if (!c.url || !c.token || !DB || !DB.email) return Promise.resolve();
   const data = {
     todos: [...D.todos.filter(t => t.status !== '完成' && t.dueDate).map(t => ({ title: t.title, dueDate: t.dueDate, dealer: dName(t.dealer) })),
-            ...D.notes.filter(n => n.status === '預定' && n.date && n.date >= addDays(D.today, -1)).map(n => ({ title: `${n.type}：${n.title}`, dueDate: n.date, dealer: dName(n.dealer) })),
+            ...D.notes.filter(n => n.status === '預定' && n.date && noteEnd(n) >= addDays(D.today, -1) && n.date <= addDays(D.today, 14)).flatMap(n => {
+              const out = []; for (let d = n.date < addDays(D.today,-1) ? addDays(D.today,-1) : n.date; d <= noteEnd(n) && d <= addDays(D.today,14); d = addDays(d,1)) out.push({ title: `${n.type}：${n.title}${noteDays(n)>1?`（${diffDays(n.date,d)+1}/${noteDays(n)}）`:''}`, dueDate: d, dealer: dName(n.dealer) });
+              return out; }),
             ...[0,1,2,3,4,5,6,7].flatMap(k => { const d = addDays(D.today, k); return recurList().filter(r => recOccursOn(r, d) && !recNote(r.id, d)).map(r => ({ title: `會議：${r.title}${r.time?' '+r.time:''}`, dueDate: d, dealer: dName(r.dealer) })); })]
       .sort((a,b)=>a.dueDate.localeCompare(b.dueDate)).slice(0, 200),
     cases: D.complaints.filter(x => x.status !== '已結案' && x.dueDate).map(x => ({ plate: x.plate, dealer: dName(x.dealer), dueDate: x.dueDate, category: x.category })).slice(0, 200)
@@ -1703,20 +1727,51 @@ function syncPushData(now){
   return Promise.resolve();
 }
 
+/* ---------- 經銷商頁面 ---------- */
+function dealerStats(code){
+  const todos = D.todos.filter(t => t.dealer === code && t.status !== '完成').sort(byDue);
+  const cases = D.complaints.filter(c => c.dealer === code && c.status !== '已結案').sort((a,b) => isOverC(b)-isOverC(a) || (a.dueDate||'').localeCompare(b.dueDate||''));
+  const notes = D.notes.filter(n => n.dealer === code);
+  const last = notes.filter(n => n.type === '拜訪' && !isPlanned(n) && n.date <= D.today).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  const next = notes.filter(n => isPlanned(n) && noteEnd(n) >= D.today).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  return { todos, cases, notes, last, next, overT: todos.filter(isOverT).length, overC: cases.filter(isOverC).length };
+}
+function openDealer(code){
+  const d = dealerOf(code), s = dealerStats(code);
+  const since = addDays(D.today, -90), recent = D.complaints.filter(c => c.dealer === code && c.date >= since);
+  const stat = (v,l,bad) => `<div class="b-stat ${bad&&v?'bad':''}"><b>${v}</b><span>${l}</span></div>`;
+  const recentNotes = s.notes.filter(n => !isPlanned(n)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
+  const upcoming = s.notes.filter(n => isPlanned(n) && noteEnd(n) >= addDays(D.today,-7)).sort((a,b)=>a.date.localeCompare(b.date));
+  const noteLine = n => `<div class="mini-todo" style="cursor:pointer" onclick="openNote('${n.id}')"><span class="badge ty-${n.type}">${n.type}</span><div class="grow">${esc(n.title)}<div class="sub2">${dateRange(n)}${isPlanned(n)?'・預定':''}</div></div></div>`;
+  modal(`${d.name}`, `
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;align-items:center"><span class="badge b-gray">${esc(d.code)}</span>${d.region?`<span class="badge b-gray">${esc(d.region)}</span>`:''}${(d.sites||[]).map(x=>`<span class="chip" style="padding:2px 8px;font-size:12px">${esc(x)}</span>`).join('')}</div>
+    <div class="b-stats" style="margin-bottom:6px">${stat(s.todos.length,'未完成待辦',false)}${stat(s.overT,'逾期待辦',true)}${stat(s.cases.length,'處理中客訴',false)}${stat(s.overC,'逾期客訴',true)}</div>
+    <div class="b-line" style="margin-bottom:4px">${s.last?`上次拜訪 ${md(s.last.date)}（${diffDays(s.last.date,D.today)} 天前）`:'還沒有拜訪紀錄'}${s.next?`・下次預定 ${relDate(s.next.date).t}`:''}・近 90 天客訴 ${recent.length} 件${recent.filter(isRepeat).length?`（重複 ${recent.filter(isRepeat).length}）`:''}</div>
+    <div class="sec-t"><span>待辦・待討論 ${s.todos.length?`<span style="font-weight:500;color:var(--text-3);margin-left:4px">${s.todos.length} 項</span>`:''}</span><button class="btn sm" onclick="openTodoForm('', '', '', {dealer:'${esc(code)}'})">${IC.plus.replace('<svg','<svg style="width:14px;height:14px"')}待辦</button></div>
+    ${s.todos.map(t => { const src = todoSource(t); return `<div class="mini-todo"><button class="chk" onclick="toggleTodo('${t.id}');setTimeout(()=>openDealer('${esc(code)}'),60)">${IC.check}</button><div class="grow" onclick="openTodoForm('${t.id}')" style="cursor:pointer">${t.priority==='高'?'<span class="hi-mark">!</span>':''}${esc(t.title)}${src?`<div class="sub2">${esc(src.label)}</div>`:''}</div>${t.dueDate?`<span class="due ${relDate(t.dueDate).c}">${relDate(t.dueDate).t}</span>`:''}</div>`; }).join('') || '<div style="font-size:13px;color:var(--text-3)">沒有未完成的待辦 ✓</div>'}
+    <div class="sec-t"><span>處理中客訴 ${s.cases.length?`<span style="font-weight:500;color:var(--text-3);margin-left:4px">${s.cases.length} 件</span>`:''}</span>${s.cases.length?`<button class="link-btn" onclick="closeModal();goCases('open',{dealer:'${esc(code)}'})">在客訴頁查看</button>`:''}</div>
+    ${s.cases.map(c => `<div class="mini-todo" style="cursor:pointer" onclick="openCase('${c.id}')"><span class="plate" style="font-weight:700;letter-spacing:.03em">${esc(c.plate)}</span><div class="grow">${esc(c.category)}${c.advisor?`<div class="sub2">專員 ${esc(c.advisor)}</div>`:''}</div>${isRepeat(c)?'<span class="badge b-repeat">重複</span>':''}${isOverC(c)?`<span class="badge b-over">逾期 ${diffDays(c.dueDate,D.today)} 天</span>`:`<span class="due">${md(c.dueDate)}</span>`}</div>`).join('') || '<div style="font-size:13px;color:var(--text-3)">沒有處理中的客訴 ✓</div>'}
+    <div class="sec-t"><span>拜訪／會議</span><button class="btn sm" onclick="openNoteForm(null,{status:'預定',date:addDays(D.today,1),dealer:'${esc(code)}',title:'${esc(d.name)}拜訪'})">${IC.cal.replace('<svg','<svg style="width:14px;height:14px"')}排定拜訪</button></div>
+    ${upcoming.map(noteLine).join('')}${recentNotes.map(noteLine).join('') || (upcoming.length ? '' : '<div style="font-size:13px;color:var(--text-3)">還沒有紀錄</div>')}
+  `, `<button class="btn l" onclick="openDealerForm('${esc(code)}')">編輯經銷商</button><button class="btn primary" onclick="closeModal()">完成</button>`);
+}
+
 /* ---------- 後台設定頁 ---------- */
 let adminDealerOpen = false;
 function renderAdmin(){
   let html = '';
   if (window.innerWidth <= 860 && !adminDealerOpen) {
     const n = r => dealers().filter(d => (d.region||'') === r).length;
-    $('dealerAdmin').innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span style="font-size:13.5px;color:var(--text-2)">北區 ${n('北區')} 家・南區 ${n('南區')} 家${n('')?`・未分區 ${n('')} 家`:''}</span><button class="btn sm" onclick="adminDealerOpen=true;renderAdmin()">展開清單</button></div>`;
+    const busy = dealers().map(d => ({d, st: dealerStats(d.code)})).filter(x => x.st.todos.length || x.st.cases.length).sort((a,b) => (b.st.overT+b.st.overC)-(a.st.overT+a.st.overC) || b.st.todos.length-a.st.todos.length);
+    $('dealerAdmin').innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span style="font-size:13.5px;color:var(--text-2)">北區 ${n('北區')} 家・南區 ${n('南區')} 家${n('')?`・未分區 ${n('')} 家`:''}</span><button class="btn sm" onclick="adminDealerOpen=true;renderAdmin()">展開清單</button></div>` +
+      (busy.length ? `<div class="sub2" style="margin:12px 0 6px;font-weight:600">還有待辦或客訴的經銷商</div><div class="chips">${busy.map(x => `<button class="busy-chip ${x.st.overT||x.st.overC?'bad':''}" onclick="openDealer('${esc(x.d.code)}')">${esc(x.d.name)}<b>${x.st.todos.length + x.st.cases.length}</b></button>`).join('')}</div>` : '');
   }
   ['北區','南區',''].forEach(r => {
     const g = dealers().filter(d => (d.region||'') === r); if (!g.length) return;
-    html += `<div class="region-t">${r || '未分區'}・${g.length} 家</div>` + g.map(d => `<div class="dealer-row">
+    html += `<div class="region-t">${r || '未分區'}・${g.length} 家</div>` + g.map(d => { const st = dealerStats(d.code); return `<div class="dealer-row click" onclick="openDealer('${esc(d.code)}')">
       <span class="code">${esc(d.code)}</span>
-      <div class="info"><div class="nm">${esc(d.name)}</div><div class="chips">${(d.sites||[]).map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div></div>
-      <button class="btn sm" onclick="openDealerForm('${esc(d.code)}')">編輯</button></div>`).join('');
+      <div class="info"><div class="nm">${esc(d.name)}${st.todos.length?` <span class="badge ${st.overT?'b-over':'st-處理中'}">待辦 ${st.todos.length}</span>`:''}${st.cases.length?` <span class="badge ${st.overC?'b-over':'b-gray'}">客訴 ${st.cases.length}</span>`:''}</div><div class="chips">${(d.sites||[]).map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div></div>
+      <button class="btn sm" onclick="event.stopPropagation();openDealerForm('${esc(d.code)}')">編輯</button></div>`; }).join('');
   });
   if (!(window.innerWidth <= 860 && !adminDealerOpen)) $('dealerAdmin').innerHTML = html || emptyBox('inbox','尚未建立經銷商');
   const chips = key => (D.settings[key]||[]).map((x,i)=>`<span class="chip">${key==='categories'?`<i class="dot" style="background:${CAT_HEX[i]}"></i>`:''}${esc(x)}<button onclick="removeListItem('${key}',${i})" aria-label="刪除">×</button></span>`).join('');
@@ -1928,7 +1983,7 @@ function addLog(id){
 function openTodoForm(id, complaintId, noteId, preset){
   const c = complaintId && D.complaints.find(x=>x.id===complaintId);
   const nt = noteId && D.notes.find(x=>x.id===noteId);
-  const t = id ? {...D.todos.find(x=>x.id===id)} : {priority:'中', dealer: c?c.dealer:(nt?nt.dealer:''), complaintId: complaintId||'', noteId: noteId||'', meeting: nt?nt.title:'', dueDate: (preset && preset.dueDate) || D.today};
+  const t = id ? {...D.todos.find(x=>x.id===id)} : {priority:'中', dealer: c?c.dealer:(nt?nt.dealer:((preset&&preset.dealer)||'')), complaintId: complaintId||'', noteId: noteId||'', meeting: nt?nt.title:'', dueDate: (preset && preset.dueDate) || D.today};
   const caseOpts = D.complaints.filter(x=>x.status!=='已結案' || x.id===t.complaintId).map(x=>({v:x.id, l:`${x.plate||'未填車牌'}｜${dName(x.dealer)}｜${md(x.date)}`}));
   modal(id?'編輯待辦':'新增待辦', `<div class="form">
     <label class="full"><span class="req">事項</span><input type="text" id="t_title" value="${esc(t.title)}" placeholder="要做什麼？" enterkeyhint="done"></label>
@@ -1957,7 +2012,7 @@ function delTodo(id){
 
 /* ================= 預覽模式（尚未填 Firebase 設定時使用） ================= */
 function startDemo(){
-  const KEY = 'cts-demo-v7';
+  const KEY = 'cts-demo-v8';
   let db; try { db = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
   if (!db) {
     const t = todayStr(); let r = 7; const rnd = n => (r = (r*9301+49297)%233280, Math.floor(r/233280*n));
@@ -1990,6 +2045,7 @@ function startDemo(){
       {id:'N2', type:'會議', status:'已完成', title:'12月服務會議', date:addDays(t,-2), dealer:'', attendees:'各廠服務經理', tags:['營運'], sections:{topic:'年底保養高峰排班', decision:'各廠提前排班；交車延誤需提前通知客戶', owner:'各廠服務經理'}, createdAt:addDays(t,-2)},
       {id:'N3', type:'拜訪', status:'已完成', title:'台中九和拜訪', date:addDays(t,-70), dealer:'650', attendees:'', tags:['教育訓練'], sections:{decision:'規劃專員溝通訓練'}, createdAt:addDays(t,-70)},
       {id:'N4', type:'拜訪', status:'預定', title:'建富汽車追蹤拜訪', date:addDays(t,2), dealer:'553', attendees:'王廠長', tags:['服務品質'], purpose:'確認冷氣複訓成效、檢討逾期客訴', createdAt:t},
+      {id:'N8', type:'拜訪', status:'預定', title:'南區經銷商巡迴拜訪', date:addDays(t,6), endDate:addDays(t,8), dealer:'', attendees:'', tags:['服務品質'], purpose:'台中九和、上立、福彰三天巡迴', createdAt:t},
       {id:'N5', type:'會議', status:'預定', title:'北區服務經理會議', date:addDays(t,5), dealer:'', attendees:'北區各廠', tags:['營運'], purpose:'第一季服務目標', createdAt:t}
     ];
     todos[0].noteId = 'N1'; todos[2].noteId = 'N2'; todos[4].noteId = 'N6';
