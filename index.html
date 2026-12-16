@@ -114,7 +114,7 @@ main{flex:1;min-width:0;padding:30px 36px 48px;max-width:1440px}
 
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 @media (max-width:860px){.filters.scroll{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}.filters.scroll::-webkit-scrollbar{display:none}.filters.scroll > *{flex-shrink:0}}
-select,input[type=text],input[type=date],input[type=search],input[type=number],textarea{
+select,input[type=text],input[type=date],input[type=time],input[type=search],input[type=number],input[type=tel],textarea{
   background:#fff;border:1px solid #d9dee6;border-radius:var(--r-sm);padding:9px 12px;min-height:40px;outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
 select{padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2397a0ad' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center}
 input[type=date]{min-width:0}
@@ -343,8 +343,8 @@ mark{background:#fff0b3;color:inherit;border-radius:3px;padding:0}
 .tag-row:empty{display:none}
 .tag-f{border:1px solid #dfe3ea;background:#fff;border-radius:16px;padding:5px 12px;font-size:13px;color:var(--text-2);--c:var(--navy)}
 .tag-f.on{background:var(--c);border-color:var(--c);color:#fff;font-weight:600}
-.b-plan{background:#fff3e0;color:#b45309}
-.note-card.planned{border-style:dashed;border-color:#e8c48f;background:#fffdf8}
+.b-plan{background:#eef1f5;color:#4a5462;box-shadow:inset 0 0 0 1px #c3cad4}
+.note-card.planned{border-style:dashed;border-color:#b8c0cc;background:#fbfcfd}
 .nf-l{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--text-2);font-weight:600;margin-bottom:12px}
 .nf-l textarea{min-height:70px}
 .nf-hint{font-size:12.5px;color:var(--text-3)}
@@ -502,6 +502,20 @@ mark{background:#fff0b3;color:inherit;border-radius:3px;padding:0}
 .busy-chip b{font-size:12px;background:#fdf0dc;color:#9a5a0b;border-radius:8px;padding:0 6px}
 .busy-chip.bad b{background:var(--bad-bg);color:var(--bad)}
 
+/* 手機點擊範圍 */
+.chk{position:relative}
+.chk::after{content:"";position:absolute;inset:-10px}
+.chip button{position:relative;padding:0 2px 0 4px}
+.chip button::after{content:"";position:absolute;inset:-9px -6px}
+.link-btn{padding:6px 2px}
+.seg.sm button{min-height:32px}
+.item .meta-t{color:var(--text-2)}
+@media (max-width:860px){
+  .page-head.ph-tight{flex-wrap:nowrap;align-items:flex-start}
+  .page-head.ph-tight > div:first-child{min-width:0}
+  .page-head.ph-tight .seg{flex-shrink:0;margin-top:4px}
+}
+
 /* ---------- 提示 / 載入 / 登入 ---------- */
 .toast{position:fixed;left:50%;bottom:calc(32px + var(--safe-b));transform:translateX(-50%) translateY(16px);background:#141c28;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;transition:.22s;z-index:80;pointer-events:none;box-shadow:var(--sh-lg);white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -547,7 +561,7 @@ mark{background:#fff0b3;color:inherit;border-radius:3px;padding:0}
     <div class="mbar mobile-only"><span>客訴與待辦追蹤</span><div><button onclick="openSearch()" aria-label="搜尋"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button><button onclick="show('admin')" aria-label="後台設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></button></div></div>
     <!-- 待辦 -->
     <section id="v-todos">
-      <div class="page-head">
+      <div class="page-head ph-tight">
         <div><h1>待辦事項</h1><div class="sub" id="todoSub"></div></div>
         <div class="seg" id="todoSeg"><button class="on" data-v="open">未完成</button><button data-v="done">已完成</button></div>
       </div>
@@ -1073,7 +1087,7 @@ function renderCases(){
     return `<div class="item ${isOverC(c)?'over':''}" onclick="openCase('${c.id}')">
       <div class="row1"><span class="plate">${esc(c.plate||'未填車牌')}</span><span class="dl">${esc(dName(c.dealer))}${c.site&&c.site!=='廠'?'・'+esc(c.site):''}</span>
         <span class="r">${isOverC(c)?'<span class="badge b-over">逾期</span>':''}<span class="badge st-${c.status}">${c.status}</span></span></div>
-      <div class="meta">${bits.join('')}${isRepeat(c)?'<span class="badge b-repeat">重複客訴</span>':''}${c.severity==='高'?'<span class="badge b-over">高嚴重度</span>':''}${plain.join('<i class="sep"></i>')}</div>
+      <div class="meta">${bits.join('')}${isRepeat(c)?'<span class="badge b-repeat">重複客訴</span>':''}${c.severity==='高'?'<span class="badge b-over">高嚴重度</span>':''}<span class="meta-t">${plain.join('・')}</span></div>
       <div class="txt">${esc(c.content)}</div></div>`;
   }).join('') : `<div class="card">${emptyBox('inbox','沒有符合條件的案件')}</div>`;
 }
@@ -1134,7 +1148,7 @@ function renderFocus(todos, comps){
       const tg = miss ? `<span class="badge b-over">未記錄</span>` : tag;
       const click = x.t==='n' ? `openNote('${x.o.id}')` : `openRecOcc('${x.o.id}','${x.d}')`;
       const time = x.t==='n' ? (x.o.time||'') : (x.o.time||'');
-      return `<div class="focus-row"><span class="ic" style="background:#fdf0dc;color:#9a5a0b">${IC.cal}</span><div class="grow" onclick="${click}"><div class="t">${time?time+' ':''}${esc(title)}</div><div class="s">${typ}${x.t==='r'?'・固定會議':''}${x.o.dealer?'・'+esc(dName(x.o.dealer)):''}${miss?'・'+md(x.d):''}</div></div>${tg}</div>`;
+      return `<div class="focus-row"><span class="ic" style="background:#eef1f5;color:#4a5462">${IC.cal}</span><div class="grow" onclick="${click}"><div class="t">${time?time+' ':''}${esc(title)}</div><div class="s">${typ}${x.t==='r'?'・固定會議':''}${x.o.dealer?'・'+esc(dName(x.o.dealer)):''}${miss?'・'+md(x.d):''}</div></div>${tg}</div>`;
     }
     if (x.t === 't') return `<div class="focus-row"><button class="chk" onclick="toggleTodo('${x.o.id}')" aria-label="完成">${IC.check}</button>
       <div class="grow" onclick="openTodoForm('${x.o.id}')"><div class="t">${esc(x.o.title)}</div><div class="s">待辦${x.o.dealer?'・'+esc(dName(x.o.dealer)):''}</div></div>${tag}</div>`;
@@ -1153,7 +1167,7 @@ function renderDealerTable(inP, todos){
     return {d, todo: ot.length, open: oc.length, over, period: pc.length, rep: pc.filter(isRepeat).length, lastVisit};
   }).sort((a,b) => b.over-a.over || b.open-a.open || b.todo-a.todo || b.period-a.period);
   const z = n => n ? n : '<span class="z">0</span>';
-  $('dealerTable').innerHTML = rows.length ? `<thead><tr><th>經銷商</th><th class="n">待辦</th><th class="n">處理中客訴</th><th class="n">逾期</th><th class="n hide-m">期間客訴</th><th class="n hide-m">重複</th><th class="n">上次拜訪</th></tr></thead><tbody>` +
+  $('dealerTable').innerHTML = rows.length ? `<thead><tr><th>經銷商</th><th class="n">待辦</th><th class="n">客訴</th><th class="n">逾期</th><th class="n hide-m">期間客訴</th><th class="n hide-m">重複</th><th class="n">上次拜訪</th></tr></thead><tbody>` +
     rows.map(r => `<tr onclick="openDealer('${esc(r.d.code)}')"><td><b style="font-weight:600">${esc(r.d.name)}</b><small>${esc(r.d.code)}</small></td><td class="n">${z(r.todo)}</td><td class="n">${z(r.open)}</td><td class="n">${r.over?`<span class="red">${r.over}</span>`:'<span class="z">0</span>'}</td><td class="n hide-m">${z(r.period)}</td><td class="n hide-m">${r.rep?`<span class="badge b-repeat">${r.rep}</span>`:'<span class="z">0</span>'}</td><td class="n" style="color:${!r.lastVisit||diffDays(r.lastVisit,D.today)>60?'var(--bad)':'var(--text-2)'}">${r.lastVisit?diffDays(r.lastVisit,D.today)+' 天前':'未拜訪'}</td></tr>`).join('') + '</tbody>'
     : `<tbody><tr><td>${emptyBox('inbox','請先到後台新增經銷商')}</td></tr></tbody>`;
 }
@@ -1364,7 +1378,7 @@ function briefHtml(n){
   const lastTs = last ? D.todos.filter(t=>t.noteId===last.id) : [];
   const stat = (v,l,bad) => `<div class="b-stat ${bad&&v?'bad':''}"><b>${v}</b><span>${l}</span></div>`;
   return `<div class="brief"><div class="brief-h">拜訪前簡報・${esc(dName(dl))}</div>
-    <div class="b-stats">${stat(openC.length,'處理中客訴',true)}${stat(openC.filter(isOverC).length,'逾期客訴',true)}${stat(recent.filter(isRepeat).length,'近90天重複',true)}${stat(openT.length,'未完成待辦',false)}</div>
+    <div class="b-stats">${stat(openC.length,'處理中客訴',true)}${stat(openC.filter(isOverC).length,'逾期客訴',true)}${stat(recent.filter(isRepeat).length,'近期重複',true)}${stat(openT.length,'未完成待辦',false)}</div>
     ${topCause?`<div class="b-line">近 90 天客訴 ${recent.length} 件，主要原因：${esc(topCause)}</div>`:`<div class="b-line">近 90 天客訴 ${recent.length} 件</div>`}
     ${openC.length?`<div class="b-sub">處理中客訴</div>${openC.slice(0,5).map(c=>`<div class="b-item" onclick="openCase('${c.id}')"><b>${esc(c.plate)}</b>・${esc(c.category)}${isRepeat(c)?' <span class="badge b-repeat">重複</span>':''}${isOverC(c)?` <span class="badge b-over">逾期 ${diffDays(c.dueDate,D.today)} 天</span>`:''}</div>`).join('')}`:''}
     ${openT.length?`<div class="b-sub">未完成待辦</div>${openT.slice(0,5).map(t=>`<div class="b-item" onclick="openTodoForm('${t.id}')">${esc(t.title)}${t.dueDate?` <span class="due ${relDate(t.dueDate).c}">${relDate(t.dueDate).t}</span>`:''}</div>`).join('')}`:''}
