@@ -557,6 +557,27 @@ mark{background:#fff0b3;color:inherit;border-radius:3px;padding:0}
   .mt-view .mt-todo{grid-column:auto}
   .mt-wrap{padding:10px;margin:0 -4px}
 }
+/* 經銷商清單 */
+.dl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;margin-bottom:20px;align-items:start}
+.tabbar .cnt:not(.alert){background:#2563c9}
+.dl-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px 10px;display:flex;flex-direction:column}
+.dl-card.quiet{background:#fbfcfd}
+.dl-top{display:flex;align-items:center;gap:8px;cursor:pointer}
+.dl-top .code{font-size:12px;font-weight:700;color:var(--text-3);background:#eef1f5;border-radius:6px;padding:2px 7px;font-variant-numeric:tabular-nums}
+.dl-top b{font-size:16px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl-top .go{color:var(--text-3);font-size:18px;line-height:1}
+.dl-badges{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.dl-visit{font-size:12.5px;color:var(--text-3);margin-top:2px}
+.dl-visit .soon{color:var(--navy);font-weight:600}
+.dl-sec{font-size:12px;font-weight:700;color:var(--text-3);letter-spacing:.04em;margin:10px 0 2px;display:flex;justify-content:space-between;align-items:center}
+.dl-card .mini-todo{padding:7px 0}
+.dl-card .mini-todo .grow{font-size:14px}
+.dl-add{display:flex;gap:6px;margin-top:8px}
+.dl-add input{flex:1;min-width:0;font-size:13.5px;padding:8px 10px}
+.dl-add .btn{padding:6px 12px}
+.dl-empty{font-size:13px;color:var(--text-3);padding:6px 0 4px}
+.region-h{font-size:13px;font-weight:700;color:var(--text-2);margin:4px 2px 8px}
+@media (max-width:860px){.dl-grid{grid-template-columns:1fr}#v-dealers .filters .search{flex:1 1 100%}}
 /* 專案與置頂 */
 .proj-h{display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px;font-size:12.5px;font-weight:700;color:var(--text-3);letter-spacing:.04em}
 .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-bottom:16px}
@@ -627,6 +648,7 @@ mark{background:#fff0b3;color:inherit;border-radius:3px;padding:0}
     <div class="brand"><img src="icon.svg" alt=""><div><b>客訴與待辦追蹤</b><small>區域經理工作台</small></div></div>
     <button class="side-search" onclick="openSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>搜尋</span><kbd>Ctrl K</kbd></button>
     <button class="nav-btn" data-view="todos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>待辦事項<span class="cnt hidden" id="navTodoCnt"></span></button>
+    <button class="nav-btn" data-view="dealers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>經銷商清單<span class="cnt hidden" id="navDlCnt"></span></button>
     <button class="nav-btn" data-view="cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>客訴案件<span class="cnt hidden" id="navCaseCnt"></span></button>
     <button class="nav-btn" data-view="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>拜訪／會議紀錄</button>
     <button class="nav-btn" data-view="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>行事曆</button>
@@ -654,6 +676,19 @@ mark{background:#fff0b3;color:inherit;border-radius:3px;padding:0}
         <button class="btn primary sm" onclick="quickAdd()">新增</button>
       </div>
       <div id="todoList"></div>
+    </section>
+
+    <!-- 經銷商清單 -->
+    <section id="v-dealers" class="hidden">
+      <div class="page-head">
+        <div><h1>經銷商清單</h1><div class="sub" id="dlSub"></div></div>
+        <div class="filters desk-only"><button class="btn primary" onclick="openTopicAdd()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>新增待討論議題</button></div>
+      </div>
+      <div class="filters" style="margin-bottom:14px">
+        <div class="seg" id="dlSeg"></div>
+        <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" id="dlSearch" placeholder="搜尋經銷商名稱或代號" oninput="renderDealers()"></div>
+      </div>
+      <div id="dealerList"></div>
     </section>
 
     <!-- 客訴 -->
@@ -840,6 +875,7 @@ mark{background:#fff0b3;color:inherit;border-radius:3px;padding:0}
 
 <nav class="tabbar">
   <button data-view="todos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>待辦<span class="cnt hidden" id="bTodoCnt"></span></button>
+  <button data-view="dealers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>經銷商<span class="cnt hidden" id="bDlCnt"></span></button>
   <button data-view="cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>客訴<span class="cnt hidden" id="bCaseCnt"></span></button>
   <button data-view="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>紀錄</button>
   <button data-view="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>行事曆</button>
@@ -942,14 +978,14 @@ function onData(part){ ['notes','todos','logs','complaints','topics'].forEach(k 
 /* ================= 導覽 ================= */
 function show(v){
   view = v;
-  ['todos','cases','notes','cal','dash','admin'].forEach(x => $('v-'+x).classList.toggle('hidden', x!==v));
+  ['todos','dealers','cases','notes','cal','dash','admin'].forEach(x => $('v-'+x).classList.toggle('hidden', x!==v));
   document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view===v));
   $('fab').classList.toggle('hidden', v==='admin' || v==='dash');
   window.scrollTo(0,0);
   render();
 }
 document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => show(b.dataset.view));
-function fabAction(){ view === 'cases' ? openCaseForm() : view === 'notes' ? openNoteForm() : view === 'cal' ? openTodoForm('', '', '', {dueDate: calSel || D.today}) : openTodoForm(); }
+function fabAction(){ view === 'dealers' ? openTopicAdd() : view === 'cases' ? openCaseForm() : view === 'notes' ? openNoteForm() : view === 'cal' ? openTodoForm('', '', '', {dueDate: calSel || D.today}) : openTodoForm(); }
 function goCases(status, extra){
   caseStatus = status;
   fillSelects();
@@ -968,7 +1004,9 @@ function render(){
   const setCnt = (id, n, alert) => { const el = $(id); el.textContent = n; el.classList.toggle('hidden', !n); el.classList.toggle('alert', !!alert); };
   setCnt('navTodoCnt', dueT, true); setCnt('bTodoCnt', dueT, true);
   setCnt('navCaseCnt', overC, true); setCnt('bCaseCnt', overC, true);
+  const tpN = (D.topics||[]).filter(x => x.status !== '已討論').length; setCnt('navDlCnt', tpN, false); setCnt('bDlCnt', tpN, false);
   if (view === 'todos') renderTodos();
+  if (view === 'dealers') renderDealers();
   if (view === 'cases') renderCases();
   if (view === 'notes') renderNotes();
   if (view === 'cal') renderCal();
@@ -2061,7 +2099,7 @@ function quickTopic(code){
   write(DB.saveTopic({ id: newId('Q'), dealer: code, text: v, important: false, status: '待討論', createdAt: nowStr() }));
   toast('已新增議題'); setTimeout(() => { openTopics(code); $('tp_quick') && $('tp_quick').focus(); }, 50);
 }
-function reopenCtx(ctx){ if (!ctx) return closeModal(); if (ctx.startsWith('N')) return openNote(ctx); if (ctx === '_dealer') return; openTopics(ctx); }
+function reopenCtx(ctx){ if (!ctx || ctx === '_list') { closeModal(); return dlRefresh(); } if (ctx.startsWith('N')) return openNote(ctx); if (ctx === '_dealer') return; openTopics(ctx); }
 function toggleTopic(id, ctx){
   const x = {...D.topics.find(y => y.id === id)};
   if (x.status === '已討論') { x.status = '待討論'; x.discussedDate = ''; x.noteId = ''; x.result = ''; }
@@ -2106,6 +2144,55 @@ function nfTopicsHtml(){
   const isPlan = nfState.status === '預定';
   return `<div class="nf-topics"><div class="mt-h"><span>${isPlan ? '這次要討論的議題' : '這次討論了哪些議題？'}</span><span class="hint">${isPlan ? '拜訪前簡報也會列出' : '勾選的議題存檔後會標為已討論'}</span></div>
     ${list.map(x => `<label class="nf-tp"><input type="checkbox" data-topic="${x.id}" ${x.status==='已討論' || (nfState.topicSel||[]).includes(x.id) ? 'checked' : ''} ${isPlan ? 'disabled' : ''}><span>${x.important?'<span class="hi-mark">!</span>':''}${esc(x.text)}${x.srcTitle ? `<span class="tp-src">${esc(x.srcTitle)}</span>` : ''}</span></label>`).join('')}</div>`;
+}
+
+/* ---------- 經銷商清單分頁 ---------- */
+let dlFilter = (() => { try { return localStorage.getItem('cts-dl-filter') || 'all'; } catch(e) { return 'all'; } })();
+function setDlFilter(f){ dlFilter = f; try { localStorage.setItem('cts-dl-filter', f); } catch(e) {} renderDealers(); }
+function dlRefresh(){ setTimeout(() => { if (view === 'dealers') renderDealers(); }, 60); }
+function dlToggleTopic(id){
+  const x = {...D.topics.find(y => y.id === id)};
+  x.status = '已討論'; x.discussedDate = D.today;
+  write(DB.saveTopic(x)); toastUndo ? toastUndo('已標為討論完成 ✓', () => { write(DB.saveTopic({ ...x, status: '待討論', discussedDate: '' })); dlRefresh(); }) : toast('已標為討論完成 ✓');
+  dlRefresh();
+}
+function dlToggleTodo(id){ toggleTodo(id); dlRefresh(); }
+function dlQuickTopic(code){
+  const el = $('dlq_' + code), v = el && el.value.trim(); if (!v) return;
+  write(DB.saveTopic({ id: newId('Q'), dealer: code, text: v, important: false, status: '待討論', createdAt: nowStr() }));
+  toast('已新增議題'); setTimeout(() => { renderDealers(); const e2 = $('dlq_' + code); e2 && e2.focus(); }, 60);
+}
+function renderDealers(){
+  const all = dealers(), q = ($('dlSearch').value || '').trim().toLowerCase();
+  const info = all.map(d => ({ d, st: dealerStats(d.code), tps: pendingTopics(d.code) }));
+  const tpTotal = info.reduce((a, x) => a + x.tps.length, 0), withTp = info.filter(x => x.tps.length).length;
+  $('dlSub').textContent = `${all.length} 家經銷商・${withTp} 家有待討論議題，共 ${tpTotal} 項`;
+  const segs = [['all','全部',all.length],['topic','有待討論',withTp],['北區','北區',all.filter(d=>d.region==='北區').length],['南區','南區',all.filter(d=>d.region==='南區').length]];
+  $('dlSeg').innerHTML = segs.map(([v,l,c]) => `<button class="${dlFilter===v?'on':''}" onclick="setDlFilter('${v}')">${l}<span class="c">${c}</span></button>`).join('');
+  let list = info.filter(x => {
+    if (dlFilter === 'topic' && !x.tps.length) return false;
+    if ((dlFilter === '北區' || dlFilter === '南區') && x.d.region !== dlFilter) return false;
+    if (q && !`${x.d.code} ${x.d.name} ${(x.d.sites||[]).join(' ')}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  if (!all.length) { $('dealerList').innerHTML = emptyBox('inbox', '還沒有經銷商，請到「後台設定」新增'); return; }
+  if (!list.length) { $('dealerList').innerHTML = emptyBox('inbox', dlFilter === 'topic' ? '目前沒有任何待討論議題 ✓' : '找不到符合的經銷商'); return; }
+  const card = ({d, st, tps}) => {
+    const code = esc(d.code), todos = st.todos, quiet = !tps.length && !todos.length && !st.cases.length;
+    const visit = st.next ? `<span class="soon">下次拜訪 ${relDate(st.next.date).t}</span>${st.last ? `・上次 ${diffDays(st.last.date, D.today)} 天前` : ''}` : (st.last ? `上次拜訪 ${diffDays(st.last.date, D.today)} 天前・尚未排定` : '尚未拜訪');
+    const tpRow = x => `<div class="mini-todo"><button class="chk" onclick="dlToggleTopic('${x.id}')" aria-label="標為已討論">${IC.check}</button><div class="grow" style="cursor:pointer" onclick="topicMenu('${x.id}','_list')">${x.important?'<span class="hi-mark">!</span>':''}${esc(x.text)}${x.srcTitle ? `<span class="tp-src">${esc(x.srcTitle)}</span>` : ''}</div></div>`;
+    const tdRow = t => `<div class="mini-todo"><button class="chk" onclick="dlToggleTodo('${t.id}')" aria-label="完成">${IC.check}</button><div class="grow" style="cursor:pointer" onclick="openTodoForm('${t.id}')">${t.priority==='高'?'<span class="hi-mark">!</span>':''}${esc(t.title)}</div>${t.dueDate?`<span class="due ${relDate(t.dueDate).c}">${relDate(t.dueDate).t}</span>`:''}</div>`;
+    return `<div class="dl-card ${quiet?'quiet':''}">
+      <div class="dl-top" onclick="openDealer('${code}')"><span class="code">${code}</span><b>${esc(d.name)}</b><span class="go">›</span></div>
+      <div class="dl-badges">${tps.length?`<span class="badge st-處理中">待討論 ${tps.length}</span>`:''}${todos.length?`<span class="badge ${st.overT?'b-over':'b-gray'}">待辦 ${todos.length}${st.overT?`・逾期 ${st.overT}`:''}</span>`:''}${st.cases.length?`<span class="badge ${st.overC?'b-over':'b-gray'}">客訴 ${st.cases.length}</span>`:''}${quiet?'<span class="badge b-gray">沒有待處理事項</span>':''}</div>
+      <div class="dl-visit">${visit}</div>
+      ${tps.length ? `<div class="dl-sec"><span>待討論議題</span></div>${tps.map(tpRow).join('')}` : ''}
+      ${todos.length ? `<div class="dl-sec"><span>待辦事項</span></div>${todos.slice(0,5).map(tdRow).join('')}${todos.length>5?`<div class="dl-empty"><a class="lnk" onclick="openDealer('${code}')">還有 ${todos.length-5} 項待辦</a></div>`:''}` : ''}
+      <div class="dl-add"><input type="text" id="dlq_${code}" placeholder="＋ 想到要跟${esc(d.name)}討論的事" enterkeyhint="done" onkeydown="if(event.key==='Enter'&&!event.isComposing)dlQuickTopic('${code}')"><button class="btn sm" onclick="dlQuickTopic('${code}')">新增</button></div>
+    </div>`;
+  };
+  const regions = dlFilter === 'all' || dlFilter === 'topic' ? ['北區','南區',''] : [dlFilter];
+  $('dealerList').innerHTML = regions.map(r => { const g = list.filter(x => (x.d.region||'') === r); return g.length ? `<div class="region-h">${r || '未分區'}・${g.length} 家</div><div class="dl-grid">${g.map(card).join('')}</div>` : ''; }).join('');
 }
 
 /* ---------- 經銷商頁面 ---------- */
